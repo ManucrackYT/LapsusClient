@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Service - <%= settings.name %></title>
+    <link rel="icon" type="image/png" href="<%= (settings.logo && settings.logo.url) ? settings.logo.url : '/assets/img/logo.png' %>">
+    <link rel="stylesheet" href="../assets/tailwind.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --legal-bg: #F4F4F7;
+            --legal-surface: #FFFFFF;
+            --legal-border: #E6E6EE;
+            --legal-ink: #0B0B12;
+            --legal-muted: #5B5B6B;
+            --legal-soft: #F3F4F6;
+            --legal-line: #ECECF2;
+            --legal-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            --legal-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body.legal-body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--legal-bg);
+            color: var(--legal-ink);
+            font-family: var(--legal-font-body);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body.legal-body *,
+        body.legal-body *::before,
+        body.legal-body *::after {
+            box-sizing: border-box;
+        }
+
+        .legal-shell {
+            display: flex;
+            min-height: 100dvh;
+            background: var(--legal-bg);
+        }
+
+        .legal-main {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 40px clamp(16px, 4vw, 40px) 56px;
+            background: var(--legal-bg);
+        }
+
+        .legal-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .legal-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .legal-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--legal-ink);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .legal-brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #FFFFFF;
+            border: 1px solid var(--legal-border);
+        }
+
+        .legal-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legal-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid rgba(11, 11, 18, 0.18);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--legal-ink);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        }
+
+        .legal-pill:hover {
+            border-color: rgba(11, 11, 18, 0.35);
+            background: rgba(11, 11, 18, 0.04);
+        }
+
+        .legal-pill.is-current {
+            border-color: rgba(11, 11, 18, 0.35);
+            background: rgba(11, 11, 18, 0.06);
+        }
+
+        .legal-pill-primary {
+            border-color: #000;
+            background: #000;
+            color: #FFFFFF;
+        }
+
+        .legal-pill-primary:hover {
+            border-color: #2A2A38;
+            background: #2A2A38;
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(11, 11, 18, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .legal-pill:focus-visible {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        .legal-hero {
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .legal-title {
+            margin: 0;
+            color: var(--legal-ink);
+            font-family: var(--legal-font-display);
+            font-size: clamp(40px, 5.2vw, 64px);
+            font-weight: 600;
+            line-height: 1.02;
+            letter-spacing: -0.045em;
+        }
+
+        .legal-subtitle {
+            max-width: 640px;
+            margin: 16px 0 0;
+            color: var(--legal-muted);
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        .legal-card {
+            padding: clamp(24px, 4vw, 52px);
+            border: 1px solid var(--legal-border);
+            border-radius: 26px;
+            background: var(--legal-surface);
+            box-shadow: 0 1px 0 rgba(11, 11, 18, 0.02);
+        }
+
+        .legal-meta {
+            margin: 0 0 22px;
+            color: var(--legal-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .legal-card h2 {
+            margin: 36px 0 10px;
+            color: var(--legal-ink);
+            font-family: var(--legal-font-display);
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .legal-card h2:first-of-type {
+            margin-top: 28px;
+        }
+
+        .legal-card p,
+        .legal-card li {
+            color: #33333F;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .legal-card p {
+            margin: 0 0 14px;
+        }
+
+        .legal-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-card ul {
+            margin: 10px 0 16px;
+            padding-left: 22px;
+        }
+
+        .legal-card li + li {
+            margin-top: 6px;
+        }
+
+        .legal-card strong {
+            color: var(--legal-ink);
+            font-weight: 600;
+        }
+
+        .legal-card a {
+            color: var(--legal-ink);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: rgba(11, 11, 18, 0.35);
+        }
+
+        .legal-card a:hover {
+            text-decoration-color: var(--legal-ink);
+        }
+
+        .legal-notice {
+            margin-top: 30px;
+            padding: 16px 18px;
+            border: 1px solid var(--legal-line);
+            border-radius: 14px;
+            background: var(--legal-soft);
+            color: var(--legal-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .legal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            color: var(--legal-muted);
+            font-size: 13px;
+        }
+
+        .legal-footer-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legal-footer a {
+            color: var(--legal-muted);
+            text-decoration: none;
+            transition: color 150ms ease;
+        }
+
+        .legal-footer a:hover {
+            color: var(--legal-ink);
+            text-decoration: underline;
+        }
+
+        @keyframes legal-rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .legal-title {
+            animation: legal-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+
+        .legal-subtitle {
+            animation: legal-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
+        }
+
+        .legal-card {
+            animation: legal-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .legal-title,
+            .legal-subtitle,
+            .legal-card {
+                animation: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .legal-shell.legal-has-nav {
+                padding-left: var(--ln-space, 4rem);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .legal-shell {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .legal-main {
+                padding: 32px 16px 44px;
+            }
+            .legal-topbar {
+                margin-bottom: 28px;
+            }
+            .legal-title {
+                font-size: clamp(34px, 9vw, 48px);
+            }
+            .legal-subtitle {
+                font-size: 16px;
+            }
+            .legal-card {
+                padding: 24px 20px;
+                border-radius: 22px;
+            }
+            .legal-card h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body class="legal-body">
+    <%
+        var isLoggedIn = !!(userinfo && pterodactyl && pterodactyl.relationships);
+        var hasNav = isLoggedIn && coins != null;
+    %>
+
+    <% if (hasNav) { %>
+        <div id="ln-nav"><%- include('components/navigation') %></div>
+    <% } %>
+
+    <div id="ln-page" class="legal-shell<%= hasNav ? ' legal-has-nav' : '' %>">
+        <main class="legal-main">
+            <div class="legal-container">
+                <% if (!hasNav) { %>
+                    <header class="legal-topbar">
+                        <a class="legal-brand" href="/">
+                            <img src="<%= (settings.logo && settings.logo.url) ? settings.logo.url : '/assets/img/logo.png' %>" alt="">
+                            <span><%= settings.name %></span>
+                        </a>
+                        <nav class="legal-nav" aria-label="Legal pages">
+                            <a href="/terms" class="legal-pill is-current" aria-current="page">Terms of Service</a>
+                            <a href="/privacy" class="legal-pill">Privacy Policy</a>
+                            <a href="<%= isLoggedIn ? '/dashboard' : '/login' %>" class="legal-pill legal-pill-primary"><%= isLoggedIn ? 'Dashboard' : 'Sign in' %></a>
+                        </nav>
+                    </header>
+                <% } %>
+
+                <header class="legal-hero">
+                    <h1 class="legal-title">Terms of Service</h1>
+                    <p class="legal-subtitle">The rules that govern your use of <%= settings.name %>.</p>
+                </header>
+
+                <article class="legal-card">
+                    <p class="legal-meta">Last updated: December 3, 2026</p>
+
+                    <p>These Terms of Service ("Terms") govern your access to and use of <%= settings.name %> (the "Service"). By signing in or using the Service, you agree to these Terms. If you do not agree, do not use the Service.</p>
+
+                    <h2>1. Eligibility</h2>
+                    <p>You must be at least 16 years old, or the minimum age required to consent to online services in your country, to use the Service. If you are under the age of majority where you live, you must have permission from a parent or legal guardian.</p>
+
+                    <h2>2. Accounts and sign-in</h2>
+                    <p>Access is provided through Discord or Google sign-in. By signing in, you authorize us to receive the profile information those providers share with us, such as your user ID, username, display name, email address, and avatar.</p>
+                    <ul>
+                        <li>You are responsible for activity that occurs through your account.</li>
+                        <li>You must provide accurate information and keep your third-party account secure.</li>
+                        <li>You may not share, sell, transfer, or create multiple accounts to evade limits, bans, or rewards.</li>
+                        <li>We may refuse, suspend, or terminate access if we believe an account is being misused.</li>
+                    </ul>
+
+                    <h2>3. Acceptable use</h2>
+                    <p>You agree not to:</p>
+                    <ul>
+                        <li>Violate any law or the rights of another person.</li>
+                        <li>Use the Service for illegal, fraudulent, abusive, hateful, or harmful activity.</li>
+                        <li>Upload or distribute malware, phishing content, spam, or illegal material.</li>
+                        <li>Attack, overload, scan, or attempt to gain unauthorized access to the Service or its infrastructure.</li>
+                        <li>Exploit bugs, abuse free resources, farm coins through automation, or bypass ads, limits, or security controls.</li>
+                        <li>Resell, rent, or redistribute the Service without permission.</li>
+                        <li>Reverse engineer, scrape, or copy the Service except where the law expressly permits it.</li>
+                        <li>Violate the terms of our panel, OAuth, advertising, or infrastructure providers.</li>
+                    </ul>
+
+                    <h2>4. Hosting services, resources, and coins</h2>
+                    <p>The Service lets you manage hosting resources through a third-party panel. Resources, plans, coins, and account balances are virtual, have no cash value, and may not be exchanged for real money. They may be changed, limited, or removed to protect the Service or comply with the law.</p>
+                    <ul>
+                        <li>You are responsible for the content and software you run on your servers.</li>
+                        <li>We do not guarantee backups, uptime, data durability, or restoration.</li>
+                        <li>We may suspend or delete servers that violate these Terms or provider rules.</li>
+                        <li>Payments and coin purchases are non-refundable unless required by law.</li>
+                        <li>Ad-based rewards may require viewing ads without blockers or manipulation. Artificially generating rewards is prohibited.</li>
+                    </ul>
+
+                    <h2>5. Ads and third-party services</h2>
+                    <p>The Service is supported by advertising and third-party services, including Adsterra, Discord, Google, and our hosting panel provider. Your use of those services is also governed by their own terms and privacy policies. We are not responsible for third-party content, availability, or practices.</p>
+
+                    <h2>6. Suspension and termination</h2>
+                    <p>We may suspend, restrict, or terminate your access at any time if you violate these Terms, create risk for other users, or if we are required to do so by law or a provider. You may stop using the Service at any time. We may delete account data after a reasonable retention period, subject to legal obligations.</p>
+
+                    <h2>7. Disclaimers</h2>
+                    <p>The Service is provided "as is" and "as available." To the maximum extent permitted by law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Service will be uninterrupted, secure, or error-free.</p>
+
+                    <h2>8. Limitation of liability</h2>
+                    <p>To the maximum extent permitted by law, we will not be liable for indirect, incidental, special, consequential, or punitive damages, or for lost data, profits, or goodwill. Our total liability for any claim relating to the Service will not exceed the amount you paid us, if any, in the twelve months before the claim.</p>
+
+                    <h2>9. Indemnity</h2>
+                    <p>You agree to defend and indemnify us against claims, damages, losses, and expenses arising from your use of the Service, your content, or your violation of these Terms or another person's rights.</p>
+
+                    <h2>10. Changes to these Terms</h2>
+                    <p>We may update these Terms from time to time. The updated version will be posted on this page with a new effective date. Continued use of the Service after an update means you accept the revised Terms.</p>
+
+                    <h2>11. Contact</h2>
+                    <p>Questions about these Terms can be sent through our support community: <a href="<%= settings.discord_server || '#' %>" target="_blank" rel="noopener noreferrer">Contact support</a>.</p>
+
+                    <div class="legal-notice">This document is a general template and is not legal advice. You should review it with a qualified professional and adapt it to your jurisdiction, business structure, and actual data practices.</div>
+                </article>
+
+                <footer class="legal-footer">
+                    <span>&copy; 2026 <%= settings.name %></span>
+                    <span class="legal-footer-links">
+                        <a href="/privacy">Privacy Policy</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="<%= isLoggedIn ? '/dashboard' : '/' %>"><%= isLoggedIn ? 'Dashboard' : 'Back to login' %></a>
+                    </span>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

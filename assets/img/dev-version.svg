@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Versión de desarrollo">
+  <title>Versión de desarrollo</title>
+  <rect x="10" y="10" width="100" height="100" rx="17" fill="#102A50"/>
+  <g fill="#FFFFFF">
+    <path id="flecha" d="M29 52a32 32 0 0 1 54-17l5-4q1-1 1 1l-1 19q0 2-2 1l-17-5q-2-1 0-2l6-4a23 23 0 0 0-37 12q0 1-2 1h-5q-3 0-2-2Z"/>
+    <use href="#flecha" transform="rotate(180 60 59)"/>
+  </g>
+  <circle cx="94" cy="94" r="20" fill="#7026F5"/>
+  <path d="M86 89l-6 5 6 5m16-10 6 5-6 5m-6-13-4 16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

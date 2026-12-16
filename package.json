@@ -1,7 +1,7 @@
 {
   "name": "lapsusclient",
-  "version": "2.10.1",
-  "description": "A Modern Pterodactyl client area.",
+  "version": "3.0",
+  "description": "A modern, customizable Pterodactyl client area with Discord login, server management, news and a coin-based resource system.",
   "main": "index.js",
   "author": "ManucrackYT",
   "dependencies": {
@@ -9,7 +9,7 @@
     "@keyv/mysql": "^2.0.5",
     "@keyv/postgres": "^1.0.17",
     "@keyv/redis": "^2.2.1",
-    "@keyv/sqlite": "^3.5.2",
+    "@keyv/sqlite": "^6.1.0",
     "@tailwindcss/forms": "^0.5.3",
     "axios": "^1.9.0",
     "body-parser": "^1.20.3",
@@ -25,7 +25,7 @@
     "express-session": "^1.17.3",
     "express-ws": "^4.0.0",
     "javascript-obfuscator": "^0.6.2",
-    "keyv": "^4.5.4",
+    "keyv": "^6.1.0",
     "node-cache": "^5.1.2",
     "node-fetch": "^2.6.6",
     "nodemon": "^3.1.10",
@@ -34,7 +34,7 @@
     "passport-google-oauth": "^2.0.0",
     "passport-google-oauth20": "^2.0.0",
     "path": "^0.12.7",
-    "smtp-server": "^1.17.0",
+    "smtp-server": "^3.21.8",
     "socket.io": "^4.8.1",
     "stripe": "^9.4.0",
     "systeminformation": "^5.25.11",
@@ -43,9 +43,12 @@
     "warn": "^1.0.1"
   },
   "scripts": {
-    "start": "nodemon index.js",
-    "lapsus:setup": "node exec/setup.js",
-    "lapsus:deploy": "node exec/node.js",
-    "lapsus:update": "node exec/update.js"
+    "start": "node index.js",
+    "start-dev": "nodemon index.js",
+    "lapsus:setup": "node src/scripts/setup.js",
+    "lapsus:update": "node src/scripts/update.js"
+  },
+  "overrides": {
+    "qs": "^6.17.1"
   }
 }

@@ -1,168 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title><%= settings.name %></title>
   <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
   <link rel="stylesheet" href="../assets/tailwind.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-  <% if (settings.music == true) { %>
-    <!-- Music Player -->
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-  <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-    <% } %>
-
-  <!-- Inter font -->
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<style>
-  body {
-      font-family: Arial, Helvetica, sans-serif;
-  }
 
-  /* The Modal (background) */
-  .modal {
-      position: fixed;
-      /* Stay in place */
-      z-index: 1;
-      /* Sit on top */
-      padding-top: 100px;
-      /* Location of the box */
-      left: 0;
-      top: 0;
-      width: 100%;
-      /* Full width */
-      height: 100%;
-      /* Full height */
-      overflow: auto;
-      /* Enable scroll if needed */
-      background-color: rgb(0, 0, 0);
-      /* Fallback color */
-      background-color: rgba(0, 0, 0, 0.4);
-      /* Black w/ opacity */
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: 0.5s;
-  }
+<body class="admin-body">
 
-  /* Modal Content */
-  .modal-content {
-      background-color: #fefefe;
-      margin: auto;
-      padding: 40px;
-      width: 30%;
-      border-radius: 16px;
-      margin-top: 12%;
-      transition: 0.5s
-  }
+  <div id="ln-nav"><%- include('components/admin_navigation') %></div>
 
-  .update-icon {
-display: block;
-margin-left: 90%;
-margin-top: -4%;
-width: 10%;
-}
+  <div id="ln-page" class="adm-shell">
+    <main class="adm-main">
+      <div class="adm-container">
+        <header class="adm-hero">
+          <div class="adm-hero-copy">
+            <h1 class="adm-title">Admin Area</h1>
+            <p class="adm-subtitle">Change resources and check if Lapsus Client is up to date.</p>
+          </div>
+        </header>
 
-  .close:hover,
-  .close:focus {
-      color: #000;
-      text-decoration: none;
-      cursor: pointer;
-      transition: 0.5s
-  }
-</style>
+        <% if (req.query.news) { %>
+          <div id="myModal" class="modal"></div>
+        <% } %>
 
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-  <% if (req.query.loggedin) { %>
-  <div class="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p class="text-sm ml-24 leading-6 text-gray-900">
-          You're on the admin area!</strong>
-        </p>
-      </div>
-    </div>
-  <% } %>
-<div>
-<!-- The Modal -->
-<% if (req.query.news) { %>
-<div id="myModal" class="modal">
-      </div>
-  </div>
-</div>
-<% } %>
-  <%- include('components/admin_navigation') %>
-  <div class="md:pl-48 flex flex-col flex-1">
-    <main class="flex-1">
-      <div class="py-6">
-        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-          <!-- Replace with your content -->
-          <!-- This example requires Tailwind CSS v2.0+ -->
-          <div class="lg:flex lg:items-center lg:justify-between mb-8">
-            <div class="min-w-0 flex-1">
-              <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Admin Area</h2>
-              <p class="text-md font-medium text-gray-600">Change resources and check if Lapsus Client is up to date.</p>
+        <div class="adm-grid">
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div class="adm-card-copy">
+                <h2 class="adm-card-title">Version status</h2>
+                <p class="adm-card-sub">Live check against the latest Lapsus Client release.</p>
+              </div>
+              <img id="versionIcon" class="adm-version-badge" alt="" hidden>
             </div>
-          
-  
-</div>
-
-
-<div class="row">
-  <div class="col-md-12 grid-margin stretch-card">
-    <div class="card">
-      <div class="card-body">
-        <form class="forms-sample">
-          <div class="form-group">
-          <p id="latestversion"><span>Fetching...</span></p>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-<script>
-  fetch("https://raw.githubusercontent.com/ManucrackYT/LapsusClient/main/.github/workflows/index.html")
-    .then(res => Promise.resolve(res.json()).then(ver => {
-        let currentver = "<%= settings.version.replace(/"/g, `\\\\"`) %>";
-        const currentVersionParts = currentver.split('.').map(Number);
-        const latestVersionParts = ver.version.split('.').map(Number);
-
-        function isExperimental(current, latest) {
-          for (let i = 0; i < latest.length; i++) {
-            if (current[i] > (latest[i] || 0)) return true; // If current version has a higher segment
-            if (current[i] < (latest[i] || 0)) return false;
-          }
-          return current.length > latest.length; // Handles 2.8 vs 2.8.1 case
-        }
-
-        if (currentver === ver.version) {
-          document.getElementById("latestversion").innerHTML = `<span>You are running Lapsus Client version <code style="color: #007fcc" >v${currentver}</code>. Lapsus Client is up-to-date!</span><img src="/assets/img/no-updates.png" width="100" class="update-icon" />`;
-        } else if (isExperimental(currentVersionParts, latestVersionParts)) {
-          document.getElementById("latestversion").innerHTML = `<span>You are using a experimental version (<code style="color: #007fcc" >v${currentver}</code>) which hasn't been published yet.<br> This version may have bugs or missing features.<br> It is not recommended to use for prouction.</span><img src="/assets/img/dev-version.png" width="100" class="update-icon" />`;
-        } else {
-          document.getElementById("latestversion").innerHTML = `<span>Lapsus Client is <b>not up-to-date!</b> The latest version is <code style="color: #007fcc" >v${ver.version}</code> and you are currently running version <code style="color: #007fcc" >v<%= settings.version %></code>.</span><img src="/assets/img/update-available.png" width="100" class="update-icon" /><center><a href="https://github.com/ManucrackYT/LapsusClient/releases/latest" target="_blank" class="transition delay-100 group relative justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none">Update now</a></center>`;
-        }
-    }));
-</script>
-
-              
-
-    </div>
-  </div>
-</div>
-</div></div>
+            <div class="adm-version" id="latestversion"><span>Fetching...</span></div>
+            <p class="adm-status-message" id="updateProgress" hidden></p>
+            <pre class="adm-update-log" id="updateLog" hidden></pre>
+          </article>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
 
+        <section class="adm-quick" aria-labelledby="admQuickTitle">
+          <h2 class="adm-quick-title" id="admQuickTitle">Manage</h2>
+          <div class="adm-quick-grid">
+            <a href="/admin/coins" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-coins"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Coins</span>
+                <span class="adm-tile-sub">Set, add, or remove user coins</span>
+              </span>
+            </a>
+            <a href="/admin/coupons" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-redeem"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Coupons</span>
+                <span class="adm-tile-sub">Create, inspect, edit, and revoke coupon codes</span>
+              </span>
+            </a>
+            <a href="/admin/news" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-news"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">News</span>
+                <span class="adm-tile-sub">Edit or hide the dashboard news cards</span>
+              </span>
+            </a>
+            <a href="/admin/plans" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-plans"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Plans</span>
+                <span class="adm-tile-sub">Switch a user's package</span>
+              </span>
+            </a>
+            <a href="/admin/resources" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-resources"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Resources</span>
+                <span class="adm-tile-sub">Set or remove user resources</span>
+              </span>
+            </a>
+            <a href="/admin/locations" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-location"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Locations</span>
+                <span class="adm-tile-sub">Manage deployment locations</span>
+              </span>
+            </a>
+            <a href="/admin/software" class="adm-tile">
+              <span class="adm-tile-icon"><svg aria-hidden="true"><use href="#ln-i-software"></use></svg></span>
+              <span class="adm-tile-copy">
+                <span class="adm-tile-title">Software</span>
+                <span class="adm-tile-sub">Manage deployment software and eggs</span>
+              </span>
+            </a>
+          </div>
+        </section>
 
-          <!-- /End replace -->
-        </div>
+        <script>
+          (function () {
+            var versionContainer = document.getElementById("latestversion");
+            var versionIcon = document.getElementById("versionIcon");
+            var progress = document.getElementById("updateProgress");
+            var logElement = document.getElementById("updateLog");
+            if (!versionContainer || !progress) return;
+
+            function escapeHtml(value) {
+              return String(value === undefined || value === null ? "" : value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+            }
+
+            function setVersionIcon(src) {
+              if (!versionIcon) return;
+              versionIcon.src = src;
+              versionIcon.hidden = false;
+            }
+
+            function setProgress(message, state, log) {
+              progress.hidden = !message;
+              progress.textContent = message || "";
+              progress.classList.toggle("is-error", state === "error");
+              progress.classList.toggle("is-success", state === "success");
+
+              if (logElement) {
+                var lines = Array.isArray(log) ? log : [];
+                logElement.hidden = lines.length === 0;
+                logElement.textContent = lines.join("\n");
+              }
+            }
+
+            function renderVersion(data) {
+              if (data.upToDate) {
+                versionContainer.innerHTML = '<span>You are running Lapsus Client version <code>v' + escapeHtml(data.currentVersion) + '</code>. Lapsus Client is up-to-date!</span>';
+                setVersionIcon("/assets/img/no-updates.svg");
+                return;
+              }
+
+              if (data.experimental) {
+                versionContainer.innerHTML = '<span>You are using an experimental version (<code>v' + escapeHtml(data.currentVersion) + '</code>) which hasn\'t been published yet.<br> This version may have bugs or missing features.<br> It is not recommended to use for production.</span>';
+                setVersionIcon("/assets/img/dev-version.svg");
+                return;
+              }
+
+              versionContainer.innerHTML = '<span>Lapsus Client is <b>not up-to-date!</b> The latest version is <code>v' + escapeHtml(data.latestVersion) + '</code> and you are currently running version <code>v' + escapeHtml(data.currentVersion) + '</code>.</span><div class="adm-actions"><button type="button" class="adm-btn" id="adminUpdateBtn">Update to v' + escapeHtml(data.latestVersion) + '</button></div>';
+              setVersionIcon("/assets/img/update-available.svg");
+            }
+
+            function setButtonState(disabled, label) {
+              var button = document.getElementById("adminUpdateBtn");
+              if (!button) return;
+              button.disabled = disabled;
+              if (label) button.textContent = label;
+            }
+
+            async function loadVersion() {
+              versionContainer.innerHTML = "<span>Fetching...</span>";
+              setProgress("", "");
+
+              try {
+                var response = await fetch("/admin/updater/check", { headers: { "Accept": "application/json" }, credentials: "same-origin" });
+                var data = await response.json();
+                if (!response.ok || data.status !== "success") throw new Error(data.message || "Could not check for updates.");
+                renderVersion(data);
+              } catch (error) {
+                versionContainer.innerHTML = '<span>Could not check for updates right now.</span>';
+                setVersionIcon("/assets/img/dev-version.svg");
+                setProgress(error.message || "Could not check for updates right now.", "error");
+              }
+            }
+
+            async function pollStatus() {
+              try {
+                var response = await fetch("/admin/updater/status", { headers: { "Accept": "application/json" }, credentials: "same-origin" });
+                var data = await response.json();
+                if (!response.ok || data.status !== "success") throw new Error(data.message || "Could not read the update status.");
+
+                var update = data.update || {};
+                var state = update.state || "running";
+                setProgress(update.message || "Updating...", state === "error" ? "error" : state === "success" ? "success" : "", update.log);
+
+                if (state === "running" || update.running) {
+                  setTimeout(pollStatus, 1500);
+                } else if (state === "success") {
+                  setButtonState(true, "Update installed");
+                  var button = document.getElementById("adminUpdateBtn");
+                  if (button) button.hidden = true;
+                } else {
+                  setButtonState(false, "Retry update");
+                }
+              } catch (error) {
+                setProgress(error.message || "Could not read the update status.", "error");
+                setTimeout(pollStatus, 3000);
+              }
+            }
+
+            async function startUpdate() {
+              setButtonState(true, "Starting update...");
+              setProgress("Starting update...", "");
+              if (logElement) {
+                logElement.hidden = true;
+                logElement.textContent = "";
+              }
+
+              try {
+                var response = await fetch("/admin/updater/install", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  credentials: "same-origin",
+                  body: "{}"
+                });
+                var data = await response.json();
+                if (!response.ok || data.status !== "success") throw new Error(data.message || "Could not start the update.");
+                setProgress("Update started. Downloading and installing files...", "", (data.update && data.update.log) || []);
+                pollStatus();
+              } catch (error) {
+                setButtonState(false, "Retry update");
+                setProgress(error.message || "Could not start the update.", "error");
+              }
+            }
+
+            versionContainer.addEventListener("click", function (event) {
+              var button = event.target.closest ? event.target.closest("#adminUpdateBtn") : null;
+              if (!button) return;
+              startUpdate();
+            });
+
+            loadVersion();
+
+            fetch("/admin/updater/status", { headers: { "Accept": "application/json" }, credentials: "same-origin" })
+              .then(function (response) { return response.json(); })
+              .then(function (data) {
+                if (data && data.status === "success" && data.update && (data.update.running || data.update.state === "running")) {
+                  setProgress(data.update.message || "Update in progress...", "", data.update.log);
+                  pollStatus();
+                }
+              })
+              .catch(function () { });
+          })();
+        </script>
       </div>
     </main>
   </div>
-</div>
 </body>
+</html>

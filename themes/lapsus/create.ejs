@@ -1,169 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title><%= settings.name %></title>
-    <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="../assets/tailwind.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-    <% if (settings.music == true) { %>
-      <!-- Music Player -->
-      <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-      <% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js" defer></script>
+  <style>
+    :root {
+      --dpl-bg: #F4F4F7;
+      --dpl-surface: #FFFFFF;
+      --dpl-border: #E6E6EE;
+      --dpl-ink: #0B0B12;
+      --dpl-muted: #5B5B6B;
+      --dpl-soft: #F3F4F6;
+      --dpl-line: #ECECF2;
+      --dpl-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --dpl-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body.dpl-body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--dpl-bg);
+      color: var(--dpl-ink);
+      font-family: var(--dpl-font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.dpl-body *,
+    body.dpl-body *::before,
+    body.dpl-body *::after {
+      box-sizing: border-box;
+    }
+
+    .dpl-shell {
+      display: flex;
+      min-height: 100dvh;
+      background: var(--dpl-bg);
+    }
+
+    .dpl-main {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 960px;
+      padding: 40px clamp(12px, 4vw, 40px) 48px;
+      background: var(--dpl-bg);
+    }
+
+    .dpl-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .dpl-hero {
+      max-width: 880px;
+    }
+
+    .dpl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-bottom: 24px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .dpl-chip-dot {
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    .dpl-chip-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dpl-title {
+      margin: 0;
+      color: var(--dpl-ink);
+      font-family: var(--dpl-font-display);
+      font-size: clamp(40px, 5.2vw, 68px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .dpl-subtitle {
+      max-width: 640px;
+      margin: 16px 0 0;
+      color: var(--dpl-muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .dpl-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+      max-width: none;
+      margin-top: 32px;
+      padding: 18px 20px;
+      border: 1px solid rgba(185, 28, 28, 0.22);
+      border-radius: 20px;
+      background: #FEF2F2;
+      color: #991B1B;
+      font-size: 14px;
+      line-height: 1.55;
+      animation: dpl-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .dpl-alert svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: #DC2626;
+    }
+
+    .dpl-alert p {
+      margin: 0;
+    }
+
+    .dpl-alert b {
+      font-weight: 700;
+    }
+
+    @keyframes dpl-shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(2px); }
+      30%, 50%, 70% { transform: translateX(-3px); }
+      40%, 60% { transform: translateX(3px); }
+    }
+
+    /* Wizard shell */
+    .deploy-wizard {
+      width: 100%;
+      max-width: none;
+      margin-top: 40px;
+      padding: clamp(22px, 3vw, 40px);
+      border: 1px solid var(--dpl-border);
+      border-radius: 28px;
+      background: var(--dpl-surface);
+      box-shadow: 0 1px 0 rgba(11, 11, 18, 0.02);
+    }
+
+    .deploy-wizard .wizard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .deploy-wizard .wizard-step-label {
+      margin: 0;
+      color: var(--dpl-ink);
+      font-family: var(--dpl-font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .deploy-wizard .wizard-kicker {
+      margin: 0;
+      color: var(--dpl-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .deploy-wizard .wizard-progress {
+      height: 6px;
+      overflow: hidden;
+      margin-top: 14px;
+      border-radius: 999px;
+      background: var(--dpl-soft);
+    }
+
+    .deploy-wizard .wizard-progress > span {
+      display: block;
+      height: 100%;
+      width: 20%;
+      border-radius: inherit;
+      background: #0B0B12;
+      transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .deploy-wizard .wizard-step {
+      display: none;
+    }
+
+    .deploy-wizard .wizard-step.is-active {
+      display: block;
+      animation: wizard-step-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .deploy-wizard .wizard-step-title {
+      margin: 0;
+      color: var(--dpl-ink);
+      font-family: var(--dpl-font-display);
+      font-size: clamp(24px, 2.6vw, 30px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .deploy-wizard .wizard-step-text {
+      max-width: 560px;
+      margin: 10px 0 0;
+      color: var(--dpl-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .deploy-wizard .wizard-form {
+      margin-top: 32px;
+    }
+
+    .deploy-wizard .wizard-label {
+      display: block;
+      color: var(--dpl-ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .deploy-wizard .wizard-field {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 15px;
+      border: 1px solid #D9D9E3;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--dpl-ink);
+      font-family: var(--dpl-font-body);
+      font-size: 15px;
+      line-height: 1.4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .deploy-wizard .wizard-field::placeholder {
+      color: #A1A1B0;
+    }
+
+    .deploy-wizard .wizard-field:focus {
+      outline: none;
+      border-color: #0B0B12;
+      box-shadow: 0 0 0 3px rgba(11, 11, 18, 0.12);
+    }
+
+    .deploy-wizard .wizard-name-controls {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .deploy-wizard .wizard-name-controls .wizard-field {
+      flex: 1;
+      min-width: 0;
+      margin-top: 0;
+    }
+
+    .deploy-wizard .wizard-generate-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 49px;
+      padding: 0;
+      border: 1px solid #D9D9E3;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--dpl-ink);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .deploy-wizard .wizard-generate-btn:hover {
+      border-color: #0B0B12;
+      background: #F5F5F8;
+    }
+
+    .deploy-wizard .wizard-generate-btn:active {
+      transform: translateY(1px);
+    }
+
+    .deploy-wizard .wizard-generate-btn:focus-visible {
+      outline: 2px solid #0B0B12;
+      outline-offset: 2px;
+    }
+
+    .deploy-wizard .wizard-generate-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .deploy-wizard .wizard-field[aria-invalid="true"],
+    .deploy-wizard .ln-select[aria-invalid="true"] {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .deploy-wizard .wizard-error {
+      margin: 8px 0 0;
+      color: #DC2626;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .deploy-wizard .wizard-error[hidden] {
+      display: none;
+    }
+
+    /* Choice cards */
+    .deploy-wizard .wizard-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .deploy-wizard .wizard-choice-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 1px solid var(--dpl-border);
+      border-radius: 16px;
+      background: var(--dpl-surface);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .deploy-wizard .wizard-choice-card:hover {
+      border-color: rgba(11, 11, 18, 0.3);
+      background: #F9F9FC;
+    }
+
+    .deploy-wizard .wizard-choice-card.is-selected {
+      border-color: #0B0B12;
+      box-shadow: 0 0 0 1px #0B0B12;
+      background: #FFFFFF;
+    }
+
+    .deploy-wizard .wizard-choice-card:focus-within {
+      box-shadow: 0 0 0 3px rgba(11, 11, 18, 0.16);
+    }
+
+    .deploy-wizard .wizard-choice-card.is-selected:focus-within {
+      box-shadow: 0 0 0 1px #0B0B12, 0 0 0 4px rgba(11, 11, 18, 0.16);
+    }
+
+    .deploy-wizard .wizard-choice-card.is-disabled {
+      cursor: not-allowed;
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+    }
+    .deploy-wizard .wizard-choice-card.is-disabled > :not(.wizard-location-bubble) {
+      opacity: 0.55;
+      filter: grayscale(0.35);
+    }
+    .deploy-wizard .wizard-choice-card.is-disabled .wizard-choice-radio,
+    .deploy-wizard .wizard-choice-card.is-disabled .wizard-choice-check {
+      display: none;
+    }
+    .deploy-wizard .wizard-choice-card.is-disabled:hover,
+    .deploy-wizard .wizard-choice-card.is-disabled:focus-within {
+      z-index: 30;
+      border-color: #E5E7EB;
+      background: #F3F4F6;
+    }
+    .deploy-wizard .wizard-location-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%) translateY(4px);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+      transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+      z-index: 20;
+    }
+    .deploy-wizard .wizard-location-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #111827 transparent transparent transparent;
+    }
+    .deploy-wizard .wizard-choice-card.is-disabled:hover .wizard-location-bubble,
+    .deploy-wizard .wizard-choice-card.is-disabled:focus-within .wizard-location-bubble {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .deploy-wizard .wizard-choice-radio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .deploy-wizard .wizard-choice-media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--dpl-soft);
+      box-shadow: inset 0 0 0 1px rgba(11, 11, 18, 0.06);
+    }
+
+    .deploy-wizard .wizard-location-flag {
+      width: 2.75rem;
+      height: 2rem;
+    }
+
+    .deploy-wizard .wizard-software-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .deploy-wizard .wizard-choice-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .deploy-wizard .wizard-location-flag img {
+      object-fit: cover;
+    }
+
+    .deploy-wizard .wizard-software-icon img {
+      object-fit: contain;
+      padding: 0.25rem;
+    }
+
+    .deploy-wizard .wizard-choice-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--dpl-muted);
+    }
+
+    .deploy-wizard .wizard-choice-fallback.is-hidden {
+      display: none;
+    }
+
+    .deploy-wizard .wizard-choice-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .deploy-wizard .wizard-choice-title,
+    .deploy-wizard .wizard-choice-subtitle {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .deploy-wizard .wizard-choice-title {
+      color: var(--dpl-ink);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25rem;
+    }
+
+    .deploy-wizard .wizard-choice-subtitle {
+      margin-top: 2px;
+      color: var(--dpl-muted);
+      font-size: 12px;
+      line-height: 1rem;
+    }
+
+    .deploy-wizard .wizard-choice-check {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0B0B12;
+      color: #FFFFFF;
+    }
+
+    .deploy-wizard .wizard-choice-card.is-selected .wizard-choice-check {
+      display: inline-flex;
+    }
+
+    .deploy-wizard .wizard-choice-empty {
+      grid-column: 1 / -1;
+      padding: 18px;
+      border: 1px dashed rgba(11, 11, 18, 0.18);
+      border-radius: 16px;
+      background: #F9F9FC;
+      color: var(--dpl-muted);
+      font-size: 14px;
+    }
+
+    .deploy-wizard .wizard-choice-grid.is-invalid .wizard-choice-card {
+      border-color: #FCA5A5;
+    }
+
+    /* Resource fields */
+    .deploy-wizard .wizard-resource-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* Review */
+    .deploy-wizard .wizard-review {
+      margin: 24px 0 0;
+      padding: 4px 20px;
+      border: 1px solid var(--dpl-border);
+      border-radius: 18px;
+    }
+
+    .deploy-wizard .wizard-review-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--dpl-line);
+    }
+
+    .deploy-wizard .wizard-review-row:last-child {
+      border-bottom: 0;
+    }
+
+    .deploy-wizard .wizard-review-row dt {
+      color: var(--dpl-muted);
+      font-size: 14px;
+    }
+
+    .deploy-wizard .wizard-review-row dd {
+      margin: 0;
+      color: var(--dpl-ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .deploy-wizard .wizard-hint {
+      margin: 12px 0 0;
+      color: var(--dpl-muted);
+      font-size: 12px;
+    }
+
+    /* Actions */
+    .deploy-wizard .wizard-actions {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .deploy-wizard .wizard-actions-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deploy-wizard .wizard-button,
+    .deploy-wizard .wizard-button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .deploy-wizard .wizard-button {
+      border: 1px solid #000000;
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .deploy-wizard .wizard-button:hover {
+      background: #2A2A38;
+      box-shadow: 0 10px 24px rgba(11, 11, 18, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .deploy-wizard .wizard-button-secondary {
+      border: 1px solid rgba(11, 11, 18, 0.25);
+      background: transparent;
+      color: var(--dpl-ink);
+    }
+
+    .deploy-wizard .wizard-button-secondary:hover {
+      border-color: var(--dpl-ink);
+      background: rgba(11, 11, 18, 0.04);
+      transform: translateY(-1px);
+    }
+
+    .deploy-wizard .wizard-button:active,
+    .deploy-wizard .wizard-button-secondary:active {
+      transform: translateY(1px);
+    }
+
+    .deploy-wizard .wizard-button:focus-visible,
+    .deploy-wizard .wizard-button-secondary:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .deploy-wizard .wizard-button.hidden,
+    .deploy-wizard .wizard-button-secondary.hidden {
+      display: none;
+    }
+
+    @keyframes wizard-step-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Entrance animations */
+    @keyframes dpl-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dpl-title {
+      animation: dpl-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    .dpl-subtitle {
+      animation: dpl-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
+    }
+
+    .dpl-alert {
+      animation:
+        dpl-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards,
+        dpl-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.55s;
+    }
+
+    .deploy-wizard {
+      animation: dpl-rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s backwards;
+    }
+
+    @media (min-width: 640px) {
+      .deploy-wizard .wizard-resource-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .deploy-wizard .wizard-actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .deploy-wizard .wizard-actions-right {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .deploy-wizard .wizard-review-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .deploy-wizard .wizard-review-row dd {
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .dpl-shell { padding-left: var(--ln-space, 4rem); }
+    }
+
+    @media (max-width: 767px) {
+      .dpl-shell { display: block; }
+    }
+
+    @media (max-width: 480px) {
+      .dpl-main { padding: 32px 16px 40px; }
+      .dpl-subtitle { font-size: 16px; }
+      .deploy-wizard { border-radius: 24px; padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dpl-title,
+      .dpl-subtitle,
+      .dpl-alert,
+      .deploy-wizard,
+      .deploy-wizard .wizard-step.is-active {
+        animation: none;
+      }
+
+      .deploy-wizard .wizard-progress > span {
+        transition: none;
+      }
+    }
+  </style>
 </head>
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-<%
-let ram = 0;
-let disk = 0;
-let cpu = 0;
-let servers = pterodactyl.relationships.servers.data.length;
-for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
-    ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
-    disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
-    cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
-}
-%>
-    <%- include('components/navigation') %>
-    <div class="md:pl-48 flex flex-col flex-1">
-      <main class="flex-1">
-        <div class="py-6">
-          <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8 animate__animated animate__fadeInUp">
-            <!-- Replace with your content -->
-            <div class="lg:flex lg:items-center lg:justify-between mb-8">
-              <div class="min-w-0 flex-1">
-                <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Deploy</h2>
-                <p class="text-md font-medium text-gray-600">Deploy a new server on <%= settings.name %>.</p>
-              </div>
-            </div>
-            <% if (req.query.err) { %>
-              <div class="rounded-md bg-white shadow-md p-4 mb-8 animate__animated animate__shakeX">
-                <div class="flex">
-                  <div class="flex-shrink-0">
-                    <!-- Heroicon name: solid/information-circle -->
-                    <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
-                    </svg>
-                  </div>
-                  <div class="ml-3 flex-1 md:flex md:justify-between">
-                    <p class="text-sm text-red-500">
-                                      <% if (req.query.err == "MISSINGVARIABLE") { %>
-                                          You have not filled out all of the server information.
-                                      <% } else if (req.query.err == "ERRORONCREATE") { %>
-                                         This location is having issues right now. Please try again later or use a different location.
-                                      <% } else if (req.query.err == "TOOLITTLECOINS") { %>
-                                         Server creation denied due to remaining debt or insufficient coins. Please ensure that your coins balance is <%= settings.servercreation.cost %> or more. If you have any debt, it must be repaid within 14 days or your account will be suspended.
-                                      <% } else if (req.query.err == "MISSINGEGG") { %>
-                                          The server type for this server is not registered as a valid server type, therefore your server's RAM, disk and/or CPU could not be changed.
-                       <% } else if (req.query.err == "TOOMUCHSERVERS") { %>
-                            Server limit per account is 1. You can upgrade your account to increase this limit.
-              
-                                      <% } else { %>
-                                          <% if (req.query.num) { %>
-                                              <% if (!isNaN(parseFloat(req.query.num))) { %>
-                                                  <% if (req.query.err == "TOOLITTLERAM" || req.query.err == "TOOLITTLEDISK" || req.query.err == "TOOLITTLECPU") { %>
-                                                      You must make a server with at least <b><%= req.query.num %></b>
-                                                      <% if (req.query.err.slice(-3) == "RAM") { %>
-                                                          MB RAM
-                                                      <% } else if (req.query.err.slice(-4) == "DISK") { %>
-                                                          MB disk
-                                                      <% } else { // CPU %>
-                                                          % CPU
-                                                      <% } %>
-                                                      if you want to modified a server with the server type you have selected.
-                                                  <% } else if (req.query.err == "TOOMUCHRAM" || req.query.err == "TOOMUCHDISK" || req.query.err == "TOOMUCHCPU") { %>
-                                                      With the selected server type, you can have a maximum of <b><%= req.query.num %></b>
-                                                      <% if (req.query.err.slice(-3) == "RAM") { %>
-                                                          MB RAM
-                                                      <% } else if (req.query.err.slice(-4) == "DISK") { %>
-                                                          MB disk
-                                                      <% } else { // CPU %>
-                                                          % CPU
-                                                      <% } %>
-                                                      on the server.
-                                                  <% } else if (req.query.err == "EXCEEDRAM" || req.query.err == "EXCEEDDISK" || req.query.err == "EXCEEDCPU") { %>
-                                                      The server could not be modified because you have requested to modified a server that exceeds your plan.
-                                  <% } %>
-                                
-                                <% } %>
-                              <% } else { %>
-                                Failed to create server
+
+<body class="dpl-body">
+
+  <%
+  let ram = 0;
+  let disk = 0;
+  let cpu = 0;
+  let servers = pterodactyl.relationships.servers.data.length;
+  for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
+      ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
+      disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
+      cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
+  }
+  %>
+
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+
+  <div id="ln-page" class="dpl-shell">
+    <main class="dpl-main">
+      <div class="dpl-container">
+        <header class="dpl-hero">
+          <h1 class="dpl-title">Deploy a server.</h1>
+          <p class="dpl-subtitle">Launch a new server on <%= settings.name %> in a few quick steps.</p>
+        </header>
+
+        <% if (req.query.err) { %>
+          <div class="dpl-alert" role="alert">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+            </svg>
+            <p>
+              <% if (req.query.err == "MISSINGVARIABLE") { %>
+                  You have not filled out all of the server information.
+              <% } else if (req.query.err == "ERRORONCREATE") { %>
+                  This location is having issues right now. Please try again later or use a different location.
+              <% } else if (req.query.err == "TOOLITTLECOINS") { %>
+                  Server creation denied due to remaining debt or insufficient coins. Please ensure that your coins balance is <%= settings.servercreation.cost %> or more. If you have any debt, it must be repaid within 14 days or your account will be suspended.
+              <% } else if (req.query.err == "MISSINGEGG") { %>
+                  The server type for this server is not registered as a valid server type, therefore your server's RAM, disk and/or CPU could not be changed.
+              <% } else if (req.query.err == "TOOMUCHSERVERS") { %>
+                  Server limit per account is 1. You can upgrade your account to increase this limit.
+              <% } else { %>
+                  <% if (req.query.num) { %>
+                      <% if (!isNaN(parseFloat(req.query.num))) { %>
+                          <% if (req.query.err == "TOOLITTLERAM" || req.query.err == "TOOLITTLEDISK" || req.query.err == "TOOLITTLECPU") { %>
+                              You must make a server with at least <b><%= req.query.num %></b>
+                              <% if (req.query.err.slice(-3) == "RAM") { %>
+                                  MB RAM
+                              <% } else if (req.query.err.slice(-4) == "DISK") { %>
+                                  MB disk
+                              <% } else { // CPU %>
+                                  % CPU
                               <% } %>
-                                                
-                                      <% } %>
-              </p>
-                  </div>
+                              if you want to modified a server with the server type you have selected.
+                          <% } else if (req.query.err == "TOOMUCHRAM" || req.query.err == "TOOMUCHDISK" || req.query.err == "TOOMUCHCPU") { %>
+                              With the selected server type, you can have a maximum of <b><%= req.query.num %></b>
+                              <% if (req.query.err.slice(-3) == "RAM") { %>
+                                  MB RAM
+                              <% } else if (req.query.err.slice(-4) == "DISK") { %>
+                                  MB disk
+                              <% } else { // CPU %>
+                                  % CPU
+                              <% } %>
+                              on the server.
+                          <% } else if (req.query.err == "EXCEEDRAM" || req.query.err == "EXCEEDDISK" || req.query.err == "EXCEEDCPU") { %>
+                              The server could not be modified because you have requested to modified a server that exceeds your plan.
+                          <% } %>
+                      <% } %>
+                  <% } else { %>
+                      Failed to create server
+                  <% } %>
+              <% } %>
+            </p>
+          </div>
+        <% } %>
+
+        <div class="deploy-wizard" id="deploy-wizard">
+          <div class="wizard-head">
+            <p id="wizard-step-label" class="wizard-step-label" aria-live="polite">Step 1 of 5</p>
+            <p class="wizard-kicker">Server deployment</p>
+          </div>
+          <div class="wizard-progress" role="progressbar" aria-label="Deployment progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+            <span id="wizard-progress-bar"></span>
+          </div>
+
+          <form id="deploy-form" class="wizard-form" novalidate>
+            <section class="wizard-step is-active" data-step="0" aria-labelledby="wizard-title-name">
+              <h2 id="wizard-title-name" class="wizard-step-title">How should your server be called?</h2>
+              <p class="wizard-step-text">Pick a name that makes this server easy to recognize.</p>
+              <div class="wizard-field-group" style="margin-top: 24px;">
+                <label for="name" class="wizard-label">Server name</label>
+                <div class="wizard-name-controls">
+                  <input type="text" class="wizard-field" id="name" name="name" placeholder="e.g. Survival SMP" autocomplete="off" required>
+                  <button type="button" class="wizard-generate-btn" id="generate-name" aria-label="Generate a random server name" title="Generate a random server name">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                      <path d="M21 3v5h-5" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="wizard-error" data-error-for="name" hidden>Please enter a server name.</p>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="1" aria-labelledby="wizard-title-location">
+              <h2 id="wizard-title-location" class="wizard-step-title">Where should it be deployed?</h2>
+              <p class="wizard-step-text">Choose the location closest to your players for the best latency.</p>
+              <div>
+                <%
+                  const locationEntries = Object.entries(settings.api.client.locations || {});
+                  const userPackageName = typeof packagename !== "undefined" ? packagename : (packages ? packages.name : null);
+                  const firstEnabledLocation = locationEntries.find(function (entry) {
+                    const lp = entry[1] && entry[1].package;
+                    const allowed = Array.isArray(lp) ? lp : (lp ? [lp] : null);
+                    return !(allowed && userPackageName && !allowed.includes(userPackageName));
+                  });
+                  const firstLocationId = firstEnabledLocation ? firstEnabledLocation[0] : "";
+                %>
+                <input type="hidden" id="InputLoc" name="location" value="<%= firstLocationId %>">
+                <div class="wizard-choice-grid wizard-location-grid" role="radiogroup" aria-labelledby="wizard-title-location">
+                  <% if (locationEntries.length === 0) { %>
+                    <div class="wizard-choice-empty">No nodes are available for deployment right now.</div>
+                  <% } else { %>
+                    <% locationEntries.forEach(([id, location]) => { 
+                      const iso = String(location.ISO || "").toLowerCase(); 
+                      const fallback = String(location.ISO || "").toUpperCase(); 
+                      const locationPackage = location.package;
+                      const allowedPackages = Array.isArray(locationPackage) ? locationPackage : (locationPackage ? [locationPackage] : null);
+                      const isDisabled = !!(allowedPackages && userPackageName && !allowedPackages.includes(userPackageName));
+                      const isSelected = !isDisabled && id === firstLocationId;
+                    %> 
+                      <label class="wizard-choice-card wizard-location-card<%= isSelected ? " is-selected" : "" %><%= isDisabled ? " is-disabled" : "" %>" data-name="<%= location.name %>" data-city="<%= location.city %>">
+                        <input class="wizard-choice-radio wizard-location-radio" type="radio" name="location-card" value="<%= id %>" <%= isSelected ? "checked" : "" %> <%= isDisabled ? "disabled" : "" %>>
+                        <span class="wizard-choice-media wizard-location-flag">
+                          <span class="wizard-choice-fallback" aria-hidden="true"><%= fallback %></span>
+                          <% if (iso) { %>
+                            <img src="https://flagcdn.com/w80/<%= iso %>.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                          <% } %>
+                        </span>
+                        <span class="wizard-choice-copy">
+                          <span class="wizard-choice-title"><%= location.name %></span>
+                          <span class="wizard-choice-subtitle"><%= location.city %></span>
+                        </span>
+                        <% if (isDisabled) { %>
+                          <span class="wizard-location-bubble" role="status">Your plan doesn't include this location</span>
+                        <% } else { %>
+                          <span class="wizard-choice-check" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M5 10.5L8.5 14L15 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        <% } %>
+                      </label>
+                    <% }) %>
+                  <% } %>
+                </div>
+                <p class="wizard-error" data-error-for="location" hidden>Please choose a location.</p>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="2" aria-labelledby="wizard-title-software">
+              <h2 id="wizard-title-software" class="wizard-step-title">What software should it run?</h2>
+              <p class="wizard-step-text">Pick the server software you want to start with.</p>
+              <div>
+                <%
+                  const softwareEntries = Object.entries(settings.api.client.eggs);
+                  const firstSoftwareId = softwareEntries.length ? softwareEntries[0][0] : "";
+                %>
+                <input type="hidden" id="egg" name="egg" value="<%= firstSoftwareId %>">
+                <div class="wizard-choice-grid wizard-software-grid" role="radiogroup" aria-labelledby="wizard-title-software">
+                  <% if (softwareEntries.length === 0) { %>
+                    <div class="wizard-choice-empty">No software is available for deployment right now.</div>
+                  <% } else { %>
+                    <% softwareEntries.forEach(([id, software], index) => { const display = String(software.display || id); const parts = display.split(" - "); const title = parts.length > 1 ? parts[parts.length - 1] : display; const category = parts.length > 1 ? parts.slice(0, -1).join(" - ") : ""; const icon = String(software.icon || ""); %>
+                      <label class="wizard-choice-card wizard-software-card<%= index === 0 ? " is-selected" : "" %>" data-name="<%= display %>">
+                        <input class="wizard-choice-radio wizard-software-radio" type="radio" name="software-card" value="<%= id %>" <%= index === 0 ? "checked" : "" %>>
+                        <span class="wizard-choice-media wizard-software-icon">
+                          <span class="wizard-choice-fallback<%= icon ? " is-hidden" : "" %>" aria-hidden="true"><%= title.slice(0, 1).toUpperCase() %></span>
+                          <% if (icon) { %>
+                            <img src="<%= icon %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var fallback = this.parentNode.querySelector('.wizard-choice-fallback'); this.remove(); if (fallback) { fallback.classList.remove('is-hidden'); }">
+                          <% } %>
+                        </span>
+                        <span class="wizard-choice-copy">
+                          <span class="wizard-choice-title"><%= title %></span>
+                          <% if (category) { %>
+                            <span class="wizard-choice-subtitle"><%= category %></span>
+                          <% } %>
+                        </span>
+                        <span class="wizard-choice-check" aria-hidden="true">
+                          <svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 10.5L8.5 14L15 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </label>
+                    <% }) %>
+                  <% } %>
+                </div>
+                <p class="wizard-error" data-error-for="software" hidden>Please choose a software type.</p>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="3" aria-labelledby="wizard-title-resources">
+              <h2 id="wizard-title-resources" class="wizard-step-title">How much power does it need?</h2>
+              <p class="wizard-step-text">The fields are pre-filled with the resources available on your plan.</p>
+              <div class="wizard-resource-grid">
+                <div>
+                  <label for="ram" class="wizard-label">RAM (GiB)</label>
+                  <input type="text" inputmode="decimal" autocomplete="off" class="wizard-field" id="ram" name="ram" placeholder="<%= (packages ? packages.ram : 0)/1024 + extraresources.ram/1024 - ram/1024 %>" value="<%= (packages ? packages.ram : 0)/1024 + extraresources.ram/1024 - ram/1024 %>">
+                </div>
+                <div>
+                  <label for="disk" class="wizard-label">Disk (GiB)</label>
+                  <input type="text" inputmode="decimal" autocomplete="off" class="wizard-field" id="disk" name="disk" placeholder="<%= (packages ? packages.disk : 0)/1024 + extraresources.disk/1024 - disk/1024 %>" value="<%= (packages ? packages.disk : 0)/1024 + extraresources.disk/1024 - disk/1024 %>">
+                </div>
+                <div>
+                  <label for="cpu" class="wizard-label">CPU (Cores)</label>
+                  <input type="text" inputmode="decimal" autocomplete="off" class="wizard-field" id="cpu" name="cpu" placeholder="<%= (packages ? packages.cpu : 0)/100 + extraresources.cpu/100 - cpu/100 %>" value="<%= (packages ? packages.cpu : 0)/100 + extraresources.cpu/100 - cpu/100 %>">
                 </div>
               </div>
-                          <% } %>
-            <!-- This example requires Tailwind CSS v2.0+ -->
-            <div class="card">
-              <div class="card-body">
-                  <label for="location">Name:</label><br>
-                  <input type="text" class="transition-transform duration-300 ease-in-out transform hover:scale-105 focus:scale-105 focus:border-gray-400 focus:ring-gray-400 justify-center border border-gray-300 form-control rounded-md" id="name" placeholder="Name">
-                  <br><br>
-                  <label for="location">Location:</label>
-                  <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-                        <!-- Resources -->
-                        <select class="form-control transition ease-in-out delay-100 block w-full flex-1 text-darker rounded-md bg-white
-                        border-gray-300 focus:border-gray-400 focus:ring-gray-400 sm:text-sm" id="InputLoc">
-                      <% if (Object.keys(settings.api.client.locations).length === 0) { %>
-                        <option disabled selected>No nodes available for deployment</option>
-                      <% } else { %>
-                        <% for (let [name, value] of Object.entries(settings.api.client.locations)) { %>
-                          <option value="<%= name %>"><%= value.name %> | <%= value.city %></option>
-                        <% } %>
-                      <% } %>
-                    </select>                    
-                    </div>
-                  <br>
-                  <label for="location">Software:</label>
-                  <select class="form-control transition ease-in-out delay-100 block w-full flex-1 text-darker rounded-md bg-white
-                  border-gray-300 focus:border-gray-400 focus:ring-gray-400 sm:text-sm" id="egg">
-                    <% for (let [name, value] of Object.entries(settings.api.client.eggs)) { %>
-                      <option value="<%= name %>"><%= value.display %></option>
-                    <% } %>
-                  </select>
-                  <br>
-                  <label for="ram">RAM (GiB):</label>
-                  <input type="text" class="focus:border-gray-400 focus:ring-gray-400 transition ease-in-out delay-100 group relative border border-gray-300 flex w-1/4 justify-center form-control rounded-md" id="ram" placeholder="<%= (packages ? packages.ram : 0)/1024 + extraresources.ram/1024 - ram/1024 %>" value="<%= (packages ? packages.ram : 0)/1024 + extraresources.ram/1024 - ram/1024 %>">
-                  <br>
-                  <label for="disk">Disk (GiB):</label>
-                  <input type="text" class="focus:border-gray-400  focus:ring-gray-400 transition ease-in-out delay-100 group relative border border-gray-300 flex w-1/4 justify-center form-control rounded-md" id="disk" placeholder="<%= (packages ? packages.disk : 0)/1024 + extraresources.disk/1024 - disk/1024 %>" value="<%= (packages ? packages.disk : 0)/1024 + extraresources.disk/1024 - disk/1024 %>">
-                  <br>
-                  <label for="cpu">CPU (Cores):</label>
-                  <input type="text" class="focus:border-gray-400 focus:ring-gray-400 transition ease-in-out delay-100 group relative border border-gray-300 flex w-1/4 justify-center form-control rounded-md" id="cpu" placeholder="<%= (packages ? packages.cpu : 0)/100 + extraresources.cpu/100 - cpu/100 %>" value="<%= (packages ? packages.cpu : 0)/100 + extraresources.cpu/100 - cpu/100 %>">
-                  <br>
+              <p class="wizard-error" data-error-for="resources" hidden>Enter valid RAM, disk, and CPU amounts greater than zero.</p>
+            </section>
 
-                  
-                  <button onclick="submitForm()" class="transition-transform duration-200 ease-in-out transform hover:scale-105 active:scale-95 group relative justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-600 focus:outline-none ml-2 animate__animated animate__pulse animate__delay-1s">Deploy</button>
-              <br></div>
-              <script>
-                  async function submitForm() {
-                      let name = encodeURIComponent(document.getElementById("name").value);
-                      let egg = encodeURIComponent(document.getElementById("egg").value);
-                      let ram = encodeURIComponent(document.getElementById("ram").value);
-                      let disk = encodeURIComponent(document.getElementById("disk").value);
-                      let cpu = encodeURIComponent(document.getElementById("cpu").value);
-                      let location = encodeURIComponent(document.getElementById("InputLoc").value);
-                      document.location.href = `/create?name=${name}&egg=${egg}&ram=${ram*1024}&disk=${disk*1024}&cpu=${cpu*100}&location=${location}`;
-                  };
-              </script>
+            <section class="wizard-step" data-step="4" aria-labelledby="wizard-title-review">
+              <h2 id="wizard-title-review" class="wizard-step-title">Ready to deploy?</h2>
+              <p class="wizard-step-text">Review your choices before we create the server.</p>
+              <dl class="wizard-review">
+                <div class="wizard-review-row">
+                  <dt>Name</dt>
+                  <dd id="review-name">—</dd>
+                </div>
+                <div class="wizard-review-row">
+                  <dt>Location</dt>
+                  <dd id="review-location">—</dd>
+                </div>
+                <div class="wizard-review-row">
+                  <dt>Software</dt>
+                  <dd id="review-software">—</dd>
+                </div>
+                <div class="wizard-review-row">
+                  <dt>Resources</dt>
+                  <dd id="review-resources">—</dd>
+                </div>
+              </dl>
+              <p class="wizard-hint">Click deploy when everything looks right.</p>
+            </section>
+
+            <div class="wizard-actions">
+              <button type="button" id="wizard-back" class="wizard-button-secondary">Back</button>
+              <div class="wizard-actions-right">
+                <button type="button" id="wizard-next" class="wizard-button">Next</button>
+                <button type="button" id="wizard-deploy" class="wizard-button hidden">Deploy server</button>
               </div>
-          </div>
-            <!-- /End replace -->
-          </div>
+            </div>
+          </form>
+
+          <script>
+            async function submitForm() {
+              let name = encodeURIComponent(document.getElementById("name").value);
+              let egg = encodeURIComponent(document.getElementById("egg").value);
+              let ram = encodeURIComponent(document.getElementById("ram").value);
+              let disk = encodeURIComponent(document.getElementById("disk").value);
+              let cpu = encodeURIComponent(document.getElementById("cpu").value);
+              let location = encodeURIComponent(document.getElementById("InputLoc").value);
+              document.location.href = `/create?name=${name}&egg=${egg}&ram=${ram * 1024}&disk=${disk * 1024}&cpu=${cpu * 100}&location=${location}`;
+            }
+
+            (function () {
+              var wizard = document.getElementById("deploy-wizard");
+              if (!wizard) {
+                return;
+              }
+
+              var steps = Array.prototype.slice.call(wizard.querySelectorAll(".wizard-step"));
+              var back = document.getElementById("wizard-back");
+              var next = document.getElementById("wizard-next");
+              var deploy = document.getElementById("wizard-deploy");
+              var progressBar = document.getElementById("wizard-progress-bar");
+              var progressWrap = wizard.querySelector("[role='progressbar']");
+              var stepLabel = document.getElementById("wizard-step-label");
+              var form = document.getElementById("deploy-form");
+              var locationInput = document.getElementById("InputLoc");
+              var locationCards = Array.prototype.slice.call(wizard.querySelectorAll(".wizard-location-card"));
+              var locationGrid = wizard.querySelector(".wizard-location-grid");
+              var softwareInput = document.getElementById("egg");
+              var softwareCards = Array.prototype.slice.call(wizard.querySelectorAll(".wizard-software-card"));
+              var softwareGrid = wizard.querySelector(".wizard-software-grid");
+              var current = 0;
+              var nameInput = document.getElementById("name");
+              var generateNameButton = document.getElementById("generate-name");
+              var serverNamePrefixes = ["Neon", "Frost", "Ember", "Lunar", "Solar", "Crimson", "Azure", "Golden", "Shadow", "Silver", "Cosmic", "Turbo", "Mystic", "Wild", "Iron", "Velvet", "Storm", "Pixel", "Nova", "Echo", "Astral", "Cozy", "Vivid", "Arctic"];
+              var serverNameSuffixes = ["Fox", "Realm", "Haven", "Forge", "Peak", "SMP", "Craft", "Nest", "Vault", "Harbor", "Ridge", "Bloom", "Byte", "Orbit", "Grove", "Den", "Arena", "Quest", "Zone", "Core", "Legends", "Saga", "World", "Hub"];
+              var capacity = {
+                ram: Math.max(0, <%= (packages ? packages.ram : 0) + extraresources.ram - ram %>),
+                disk: Math.max(0, <%= (packages ? packages.disk : 0) + extraresources.disk - disk %>),
+                cpu: Math.max(0, <%= (packages ? packages.cpu : 0) + extraresources.cpu - cpu %>),
+                servers: Math.max(0, <%= (packages ? packages.servers : 0) + extraresources.servers - servers %>)
+              };
+              var resourcesError = wizard.querySelector("[data-error-for='resources']");
+              var resourcesErrorDefault = resourcesError ? resourcesError.textContent : "";
+
+              form.addEventListener("submit", function (event) {
+                event.preventDefault();
+              });
+
+              function setLocation(value) {
+                locationInput.value = value;
+
+                locationCards.forEach(function (card) {
+                  var radio = card.querySelector(".wizard-location-radio");
+                  var selected = !!radio && radio.value === value;
+                  card.classList.toggle("is-selected", selected);
+                  if (radio) {
+                    radio.checked = selected;
+                  }
+                });
+              }
+
+              locationCards.forEach(function (card) {
+                var radio = card.querySelector(".wizard-location-radio");
+                if (!radio) {
+                  return;
+                }
+                radio.addEventListener("change", function () {
+                  if (radio.checked) {
+                    setLocation(radio.value);
+                  }
+                });
+              });
+
+              var checkedLocation = wizard.querySelector(".wizard-location-radio:checked");
+              if (checkedLocation) {
+                setLocation(checkedLocation.value);
+              }
+
+              function setSoftware(value) {
+                softwareInput.value = value;
+
+                softwareCards.forEach(function (card) {
+                  var radio = card.querySelector(".wizard-software-radio");
+                  var selected = !!radio && radio.value === value;
+                  card.classList.toggle("is-selected", selected);
+                  if (radio) {
+                    radio.checked = selected;
+                  }
+                });
+              }
+
+              softwareCards.forEach(function (card) {
+                var radio = card.querySelector(".wizard-software-radio");
+                if (!radio) {
+                  return;
+                }
+                radio.addEventListener("change", function () {
+                  if (radio.checked) {
+                    setSoftware(radio.value);
+                  }
+                });
+              });
+
+              function showError(key, show) {
+                var error = wizard.querySelector("[data-error-for='" + key + "']");
+                if (error) {
+                  error.hidden = !show;
+                }
+              }
+
+              function markInvalid(id, invalid) {
+                var field = document.getElementById(id);
+                if (!field) {
+                  return;
+                }
+                if (invalid) {
+                  field.setAttribute("aria-invalid", "true");
+                } else {
+                  field.removeAttribute("aria-invalid");
+                }
+              }
+
+              function randomItem(items) {
+                return items[Math.floor(Math.random() * items.length)];
+              }
+
+              function generateServerName() {
+                var name = randomItem(serverNamePrefixes) + " " + randomItem(serverNameSuffixes);
+                if (Math.random() < 0.2) {
+                  name += " " + (Math.floor(Math.random() * 90) + 10);
+                }
+                return name;
+              }
+
+              function clearErrors() {
+                showError("name", false);
+                showError("location", false);
+                showError("software", false);
+                showError("resources", false);
+                if (resourcesError) {
+                  resourcesError.textContent = resourcesErrorDefault;
+                }
+                markInvalid("name", false);
+                markInvalid("InputLoc", false);
+                markInvalid("ram", false);
+                markInvalid("disk", false);
+                markInvalid("cpu", false);
+                if (locationGrid) {
+                  locationGrid.classList.remove("is-invalid");
+                  locationGrid.removeAttribute("aria-invalid");
+                }
+                if (softwareGrid) {
+                  softwareGrid.classList.remove("is-invalid");
+                  softwareGrid.removeAttribute("aria-invalid");
+                }
+              }
+
+              function validateStep(index, focusInvalid) {
+                clearErrors();
+
+                if (index === 0) {
+                  var name = document.getElementById("name");
+                  var nameOk = name.value.trim().length > 0;
+                  showError("name", !nameOk);
+                  markInvalid("name", !nameOk);
+                  if (!nameOk && focusInvalid) {
+                    name.focus();
+                  }
+                  return nameOk;
+                }
+
+                if (index === 1) {
+                  var locationOk = !!locationInput.value;
+                  showError("location", !locationOk);
+                  if (locationGrid) {
+                    locationGrid.classList.toggle("is-invalid", !locationOk);
+                    if (locationOk) {
+                      locationGrid.removeAttribute("aria-invalid");
+                    } else {
+                      locationGrid.setAttribute("aria-invalid", "true");
+                    }
+                  }
+                  if (!locationOk && focusInvalid) {
+                    var firstLocation = locationCards[0] && locationCards[0].querySelector(".wizard-location-radio");
+                    if (firstLocation) {
+                      firstLocation.focus();
+                    }
+                  }
+                  return locationOk;
+                }
+
+                if (index === 2) {
+                  var softwareOk = !!softwareInput.value;
+                  showError("software", !softwareOk);
+                  if (softwareGrid) {
+                    softwareGrid.classList.toggle("is-invalid", !softwareOk);
+                    if (softwareOk) {
+                      softwareGrid.removeAttribute("aria-invalid");
+                    } else {
+                      softwareGrid.setAttribute("aria-invalid", "true");
+                    }
+                  }
+                  if (!softwareOk && focusInvalid) {
+                    var firstSoftware = softwareCards[0] && softwareCards[0].querySelector(".wizard-software-radio");
+                    if (firstSoftware) {
+                      firstSoftware.focus();
+                    }
+                  }
+                  return softwareOk;
+                }
+
+                if (index === 3) {
+                  var resourceIds = ["ram", "disk", "cpu"];
+                  var firstInvalid = null;
+                  var resourcesOk = true;
+
+                  resourceIds.forEach(function (id) {
+                    var field = document.getElementById(id);
+                    var value = parseFloat(field.value);
+                    var valid = isFinite(value) && value > 0;
+                    markInvalid(id, !valid);
+                    if (!valid && !firstInvalid) {
+                      firstInvalid = field;
+                    }
+                    if (!valid) {
+                      resourcesOk = false;
+                    }
+                  });
+
+                  showError("resources", !resourcesOk);
+                  if (!resourcesOk && focusInvalid && firstInvalid) {
+                    firstInvalid.focus();
+                  }
+                  return resourcesOk;
+                }
+
+                return true;
+              }
+
+              function selectedSoftwareLabel() {
+                var selected = wizard.querySelector(".wizard-software-card.is-selected");
+                return selected ? selected.getAttribute("data-name") || "—" : "—";
+              }
+
+              function formatNumber(value) {
+                var number = parseFloat(value);
+                if (!isFinite(number)) {
+                  return "0";
+                }
+                return String(number);
+              }
+
+              function selectedLocationLabel() {
+                var selected = wizard.querySelector(".wizard-location-card.is-selected");
+                if (!selected) {
+                  return "—";
+                }
+
+                var name = selected.getAttribute("data-name") || "";
+                var city = selected.getAttribute("data-city") || "";
+                return city ? name + " | " + city : name;
+              }
+
+              function updateReview() {
+                var ram = formatNumber(document.getElementById("ram").value);
+                var disk = formatNumber(document.getElementById("disk").value);
+                var cpu = formatNumber(document.getElementById("cpu").value);
+
+                document.getElementById("review-name").textContent = document.getElementById("name").value.trim() || "—";
+                document.getElementById("review-location").textContent = selectedLocationLabel();
+                document.getElementById("review-software").textContent = selectedSoftwareLabel();
+                document.getElementById("review-resources").textContent = ram + " GiB RAM · " + disk + " GiB disk · " + cpu + " CPU";
+              }
+
+              function formatCapacity(value, perUnit) {
+                var number = value / perUnit;
+                return String(Math.round(number * 100) / 100);
+              }
+
+              function checkCapacity() {
+                var ram = parseFloat(document.getElementById("ram").value) * 1024;
+                var disk = parseFloat(document.getElementById("disk").value) * 1024;
+                var cpu = parseFloat(document.getElementById("cpu").value) * 100;
+                var ramOver = ram - capacity.ram > 0.0001;
+                var diskOver = disk - capacity.disk > 0.0001;
+                var cpuOver = cpu - capacity.cpu > 0.0001;
+                var noSlots = capacity.servers <= 0;
+
+                if (!ramOver && !diskOver && !cpuOver && !noSlots) {
+                  return true;
+                }
+
+                var problems = [];
+                if (noSlots) {
+                  problems.push("you have reached your plan's server limit");
+                }
+                if (ramOver) {
+                  problems.push("you only have " + formatCapacity(capacity.ram, 1024) + " GiB RAM available");
+                }
+                if (diskOver) {
+                  problems.push("you only have " + formatCapacity(capacity.disk, 1024) + " GiB disk available");
+                }
+                if (cpuOver) {
+                  problems.push("you only have " + formatCapacity(capacity.cpu, 100) + " CPU cores available");
+                }
+
+                if (resourcesError) {
+                  resourcesError.textContent = "Your plan can't cover this server: " + problems.join(", ") + ".";
+                }
+                showError("resources", true);
+                markInvalid("ram", ramOver);
+                markInvalid("disk", diskOver);
+                markInvalid("cpu", cpuOver);
+                setStep(3, true);
+                return false;
+              }
+
+              function setStep(index, focusFirst) {
+                current = Math.max(0, Math.min(index, steps.length - 1));
+
+                steps.forEach(function (step, stepIndex) {
+                  var active = stepIndex === current;
+                  step.classList.toggle("is-active", active);
+                  step.setAttribute("aria-hidden", String(!active));
+                });
+
+                var isFirst = current === 0;
+                var isReview = current === steps.length - 1;
+
+                back.hidden = isFirst;
+                back.classList.toggle("hidden", isFirst);
+                next.hidden = isReview;
+                next.classList.toggle("hidden", isReview);
+                deploy.hidden = !isReview;
+                deploy.classList.toggle("hidden", !isReview);
+
+                stepLabel.textContent = "Step " + (current + 1) + " of " + steps.length;
+                progressBar.style.width = (((current + 1) / steps.length) * 100) + "%";
+                progressWrap.setAttribute("aria-valuenow", String(current + 1));
+
+                if (isReview) {
+                  updateReview();
+                }
+
+                if (focusFirst) {
+                  var focusable = steps[current].querySelector("input:not([type='hidden']), select, button");
+                  if (focusable) {
+                    focusable.focus();
+                  }
+                }
+              }
+
+              if (generateNameButton && nameInput) {
+                generateNameButton.addEventListener("click", function () {
+                  var currentName = nameInput.value.trim();
+                  var generated = generateServerName();
+                  var attempts = 0;
+
+                  while (generated === currentName && attempts < 5) {
+                    generated = generateServerName();
+                    attempts++;
+                  }
+
+                  nameInput.value = generated;
+                  showError("name", false);
+                  markInvalid("name", false);
+                  nameInput.focus();
+                  updateReview();
+                });
+              }
+
+              next.addEventListener("click", function () {
+                if (validateStep(current, true)) {
+                  setStep(current + 1, true);
+                }
+              });
+
+              back.addEventListener("click", function () {
+                setStep(current - 1, true);
+              });
+
+              deploy.addEventListener("click", function () {
+                for (var stepIndex = 0; stepIndex < steps.length - 1; stepIndex++) {
+                  if (!validateStep(stepIndex, false)) {
+                    setStep(stepIndex, true);
+                    validateStep(stepIndex, true);
+                    return;
+                  }
+                }
+                if (!checkCapacity()) {
+                  return;
+                }
+                submitForm();
+              });
+
+              wizard.addEventListener("keydown", function (event) {
+                var target = event.target;
+                if (event.key !== "Enter" || current === steps.length - 1 || !target || target.tagName !== "INPUT") {
+                  return;
+                }
+                event.preventDefault();
+                if (validateStep(current, true)) {
+                  setStep(current + 1, true);
+                }
+              });
+
+              setLocation(locationInput.value);
+              setSoftware(softwareInput.value);
+              setStep(0, false);
+            })();
+          </script>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/AlertifyJS/1.13.1/alertify.js" integrity="sha512-eOUPKZXJTfgptSYQqVilRmxUNYm0XVHwcRHD4mdtCLWf/fC9XWe98IT8H1xzBkLL4Mo9GL0xWMSJtgS5te9rQA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
+</html>

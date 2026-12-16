@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy - <%= settings.name %></title>
+    <link rel="icon" type="image/png" href="<%= (settings.logo && settings.logo.url) ? settings.logo.url : '/assets/img/logo.png' %>">
+    <link rel="stylesheet" href="../assets/tailwind.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --legal-bg: #F4F4F7;
+            --legal-surface: #FFFFFF;
+            --legal-border: #E6E6EE;
+            --legal-ink: #0B0B12;
+            --legal-muted: #5B5B6B;
+            --legal-soft: #F3F4F6;
+            --legal-line: #ECECF2;
+            --legal-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            --legal-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body.legal-body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--legal-bg);
+            color: var(--legal-ink);
+            font-family: var(--legal-font-body);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body.legal-body *,
+        body.legal-body *::before,
+        body.legal-body *::after {
+            box-sizing: border-box;
+        }
+
+        .legal-shell {
+            display: flex;
+            min-height: 100dvh;
+            background: var(--legal-bg);
+        }
+
+        .legal-main {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 40px clamp(16px, 4vw, 40px) 56px;
+            background: var(--legal-bg);
+        }
+
+        .legal-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .legal-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .legal-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--legal-ink);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .legal-brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #FFFFFF;
+            border: 1px solid var(--legal-border);
+        }
+
+        .legal-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legal-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid rgba(11, 11, 18, 0.18);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--legal-ink);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        }
+
+        .legal-pill:hover {
+            border-color: rgba(11, 11, 18, 0.35);
+            background: rgba(11, 11, 18, 0.04);
+        }
+
+        .legal-pill.is-current {
+            border-color: rgba(11, 11, 18, 0.35);
+            background: rgba(11, 11, 18, 0.06);
+        }
+
+        .legal-pill-primary {
+            border-color: #000;
+            background: #000;
+            color: #FFFFFF;
+        }
+
+        .legal-pill-primary:hover {
+            border-color: #2A2A38;
+            background: #2A2A38;
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(11, 11, 18, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .legal-pill:focus-visible {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        .legal-hero {
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .legal-title {
+            margin: 0;
+            color: var(--legal-ink);
+            font-family: var(--legal-font-display);
+            font-size: clamp(40px, 5.2vw, 64px);
+            font-weight: 600;
+            line-height: 1.02;
+            letter-spacing: -0.045em;
+        }
+
+        .legal-subtitle {
+            max-width: 640px;
+            margin: 16px 0 0;
+            color: var(--legal-muted);
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        .legal-card {
+            padding: clamp(24px, 4vw, 52px);
+            border: 1px solid var(--legal-border);
+            border-radius: 26px;
+            background: var(--legal-surface);
+            box-shadow: 0 1px 0 rgba(11, 11, 18, 0.02);
+        }
+
+        .legal-meta {
+            margin: 0 0 22px;
+            color: var(--legal-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .legal-card h2 {
+            margin: 36px 0 10px;
+            color: var(--legal-ink);
+            font-family: var(--legal-font-display);
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .legal-card h2:first-of-type {
+            margin-top: 28px;
+        }
+
+        .legal-card p,
+        .legal-card li {
+            color: #33333F;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .legal-card p {
+            margin: 0 0 14px;
+        }
+
+        .legal-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-card ul {
+            margin: 10px 0 16px;
+            padding-left: 22px;
+        }
+
+        .legal-card li + li {
+            margin-top: 6px;
+        }
+
+        .legal-card strong {
+            color: var(--legal-ink);
+            font-weight: 600;
+        }
+
+        .legal-card a {
+            color: var(--legal-ink);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-color: rgba(11, 11, 18, 0.35);
+        }
+
+        .legal-card a:hover {
+            text-decoration-color: var(--legal-ink);
+        }
+
+        .legal-notice {
+            margin-top: 30px;
+            padding: 16px 18px;
+            border: 1px solid var(--legal-line);
+            border-radius: 14px;
+            background: var(--legal-soft);
+            color: var(--legal-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .legal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            color: var(--legal-muted);
+            font-size: 13px;
+        }
+
+        .legal-footer-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legal-footer a {
+            color: var(--legal-muted);
+            text-decoration: none;
+            transition: color 150ms ease;
+        }
+
+        .legal-footer a:hover {
+            color: var(--legal-ink);
+            text-decoration: underline;
+        }
+
+        @keyframes legal-rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .legal-title {
+            animation: legal-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        }
+
+        .legal-subtitle {
+            animation: legal-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
+        }
+
+        .legal-card {
+            animation: legal-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .legal-title,
+            .legal-subtitle,
+            .legal-card {
+                animation: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .legal-shell.legal-has-nav {
+                padding-left: var(--ln-space, 4rem);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .legal-shell {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .legal-main {
+                padding: 32px 16px 44px;
+            }
+            .legal-topbar {
+                margin-bottom: 28px;
+            }
+            .legal-title {
+                font-size: clamp(34px, 9vw, 48px);
+            }
+            .legal-subtitle {
+                font-size: 16px;
+            }
+            .legal-card {
+                padding: 24px 20px;
+                border-radius: 22px;
+            }
+            .legal-card h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body class="legal-body">
+    <%
+        var isLoggedIn = !!(userinfo && pterodactyl && pterodactyl.relationships);
+        var hasNav = isLoggedIn && coins != null;
+    %>
+
+    <% if (hasNav) { %>
+        <div id="ln-nav"><%- include('components/navigation') %></div>
+    <% } %>
+
+    <div id="ln-page" class="legal-shell<%= hasNav ? ' legal-has-nav' : '' %>">
+        <main class="legal-main">
+            <div class="legal-container">
+                <% if (!hasNav) { %>
+                    <header class="legal-topbar">
+                        <a class="legal-brand" href="/">
+                            <img src="<%= (settings.logo && settings.logo.url) ? settings.logo.url : '/assets/img/logo.png' %>" alt="">
+                            <span><%= settings.name %></span>
+                        </a>
+                        <nav class="legal-nav" aria-label="Legal pages">
+                            <a href="/terms" class="legal-pill">Terms of Service</a>
+                            <a href="/privacy" class="legal-pill is-current" aria-current="page">Privacy Policy</a>
+                            <a href="<%= isLoggedIn ? '/dashboard' : '/login' %>" class="legal-pill legal-pill-primary"><%= isLoggedIn ? 'Dashboard' : 'Sign in' %></a>
+                        </nav>
+                    </header>
+                <% } %>
+
+                <header class="legal-hero">
+                    <h1 class="legal-title">Privacy Policy</h1>
+                    <p class="legal-subtitle">How <%= settings.name %> collects, uses, and protects your data.</p>
+                </header>
+
+                <article class="legal-card">
+                    <p class="legal-meta">Last updated: December 3, 2026</p>
+
+                    <p>This Privacy Policy explains how <%= settings.name %> ("we," "us," or "our") collects, uses, and shares information when you use our website and hosting dashboard (the "Service").</p>
+
+                    <h2>1. Who is responsible for your data</h2>
+                    <p>The operator of <%= settings.name %> is responsible for the personal data processed through the Service. You can contact us through our support community: <a href="<%= settings.discord_server || '#' %>" target="_blank" rel="noopener noreferrer">Contact support</a>.</p>
+
+                    <h2>2. Information we collect</h2>
+                    <p>We collect the following categories of information:</p>
+                    <ul>
+                        <li><strong>Sign-in and profile data.</strong> When you sign in with Discord or Google, we receive your user ID, username, display name, email address, avatar, and related profile information you authorize.</li>
+                        <li><strong>Account and hosting data.</strong> Your panel user ID, username, email, server names, server resources, plan or package, coins, resource balances, renewal dates, and support or moderation records.</li>
+                        <li><strong>Technical and security data.</strong> IP address, approximate location derived from your IP, browser and device information, timestamps, session identifiers, cookies, and security logs used to detect abuse, duplicate accounts, and attacks.</li>
+                        <li><strong>Advertising data.</strong> Our advertising partners, including Adsterra, may collect cookie, device, and ad-interaction data when ads are displayed. Their handling of that data is governed by their own privacy policies.</li>
+                        <li><strong>Communications.</strong> Information you send to us through support channels, including the content of your messages.</li>
+                    </ul>
+
+                    <h2>3. How we use information</h2>
+                    <p>We use personal data to:</p>
+                    <ul>
+                        <li>Authenticate you and create or manage your account.</li>
+                        <li>Provide, operate, secure, and improve the Service.</li>
+                        <li>Provision and manage hosting servers and resources.</li>
+                        <li>Prevent fraud, abuse, duplicate accounts, and attacks.</li>
+                        <li>Display advertising that supports the Service and calculate ad-based rewards.</li>
+                        <li>Respond to support requests and enforce our Terms of Service.</li>
+                        <li>Comply with legal obligations and protect our rights.</li>
+                    </ul>
+
+                    <h2>4. Legal bases for processing</h2>
+                    <p>Where data protection law requires a legal basis, we rely on one or more of the following: performance of a contract with you, our legitimate interests in operating and securing the Service, your consent (for example, where required for certain cookies or advertising), and compliance with legal obligations.</p>
+
+                    <h2>5. Cookies and similar technologies</h2>
+                    <p>We use essential cookies to keep you signed in, protect against cross-site request forgery, remember your selected theme, and maintain security. Third-party advertising partners such as Adsterra may set their own cookies or use similar technologies when ads are shown. You can control cookies through your browser settings, but disabling essential cookies may prevent you from using the Service.</p>
+
+                    <h2>6. How we share information</h2>
+                    <p>We do not sell your personal data. We may share information with:</p>
+                    <ul>
+                        <li><strong>Service providers.</strong> Hosting, database, infrastructure, and security providers that help us operate the Service.</li>
+                        <li><strong>Authentication providers.</strong> Discord and Google, as needed to sign you in.</li>
+                        <li><strong>Panel provider.</strong> The third-party Pterodactyl panel used to host and manage servers.</li>
+                        <li><strong>Advertising partners.</strong> Adsterra and related ad technology providers, to display ads and measure ad performance.</li>
+                        <li><strong>Legal and safety.</strong> Authorities or other parties when required by law or necessary to protect rights, safety, and security.</li>
+                    </ul>
+                    <p>Third-party providers process data under their own terms. You can review the privacy policies of <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>, and <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra</a>.</p>
+
+                    <h2>7. Retention</h2>
+                    <p>We keep account data while your account is active and for a reasonable period afterward to resolve disputes, prevent abuse, and meet legal obligations. Security logs and backups may be retained for shorter or longer periods depending on operational and legal needs. Ad partners retain data according to their own policies.</p>
+
+                    <h2>8. Security</h2>
+                    <p>We use reasonable technical and organizational measures to protect personal data, including secure session handling, access controls, and abuse monitoring. No system is completely secure, and we cannot guarantee absolute security.</p>
+
+                    <h2>9. Your rights</h2>
+                    <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, request data portability, or withdraw consent. You may also have the right to lodge a complaint with your local data protection authority.</p>
+                    <p>To exercise these rights, contact us through our support community. We may need to verify your identity before responding. Deleting required account data may result in loss of access to the Service.</p>
+
+                    <h2>10. Children</h2>
+                    <p>The Service is not intended for children under 16, or the minimum age required in your country. We do not knowingly collect personal data from children below that age. If you believe a child has provided personal data, contact us so we can remove it.</p>
+
+                    <h2>11. International transfers</h2>
+                    <p>Our providers may process data in countries other than your own. Where required, we rely on appropriate safeguards for international transfers, such as standard contractual clauses or equivalent legal mechanisms.</p>
+
+                    <h2>12. Changes to this policy</h2>
+                    <p>We may update this Privacy Policy from time to time. The revised version will be posted on this page with a new effective date. Material changes may also be announced through the Service or our support community.</p>
+
+                    <h2>13. Contact</h2>
+                    <p>Questions or requests about this Privacy Policy can be sent through our support community: <a href="<%= settings.discord_server || '#' %>" target="_blank" rel="noopener noreferrer">Contact support</a>.</p>
+
+                    <div class="legal-notice">This document is a general template and is not legal advice. You should review it with a qualified professional and adapt it to your jurisdiction, business structure, and actual data practices, including the specific configuration of your panel and advertising providers.</div>
+                </article>
+
+                <footer class="legal-footer">
+                    <span>&copy; 2026 <%= settings.name %></span>
+                    <span class="legal-footer-links">
+                        <a href="/terms">Terms of Service</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="<%= isLoggedIn ? '/dashboard' : '/' %>"><%= isLoggedIn ? 'Dashboard' : 'Back to login' %></a>
+                    </span>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

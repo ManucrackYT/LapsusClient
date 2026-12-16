@@ -1,530 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title><%= settings.name %></title>
   <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
   <link rel="stylesheet" href="../assets/tailwind.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-  <% if (settings.music == true) { %>
-    <!-- Music Player -->
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-  <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-    <% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Inter font -->
+  <style>
+    :root {
+      --srv-bg: #F4F4F7;
+      --srv-surface: #FFFFFF;
+      --srv-border: #E6E6EE;
+      --srv-ink: #0B0B12;
+      --srv-muted: #5B5B6B;
+      --srv-soft: #F3F4F6;
+      --srv-line: #ECECF2;
+      --srv-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --srv-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
 
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    body.srv-body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--srv-bg);
+      color: var(--srv-ink);
+      font-family: var(--srv-font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
+    body.srv-body *,
+    body.srv-body *::before,
+    body.srv-body *::after {
+      box-sizing: border-box;
+    }
+
+    body.srv-modal-open {
+      overflow: hidden;
+    }
+
+    .srv-shell {
+      display: flex;
+      min-height: 100dvh;
+      background: var(--srv-bg);
+    }
+
+    .srv-main {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 960px;
+      padding: 40px clamp(12px, 4vw, 40px) 48px;
+      background: var(--srv-bg);
+    }
+
+    .srv-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .srv-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .srv-hero-copy {
+      min-width: 0;
+      max-width: 760px;
+    }
+
+    .srv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-bottom: 24px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .srv-chip-muted {
+      background: var(--srv-soft);
+      color: var(--srv-muted);
+    }
+
+    .srv-chip-dot {
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    .srv-chip-muted .srv-chip-dot {
+      background: #9CA3AF;
+    }
+
+    .srv-chip-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .srv-title {
+      margin: 0;
+      color: var(--srv-ink);
+      font-family: var(--srv-font-display);
+      font-size: clamp(40px, 5.2vw, 68px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .srv-subtitle {
+      max-width: 640px;
+      margin: 16px 0 0;
+      color: var(--srv-muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .srv-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+    }
+
+    .srv-deploy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: #000;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .srv-deploy-btn:hover {
+      background: #2A2A38;
+      box-shadow: 0 10px 24px rgba(11, 11, 18, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .srv-deploy-btn:active {
+      transform: translateY(1px);
+    }
+
+    .srv-btn-icon {
+      display: block;
+      flex: none;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .srv-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 28px;
+      border: 1px solid var(--srv-border);
+      border-radius: 26px;
+      background: var(--srv-surface);
+      box-shadow: 0 1px 0 rgba(11, 11, 18, 0.02);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .srv-card:hover {
+      border-color: rgba(11, 11, 18, 0.35);
+      box-shadow: 0 12px 32px rgba(11, 11, 18, 0.08);
+    }
+
+    .srv-card:only-child {
+      max-width: 760px;
+    }
+
+    .srv-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .srv-card-copy {
+      min-width: 0;
+    }
+
+    .srv-card-title {
+      margin: 0;
+      overflow: hidden;
+      color: var(--srv-ink);
+      font-family: var(--srv-font-display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .srv-card-id {
+      margin: 6px 0 0;
+      color: var(--srv-muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .srv-card-id-value {
+      color: var(--srv-ink);
+      font-weight: 500;
+    }
+
+    .srv-card-tag {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--srv-soft);
+      color: var(--srv-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .srv-card-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9CA3AF; flex: none; }
+    .srv-card-tag.is-online { background: #DCFCE7; color: #166534; }
+    .srv-card-tag.is-online::before { background: #22C55E; }
+    .srv-card-tag.is-starting { background: #FEF3C7; color: #92400E; }
+    .srv-card-tag.is-starting::before { background: #F59E0B; }
+    .srv-card-tag.is-offline { background: #F3F4F6; color: #4B5563; }
+    .srv-card-tag.is-offline::before { background: #9CA3AF; }
+
+    .srv-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .srv-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .srv-action-link.srv-power-btn {
+      width: auto;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      gap: 0;
+      flex: 0 0 auto;
+      border-color: #000;
+      background: #000;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .srv-power-label {
+      display: grid;
+      grid-template-columns: 0fr;
+      flex: none;
+      margin-left: 0;
+      opacity: 0;
+      transition: grid-template-columns 200ms ease, margin-left 200ms ease, opacity 140ms ease;
+    }
+
+    .srv-power-label > span {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .srv-action-link.srv-power-btn:hover {
+      border-color: #2A2A38;
+      background: #2A2A38;
+      color: #FFFFFF;
+    }
+
+    .srv-action-link.srv-power-btn:hover .srv-power-label,
+    .srv-action-link.srv-power-btn:focus-visible .srv-power-label {
+      grid-template-columns: 1fr;
+      margin-left: 7px;
+      opacity: 1;
+    }
+
+    .srv-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .srv-action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border: 1px solid rgba(11, 11, 18, 0.18);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--srv-ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .srv-action-link:hover {
+      border-color: rgba(11, 11, 18, 0.35);
+      background: rgba(11, 11, 18, 0.04);
+    }
+
+    .srv-action-link svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .srv-action-link-danger:hover {
+      border-color: #B91C1C;
+      background: rgba(185, 28, 28, 0.05);
+      color: #B91C1C;
+    }
+
+    .srv-action-link.srv-overview-btn {
+      border-color: #000;
+      background: #000;
+      color: #FFFFFF;
+    }
+
+    .srv-action-link.srv-overview-btn:hover {
+      border-color: #2A2A38;
+      background: #2A2A38;
+      color: #FFFFFF;
+    }
+
+    .srv-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .srv-spec {
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--srv-line);
+      border-radius: 14px;
+      background: #F8F8FC;
+    }
+
+    .srv-spec-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      color: var(--srv-muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .srv-spec-label svg {
+      width: 12px;
+      height: 12px;
+      flex: none;
+    }
+
+    .srv-spec-value {
+      display: block;
+      margin-top: 5px;
+      overflow: hidden;
+      color: var(--srv-ink);
+      font-family: var(--srv-font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .srv-spec-unit {
+      color: var(--srv-muted);
+      font-family: var(--srv-font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .srv-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      padding: 56px 24px;
+      border: 1px solid var(--srv-border);
+      border-radius: 28px;
+      background: var(--srv-surface);
+      text-align: center;
+    }
+
+    .srv-empty-img {
+      width: 96px;
+      height: 96px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--srv-soft);
+      object-fit: contain;
+    }
+
+    .srv-empty-title {
+      margin: 24px 0 0;
+      color: var(--srv-ink);
+      font-family: var(--srv-font-display);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .srv-empty-text {
+      max-width: 420px;
+      margin: 8px 0 0;
+      color: var(--srv-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .srv-empty .srv-deploy-btn {
+      margin-top: 24px;
+    }
+
+    .srv-notice {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border: 1px dashed rgba(11, 11, 18, 0.18);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .srv-notice p {
+      margin: 0;
+      color: var(--srv-muted);
+      font-size: 15px;
+    }
+
+    .srv-list-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .srv-list-layout .srv-grid {
+      flex: 1 1 0;
+      min-width: 0;
+      margin-top: 0;
+    }
+
+    .srv-list-layout .srv-card,
+    .srv-list-layout .srv-card:only-child {
+      width: 100%;
+      max-width: none;
+    }
+
+    .srv-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .srv-modal.is-open {
+      display: flex;
+    }
+
+    .srv-modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+      padding: 28px;
+      border: 1px solid var(--srv-border);
+      border-radius: 20px;
+      background: #FFFFFF;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    .srv-modal-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid var(--srv-border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--srv-muted);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .srv-modal-x:hover {
+      border-color: #D1D5DB;
+      background: #F9FAFB;
+      color: #000000;
+    }
+
+    .srv-modal-title {
+      max-width: 340px;
+      margin: 0;
+      color: var(--srv-ink);
+      font-family: var(--srv-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .srv-modal-sub {
+      margin: 18px 0 0;
+      color: var(--srv-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .srv-modal-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--srv-muted);
+      font-size: 14px;
+      line-height: 1.7;
+      list-style: disc outside;
+    }
+
+    .srv-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .srv-modal-continue,
+    .srv-modal-cancel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .srv-modal-continue {
+      border: 1px solid #000;
+      background: #000;
+      color: #FFFFFF;
+    }
+
+    .srv-modal-continue:hover {
+      background: #2A2A38;
+      box-shadow: 0 10px 22px rgba(11, 11, 18, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .srv-modal-cancel {
+      border: 1px solid rgba(11, 11, 18, 0.25);
+      background: transparent;
+      color: var(--srv-ink);
+    }
+
+    .srv-modal-cancel:hover {
+      border-color: var(--srv-ink);
+      background: rgba(11, 11, 18, 0.04);
+      transform: translateY(-1px);
+    }
+
+    .srv-deploy-btn:focus-visible,
+    .srv-action-link:focus-visible,
+    .srv-modal-x:focus-visible,
+    .srv-modal-continue:focus-visible,
+    .srv-modal-cancel:focus-visible {
+      outline: 2px solid #000;
+      outline-offset: 2px;
+    }
+
+    /* Entrance animations */
+    @keyframes srv-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes srv-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .srv-title {
+      animation: srv-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    .srv-subtitle {
+      animation: srv-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
+    }
+
+    .srv-hero-actions {
+      animation: srv-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
+    }
+
+    .srv-empty {
+      animation: srv-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
+    }
+
+    .srv-notice {
+      animation: srv-fade 0.5s ease 0.3s backwards;
+    }
+
+    .srv-grid .srv-card {
+      animation: srv-fade 0.55s ease backwards;
+    }
+
+    .srv-grid .srv-card:nth-child(1) { animation-delay: 0.08s; }
+    .srv-grid .srv-card:nth-child(2) { animation-delay: 0.14s; }
+    .srv-grid .srv-card:nth-child(3) { animation-delay: 0.2s; }
+    .srv-grid .srv-card:nth-child(4) { animation-delay: 0.26s; }
+    .srv-grid .srv-card:nth-child(5) { animation-delay: 0.32s; }
+    .srv-grid .srv-card:nth-child(6) { animation-delay: 0.38s; }
+    .srv-grid .srv-card:nth-child(n+7) { animation-delay: 0.44s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .srv-title,
+      .srv-subtitle,
+      .srv-hero-actions,
+      .srv-empty,
+      .srv-notice,
+      .srv-grid .srv-card {
+        animation: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .srv-shell { padding-left: var(--ln-space, 4rem); }
+    }
+
+    @media (max-width: 767px) {
+      .srv-shell { display: block; }
+      .srv-list-layout { flex-direction: column; }
+    }
+
+    @media (max-width: 640px) {
+      .srv-hero { align-items: flex-start; }
+      .srv-hero-actions { padding-bottom: 0; }
+      .srv-deploy-btn { width: 100%; }
+      .srv-card { padding: 22px; border-radius: 24px; }
+      .srv-card-actions { flex-direction: column; align-items: stretch; }
+      .srv-card-links { justify-content: space-between; }
+      .srv-action-link { flex: 1; }
+      .srv-modal-panel { padding: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .srv-main { padding: 32px 16px 40px; }
+      .srv-subtitle { font-size: 16px; }
+      .srv-card { padding: 20px; }
+      .srv-card-title { font-size: 23px; }
+      .srv-spec { padding: 10px; }
+      .srv-spec-value { font-size: 18px; }
+      .srv-spec-unit { font-size: 10px; }
+      .srv-modal { padding: 16px; }
+      .srv-modal-panel { padding: 22px; border-radius: 18px; }
+      .srv-modal-actions { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 360px) {
+      .srv-spec-label svg { display: none; }
+    }
+
+    @media (max-width: 340px) {
+      .srv-spec { padding: 9px 8px; }
+      .srv-spec-label { font-size: 9px; letter-spacing: 0.08em; }
+      .srv-spec-value { font-size: 16px; }
+      .srv-spec-unit { font-size: 9px; }
+    }
+  </style>
 </head>
 
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-
-  <%- include('components/navigation') %>
-
-  <div class="md:pl-48 flex flex-col flex-1">
-
-    <main class="flex-1">
-
-      <div class="py-6">
-
-        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-
-          <!-- Replace with your content -->
-
-          <!-- This example requires Tailwind CSS v2.0+ -->
-
-          <div class="lg:flex lg:items-center lg:justify-between">
-
-              <div class="min-w-0 flex-1">
-
-                <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Servers</h2>
-
-                <p class="text-md font-medium text-gray-600">A list of all of your servers on <%= settings.name %>.</p>
-
-              </div>
-
-              <div class="mt-5 flex lg:ml-4 lg:mt-0">
-
-                <span class="sm:ml-3">
-
-                  <a href="../servers/new" type="button" class="transition inline-flex items-center rounded-md bg-black-600 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-black-500/50 hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-600">
-
-                    <svg  class="-ml-0.5 mr-1.5 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
-
-                    </svg>                                           
-
-                    Deploy
-
-                  </a>
-
-                </span>
-
-              </div>
-
-            </div>
-
-          <% if (pterodactyl.relationships.servers.data.length == 0) { %>
-
-              <div class="flex flex-col items-center justify-center h-full mt-8">
-
-                  <img src="/assets/img/tree.png" class="w-24 h-24 bg-white p-2 rounded-lg" />
-
-                  <p class="text-center text-2xl font-bold text-gray-900 mt-6">No servers found</p>
-
-                  <p class="text-center text-gray-500">You have no servers, like a tree with no fruit.</p>
-
-              </div>
-
-              <% } else { %>
-
-                <style>
-
-                  body {
-
-                      font-family: Arial, Helvetica, sans-serif;
-
-                  }
-
-              
-
-                  /* The Modal (background) */
-
-                  .modal {
-
-                      display: none;
-
-                      /* Hidden by default */
-
-                      position: fixed;
-
-                      /* Stay in place */
-
-                      z-index: 1;
-
-                      /* Sit on top */
-
-                      padding-top: 100px;
-
-                      /* Location of the box */
-
-                      left: 0;
-
-                      top: 0;
-
-                      width: 100%;
-
-                      /* Full width */
-
-                      height: 100%;
-
-                      /* Full height */
-
-                      overflow: auto;
-
-                      /* Enable scroll if needed */
-
-                      background-color: rgb(0, 0, 0);
-
-                      /* Fallback color */
-
-                      background-color: rgba(0, 0, 0, 0.4);
-
-                      /* Black w/ opacity */
-
-                      backdrop-filter: blur(10px);
-
-                      -webkit-backdrop-filter: blur(10px);
-
-                  }
-
-              
-
-                  /* Modal Content */
-
-                  .modal-content {
-
-                      background-color: #fefefe;
-
-                      margin: auto;
-
-                      padding: 40px;
-
-                      width: 30%;
-
-                      border-radius: 16px;
-
-                      margin-top: 12%
-
-                  }
-
-              
-
-                  .close:hover,
-
-                  .close:focus {
-
-                      color: #000;
-
-                      text-decoration: none;
-
-                      cursor: pointer;
-
-                  }
-
-              </style>
-
-                <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-
-                <% for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) { %>    
-                  
-
-                 <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6">
-
-                  <div class="lg:flex lg:items-center lg:justify-between">
-
-                      <div class="min-w-0 flex-1">
-
-                        <h2 class="text-lg font-bold text-gray-900 sm:truncate sm:text-2xl sm:tracking-tight"><%= pterodactyl.relationships.servers.data[i].attributes.name.length > 40 ? pterodactyl.relationships.servers.data[i].attributes.name.slice(0, 40) + "..." : pterodactyl.relationships.servers.data[i].attributes.name %></h2>
-
-                        <p class="text-md font-medium text-gray-600">Server ID: <%= pterodactyl.relationships.servers.data[i].attributes.identifier %></p>
-
-                      </div>
-
-                      <div class="mt-5 flex lg:ml-4 lg:mt-0">
-
-                        <span class="sm:ml-3">
-
-                          <a id="start<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>" onclick="start('<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>')" class="transition inline-flex items-center rounded-md bg-black-600 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">    
-
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-
-<path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1 0 12.728 0M12 3v9" />
-
-</svg>
-
-
-
-                          </a>
-
-                             <a id="restart<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>" onclick="restart('<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>')" class="transition inline-flex items-center rounded-md bg-black-600 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">    
-
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-
-<path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-
-</svg>
-
-
-
-                          </a> 
-
-                          <a id="stop<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>" onclick="stop('<%= pterodactyl.relationships.servers.data[i].attributes.identifier %>')" class="transition inline-flex items-center rounded-md bg-black-600 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">    
-
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-
-                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                <path fill="white" d="M160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96z"/>
-                              </svg>
-                              
-
-</svg>
-
-
-
-                          </a>
-
-                          <a href="../edit?id=<%= pterodactyl.relationships.servers.data[i].attributes.id %>" class="transition inline-flex items-center rounded-md bg-black-600 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">    
-
-                            <svg class="-ml-0.5 mr-1.5 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-
-                            </svg>  Edit                                             
-
-                          </a>
-
-                          <a id="myBtn" class="ml-1 transition inline-flex border border-gray-200 items-center rounded-md bg-gray-100 px-3 py-2 text-sm font-semibold text-red-500 hover:bg-gray-100 hover:border-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">     
-
-                            <svg class="-ml-0.5 mr-1.5 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-
-                            </svg> Delete                                                                         
-             
-
-                            <script>
-
-                              async function start(id) {
-
-                                try {
-
-                                  let response = await fetch(`/api/servers/start?id=${id}&user=<%= userinfo.id %>`);
-
-                                  const data = await response.json();
-
-                                  if (data.success == true) {
-
-                                    document.getElementById(`start${id}`);
-                                    alertify.set('notifier','position', 'bottom-center');
-                                    alertify.success('Server started!');
-
-                                  } else {
-
-                                    console.error("Failed to start server:", data.message);
-
-                                  }
-
-                                } catch (error) {
-
-                                  console.error("Error during server start request:", error);
-
-                                }
-
-                              }
-
-                              async function restart(id) {
-
-                                try {
-
-                                  let response = await fetch(`/api/servers/restart?id=${id}&user=<%= userinfo.id %>`);
-
-                                  const data = await response.json();
-
-                                  if (data.success == true) {
-
-                                    document.getElementById(`restart${id}`);
-                                    alertify.set('notifier','position', 'bottom-center');
-                                    alertify.success('Server restarted!');
-
-                                  } else {
-
-                                    console.error("Failed to start server:", data.message);
-
-                                  }
-
-                                } catch (error) {
-
-                                  console.error("Error during server start request:", error);
-
-                                }
-
-                              }
-
-                              async function stop(id) {
-
-                                try {
-
-                                  let response = await fetch(`/api/servers/stop?id=${id}&user=<%= userinfo.id %>`)
-
-                                  const data = await response.json()
-
-                                  if (data.success == true) {
-
-                                    document.getElementById(`stop${id}`);
-                                    alertify.set('notifier','position', 'bottom-center');
-                                    alertify.success('Server stopped!');
-
-                                  } else {
-
-                                    console.error("Failed to stop server:", data.message);
-
-                                  }
-
-                                } catch (error) {
-
-                                  console.error("Error during server start request:", error);
-
-                                }
-
-                              }
-
-                            </script>
-
-                          </a>
-
-                        </span>
-
-                      </div>
-
+<body class="srv-body">
+
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+
+  <div id="ln-page" class="srv-shell">
+    <main class="srv-main">
+      <div class="srv-container">
+        <header class="srv-hero">
+          <div class="srv-hero-copy">
+            <h1 class="srv-title">Your servers</h1>
+            <p class="srv-subtitle">Start, stop, and manage every server on <%= settings.name %>.</p>
+          </div>
+
+          <div class="srv-hero-actions">
+            <a href="../servers/new" class="srv-deploy-btn">
+              <svg class="srv-btn-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              Deploy server
+            </a>
+          </div>
+        </header>
+
+        <% if (pterodactyl.relationships.servers.data.length == 0) { %>
+          <div class="srv-empty">
+            <img src="/assets/img/tree.png" alt="" class="srv-empty-img">
+            <h2 class="srv-empty-title">No servers found</h2>
+            <p class="srv-empty-text">You have no servers, like a tree with no fruit.</p>
+            <a href="../servers/new" class="srv-deploy-btn">
+              <svg class="srv-btn-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              Deploy your first server
+            </a>
+          </div>
+        <% } else { %>
+          <div class="srv-list-layout">
+            <div class="srv-grid" role="list">
+              <% for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
+                const server = pterodactyl.relationships.servers.data[i].attributes;
+              %>
+                <article class="srv-card" role="listitem">
+                  <div class="srv-card-head">
+                    <div class="srv-card-copy">
+                      <h2 class="srv-card-title" title="<%= server.name %>"><%= server.name %></h2>
+                      <p class="srv-card-id">Server ID: <span class="srv-card-id-value"><%= server.identifier %></span></p>
                     </div>
-
-                    <div id="myModal" class="modal">
-
-                      <!-- Modal content -->
-
-                      <div class="modal-content">
-
-                          <h2 class="text-gray-900 text-xl font-bold mb-2">
-
-                              Are you sure you want to delete your server?
-
-                          </h2>
-
-                          <p class="text-gray-600 font-medium">Once you continue:</p>
-
-                          <ul class="list-disc ml-5 text-gray-500 mb-8">
-
-                              <li>Server data will be permanently deleted</li>
-
-                              <li>The server will be removed from the client area & panel</li>
-
-                              <li>Resources will be returned to your account</li>
-
-                          </ul>
-
-                          <div class="mt-1 grid grid-cols-2 gap-3">
-
-                            <div>
-
-                                <a href="../delete?id=<%= pterodactyl.relationships.servers.data[i].attributes.id %>"
-
-                                    class="cursor-pointer w-full inline-flex justify-center py-2 px-4 rounded-md shadow-sm bg-black-500 text-sm font-medium text-white hover:bg-gray-700 transition">
-
-                                    Continue
-
-                                </a>
-
-                            </div>
-
-                            <div>
-
-                                <a
-
-                                    class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-
-                                    Cancel
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                      </div>
-
+                    <span class="srv-card-tag" data-server-status="<%= server.identifier %>">Checking...</span>
                   </div>
 
-                  <script>
+                  <div class="srv-card-actions">
+                    <div class="srv-controls" role="group" aria-label="Server controls">
+                      <button type="button" id="start<%= server.identifier %>" onclick="start('<%= server.identifier %>')" class="srv-action-link srv-power-btn" aria-label="Start <%= server.name %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M6 3l14 9-14 9V3z" />
+                        </svg>
+                        <span class="srv-power-label"><span>Start</span></span>
+                      </button>
+                      <button type="button" id="restart<%= server.identifier %>" onclick="restart('<%= server.identifier %>')" class="srv-action-link srv-power-btn" aria-label="Restart <%= server.name %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                          <path d="M21 3v5h-5" />
+                        </svg>
+                        <span class="srv-power-label"><span>Restart</span></span>
+                      </button>
+                      <button type="button" id="stop<%= server.identifier %>" onclick="stop('<%= server.identifier %>')" class="srv-action-link srv-power-btn" aria-label="Stop <%= server.name %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <rect x="5" y="5" width="14" height="14" rx="2" />
+                        </svg>
+                        <span class="srv-power-label"><span>Stop</span></span>
+                      </button>
+                    </div>
 
-                    // Get the modal
+                    <div class="srv-card-links">
+                      <a href="../server?id=<%= server.identifier %>" class="srv-action-link srv-overview-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <rect x="3" y="4" width="18" height="16" rx="2" />
+                          <path d="M7 9l3 3-3 3M13 15h4" />
+                        </svg>
+                        Overview
+                      </a>
+                      <a href="../edit?id=<%= server.id %>" class="srv-action-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M4 20h4l10-10-4-4L4 16v4z" />
+                          <path d="M13.5 6.5l4 4" />
+                        </svg>
+                        Edit
+                      </a>
+                      <button type="button" class="srv-action-link srv-action-link-danger" data-delete-modal="deleteModal<%= server.identifier %>" aria-haspopup="dialog">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" />
+                          <path d="M10 11v6M14 11v6" />
+                        </svg>
+                        Delete
+                      </button>
+                    </div>
+                  </div>
 
-                    var modal = document.getElementById("myModal");
+                  <div class="srv-specs">
+                    <div class="srv-spec">
+                      <span class="srv-spec-label">
+                        <svg aria-hidden="true" focusable="false"><use href="#ln-i-cpu"></use></svg>
+                        CPU
+                      </span>
+                      <span class="srv-spec-value"><%= server.limits.cpu/100 %></span>
+                    </div>
+                    <div class="srv-spec">
+                      <span class="srv-spec-label">
+                        <svg aria-hidden="true" focusable="false"><use href="#ln-i-memory"></use></svg>
+                        Memory
+                      </span>
+                      <span class="srv-spec-value"><%= server.limits.memory/1024 %> <span class="srv-spec-unit">GiB</span></span>
+                    </div>
+                    <div class="srv-spec">
+                      <span class="srv-spec-label">
+                        <svg aria-hidden="true" focusable="false"><use href="#ln-i-storage"></use></svg>
+                        Disk
+                      </span>
+                      <span class="srv-spec-value"><%= server.limits.disk/1024 %> <span class="srv-spec-unit">GiB</span></span>
+                    </div>
+                  </div>
 
-                    // Get the button that opens the modal
-
-                    var btn = document.getElementById("myBtn");
-
-                    // Get the <span> element that closes the modal
-
-                    var span = document.getElementsByClassName("close")[0];
-
-                    // When the user clicks the button, open the modal 
-
-                    btn.onclick = function () {
-
-                        modal.style.display = "block";
-
-                    }
-
-                    // When the user clicks on <span> (x), close the modal
-
-                    span.onclick = function () {
-
-                        modal.style.display = "none";
-
-                    }
-
-                    // When the user clicks anywhere outside of the modal, close it
-
-                    window.onclick = function (event) {
-
-                        if (event.target == modal) {
-
-                            modal.style.display = "none";
-
-                        }
-
-                    }
-
-                </script>
-
-                  <dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
-
-                      <!-- Resources -->
-
-                      <div class="px-4 py-5 bg-gray-50 rounded-lg overflow-hidden sm:p-6">
-
-                          <dt class="text-sm font-medium text-gray-500 truncate">CPU Cores</dt>
-
-                          <dd class="mt-1 text-1xl font-semibold text-gray-900">
-
-                              <%= pterodactyl.relationships.servers.data[i].attributes.limits.cpu/100 %>
-
-                          </dd>
-
+                  <div id="deleteModal<%= server.identifier %>" class="srv-modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle<%= server.identifier %>">
+                    <div class="srv-modal-panel">
+                      <button type="button" class="srv-modal-x" data-close aria-label="Close dialog">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                      </button>
+                      <h2 id="deleteTitle<%= server.identifier %>" class="srv-modal-title">Are you sure you want to delete your server?</h2>
+                      <p class="srv-modal-sub">Once you continue:</p>
+                      <ul class="srv-modal-list">
+                        <li>Server data will be permanently deleted</li>
+                        <li>The server will be removed from the client area &amp; panel</li>
+                        <li>Resources will be returned to your account</li>
+                      </ul>
+                      <div class="srv-modal-actions">
+                        <a href="../delete?id=<%= server.id %>" class="srv-modal-continue">Continue</a>
+                        <button type="button" class="srv-modal-cancel" data-close>Cancel</button>
                       </div>
-
-                      <div class="px-4 py-5 bg-gray-50 rounded-lg overflow-hidden sm:p-6">
-
-                          <dt class="text-sm font-medium text-gray-500 truncate">Memory</dt>
-
-                          <dd class="mt-1 text-1xl font-semibold text-gray-900">
-
-                              <%= pterodactyl.relationships.servers.data[i].attributes.limits.memory/1024 %> GiB
-
-                          </dd>
-
-                      </div>
-
-                      <div class="px-4 py-5 bg-gray-50 rounded-lg overflow-hidden sm:p-6">
-
-                          <dt class="text-sm font-medium text-gray-500 truncate">Storage</dt>
-
-                          <dd class="mt-1 text-1xl font-semibold text-gray-900">
-
-                              <%= pterodactyl.relationships.servers.data[i].attributes.limits.disk/1024 %> GiB
-
-                          </dd>
-
-                      </div>
-
-                  </dl>
-
-                 </div>
-
-                  <% } %>
-
+                    </div>
+                  </div>
+                </article>
               <% } %>
+            </div>
 
-              <% if (pterodactyl.relationships.servers.data.length == 1) { %>
+            <% if (pterodactyl.relationships.servers.data.length == 1) { %>
+              <div class="srv-notice">
+                <p>Nothing here yet...</p>
+              </div>
+            <% } %>
+          </div>
 
-                  <div class="px-4 py-5 bg-gray-200 rounded-lg overflow-hidden sm:p-6 justify-center">
+          <script>
+            function setServerStatus(id, status) {
+              var el = document.querySelector('[data-server-status="' + id + '"]');
+              if (!el) return;
+              var normalized = status === 'Online' || status === 'Starting' || status === 'Offline' ? status : 'Offline';
+              el.textContent = normalized;
+              el.classList.remove('is-online', 'is-starting', 'is-offline');
+              el.classList.add('is-' + normalized.toLowerCase());
+            }
 
-                      <div class="flex flex-col items-center justify-center h-full">
+            async function refreshServerStatus(id) {
+              try {
+                var response = await fetch('/api/servers/status?id=' + encodeURIComponent(id));
+                var data = await response.json();
+                setServerStatus(id, data.status || 'Offline');
+              } catch (error) {
+                setServerStatus(id, 'Offline');
+              }
+            }
 
-                          <p class="text-center text-1xl font-medium text-gray-600">Nothing here yet...</p>                            
+            async function start(id) {
+              try {
+                let response = await fetch(`/api/servers/start?id=${id}&user=<%= userinfo.id %>`);
+                const data = await response.json();
 
-                      </div>
+                if (data.success == true) {
+                  alertify.set('notifier', 'position', 'bottom-right');
+                  alertify.success('Server started!');
+                  setServerStatus(id, 'Starting');
+                  setTimeout(function () { refreshServerStatus(id); }, 1500);
+                } else {
+                  console.error("Failed to start server:", data.message);
+                }
+              } catch (error) {
+                console.error("Error during server start request:", error);
+              }
+            }
 
-                     </div>
+            async function restart(id) {
+              try {
+                let response = await fetch(`/api/servers/restart?id=${id}&user=<%= userinfo.id %>`);
+                const data = await response.json();
 
-              <% } %>
+                if (data.success == true) {
+                  alertify.set('notifier', 'position', 'bottom-right');
+                  alertify.success('Server restarted!');
+                  setServerStatus(id, 'Starting');
+                  setTimeout(function () { refreshServerStatus(id); }, 1500);
+                } else {
+                  console.error("Failed to restart server:", data.message);
+                }
+              } catch (error) {
+                console.error("Error during server restart request:", error);
+              }
+            }
 
-            </dl>
+            async function stop(id) {
+              try {
+                let response = await fetch(`/api/servers/stop?id=${id}&user=<%= userinfo.id %>`);
+                const data = await response.json();
 
-          <!-- /End replace -->
+                if (data.success == true) {
+                  alertify.set('notifier', 'position', 'bottom-right');
+                  alertify.success('Server stopped!');
+                  setServerStatus(id, 'Offline');
+                  setTimeout(function () { refreshServerStatus(id); }, 1500);
+                } else {
+                  console.error("Failed to stop server:", data.message);
+                }
+              } catch (error) {
+                console.error("Error during server stop request:", error);
+              }
+            }
 
-        </div>
+            (function () {
+              var statusEls = document.querySelectorAll('[data-server-status]');
+              statusEls.forEach(function (el) { refreshServerStatus(el.getAttribute('data-server-status')); });
+              setInterval(function () {
+                statusEls.forEach(function (el) { refreshServerStatus(el.getAttribute('data-server-status')); });
+              }, 15000);
+            })();
 
+            (function () {
+              document.querySelectorAll('[data-delete-modal]').forEach(function (trigger) {
+                var modal = document.getElementById(trigger.getAttribute('data-delete-modal'));
+                if (!modal) return;
+
+                function openModal() {
+                  modal.classList.add('is-open');
+                  document.body.classList.add('srv-modal-open');
+                }
+
+                function closeModal() {
+                  modal.classList.remove('is-open');
+                  document.body.classList.remove('srv-modal-open');
+                }
+
+                trigger.addEventListener('click', openModal);
+                modal.querySelectorAll('[data-close]').forEach(function (element) {
+                  element.addEventListener('click', closeModal);
+                });
+                modal.addEventListener('click', function (event) {
+                  if (event.target === modal) closeModal();
+                });
+                document.addEventListener('keydown', function (event) {
+                  if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+                });
+              });
+            })();
+          </script>
+        <% } %>
       </div>
-
     </main>
-
   </div>
-
-</div>
-
 </body>
+</html>

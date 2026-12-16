@@ -1,98 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>404 - Page Not Found</title>
-    <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 - Page Not Found - <%= settings.name %></title>
+    <link rel="icon" type="image/png" href="<%= (settings.logo && settings.logo.url) ? settings.logo.url : '/assets/img/logo.png' %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --page-bg: #F4F4F7;
+            --page-ink: #0B0B12;
+            --page-muted: #5B5B6B;
+            --page-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            --page-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
-            background-image: url('/assets/img/wallpaper_2.jpg');
-            background-size: cover;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', sans-serif;
         }
-        
-        .container {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--page-bg);
+            color: var(--page-ink);
+            font-family: var(--page-font-body);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
-        
+
+        main {
+            width: min(640px, 100%);
+            text-align: center;
+        }
+
+        .eyebrow {
+            width: fit-content;
+            margin: 0 auto 12px;
+            color: var(--page-muted);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            transform: translateX(0.08em);
+        }
+
         h1 {
-            font-size: 6rem;
             margin: 0;
-            color: #ffffff;
-            text-align: center;
+            font-family: var(--page-font-display);
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 600;
+            line-height: 1.02;
+            letter-spacing: -0.045em;
         }
-        
+
         p {
-            font-size: 1.5rem;
-            color: #ffffff;
-            text-align: center;
-            margin-top: 1rem;
+            max-width: 52ch;
+            margin: 18px auto 0;
+            color: var(--page-muted);
+            font-size: clamp(15px, 2vw, 18px);
+            line-height: 1.6;
         }
-        
-        .buttons {
+
+        .actions {
             display: flex;
-            flex-direction: row;
+            flex-wrap: wrap;
             justify-content: center;
-            margin-top: 2rem;
+            gap: 12px;
+            margin-top: 28px;
         }
-        
+
         .button {
-            background-color: #5e1359;
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 0 20px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
             text-decoration: none;
-            font-size: 1.2rem;
-            margin: 0 1rem;
-            transition: all 0.2s ease-in-out;
+            transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
         }
-        
+
         .button:hover {
-            transform: translateY(-0.2rem);
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            transform: translateY(-1px);
         }
-        
-        .button:last-of-type {
-            background-color: #333;
+
+        .button:active {
+            transform: translateY(1px);
         }
-        
-        .button:last-of-type:hover {
-            background-color: #666;
+
+        .button:focus-visible {
+            outline: 2px solid var(--page-ink);
+            outline-offset: 3px;
         }
-        
-        @media only screen and (max-width: 768px) {
-            h1 {
-                font-size: 4rem;
+
+        .button-primary {
+            background: var(--page-ink);
+            color: #FFFFFF;
+        }
+
+        .button-primary:hover {
+            background: #2A2A38;
+            box-shadow: 0 10px 22px rgba(11, 11, 18, 0.18);
+        }
+
+        .button-secondary {
+            border-color: rgba(11, 11, 18, 0.25);
+            background: var(--page-bg);
+            color: var(--page-ink);
+        }
+
+        .button-secondary:hover {
+            border-color: var(--page-ink);
+            background: #FFFFFF;
+        }
+
+        .button svg {
+            width: 16px;
+            height: 16px;
+            flex: none;
+        }
+
+        @media (max-width: 420px) {
+            .actions {
+                flex-direction: column;
             }
-            
-            p {
-                font-size: 1.2rem;
-            }
-            
+
             .button {
-                padding: 0.8rem 1.5rem;
-                font-size: 1rem;
+                width: 100%;
+            }
+        }
+
+        @keyframes fade-rise {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        main {
+            animation: fade-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            main {
+                animation: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>404</h1>
-        <p>Oops! The page you're looking for could not be found.</p>
-        <div class="buttons">
-            <a href="../dashboard" class="button">Return to Dashboard</a>
-            <a href="https://discord.gg/yourserver" class="button">Contact Support</a>
+    <main>
+        <p class="eyebrow">Error 404</p>
+        <h1>Page not found.</h1>
+        <p>The page you're looking for may have moved, been removed, or the link might be incorrect.</p>
+        <div class="actions">
+            <a class="button button-primary" href="/dashboard">
+                Back to Dashboard
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+            <a class="button button-secondary" href="<%= settings.discord_server || '#' %>" target="_blank" rel="noopener noreferrer">
+                Contact Support
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
         </div>
-        &nbsp;
-        <center><img src="https://i.kym-cdn.com/photos/images/newsfeed/000/236/756/b33.jpg" height="250" alt="404 Cat Error"></center>
-    </div>
+    </main>
 </body>
 </html>

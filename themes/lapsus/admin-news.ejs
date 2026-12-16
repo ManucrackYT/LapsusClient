@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+  <div id="ln-nav"><%- include('components/admin_navigation') %></div>
+
+  <div id="ln-page" class="adm-shell">
+    <main class="adm-main">
+      <div class="adm-container">
+        <header class="adm-hero">
+          <div class="adm-hero-copy">
+            <h1 class="adm-title">News</h1>
+            <p class="adm-subtitle">Edit the two news cards shown on the dashboard, or hide them when they are no longer relevant.</p>
+          </div>
+        </header>
+
+        <%
+          var newsSettings = settings.news || {};
+          var newsItems = [
+            { id: 'new1', label: 'News item 1', hint: 'Shown as the primary dashboard tile.' },
+            { id: 'new2', label: 'News item 2', hint: 'Shown as the secondary dashboard tile.' }
+          ];
+        %>
+
+        <div class="adm-grid">
+          <% newsItems.forEach(function (item) { %>
+            <%
+              var hidden = newsSettings[item.id + '_hidden'] === true;
+              var typeValue = newsSettings[item.id + '_type'] || '';
+              var titleValue = newsSettings[item.id + '_title'] || '';
+              var messageValue = newsSettings[item.id + '_message'] || '';
+              var buttonTextValue = newsSettings[item.id + '_button_text'] || '';
+              var buttonLinkValue = newsSettings[item.id + '_button_link'] || '';
+            %>
+            <article class="adm-card" data-news-card="<%= item.id %>" data-news-hidden="<%= hidden ? 'true' : 'false' %>">
+              <div class="adm-card-head">
+                <div class="adm-card-copy">
+                  <h2 class="adm-card-title"><%= item.label %></h2>
+                  <p class="adm-card-sub"><%= item.hint %></p>
+                </div>
+                <span class="adm-news-badge<%= hidden ? ' is-hidden' : '' %>" data-news-badge="<%= item.id %>"><%= hidden ? 'Hidden' : 'Visible' %></span>
+              </div>
+
+              <form class="adm-form" data-news-form="<%= item.id %>">
+                <div class="adm-field-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="<%= item.id %>-type">Tag</label>
+                    <input class="adm-input" type="text" id="<%= item.id %>-type" name="type" maxlength="40" placeholder="Recommendation" value="<%= typeValue %>" autocomplete="off">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="<%= item.id %>-button_text">Button text</label>
+                    <input class="adm-input" type="text" id="<%= item.id %>-button_text" name="button_text" maxlength="60" placeholder="Try it now!" value="<%= buttonTextValue %>" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="adm-field">
+                  <label class="adm-label" for="<%= item.id %>-title">Title</label>
+                  <input class="adm-input" type="text" id="<%= item.id %>-title" name="title" maxlength="120" placeholder="Try Lapsus Launcher" value="<%= titleValue %>" autocomplete="off">
+                </div>
+
+                <div class="adm-field">
+                  <label class="adm-label" for="<%= item.id %>-message">Message</label>
+                  <textarea class="adm-input adm-textarea" id="<%= item.id %>-message" name="message" maxlength="1000" rows="4" placeholder="Write the news message users will see on the dashboard."><%= messageValue %></textarea>
+                </div>
+
+                <div class="adm-field">
+                  <label class="adm-label" for="<%= item.id %>-button_link">Button link</label>
+                  <input class="adm-input" type="text" id="<%= item.id %>-button_link" name="button_link" maxlength="1000" placeholder="https://yourdomain.com" value="<%= buttonLinkValue %>" autocomplete="off">
+                </div>
+
+                <div class="adm-actions">
+                  <button class="adm-btn" type="submit" data-news-submit="<%= item.id %>">Save changes</button>
+                  <button class="adm-btn adm-btn-secondary" type="button" data-news-toggle="<%= item.id %>"><%= hidden ? 'Show on dashboard' : 'Hide from dashboard' %></button>
+                </div>
+
+                <p class="adm-location-status" data-news-status="<%= item.id %>" role="status" hidden></p>
+              </form>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </main>
+
+    <script src="/assets/js/admin-news.js?v=20261211a"></script>
+
+    <script src="/assets/vendors/select2/select2.min.js"></script>
+    <script src="/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="/assets/js/file-upload.js"></script>
+    <script src="/assets/js/typeahead.js"></script>
+    <script src="/assets/js/select2.js"></script>
+  </div>
+</body>
+</html>

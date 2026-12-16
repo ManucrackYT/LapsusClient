@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ov-bg: #F4F4F7;
+      --ov-surface: #FFFFFF;
+      --ov-border: #E6E6EE;
+      --ov-ink: #0B0B12;
+      --ov-muted: #5B5B6B;
+      --ov-soft: #F3F4F6;
+      --ov-line: #ECECF2;
+      --ov-ok: #22C55E;
+      --ov-warn: #F59E0B;
+      --ov-danger: #DC2626;
+      --ov-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --ov-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --ov-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+
+    body.ov-body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--ov-bg);
+      color: var(--ov-ink);
+      font-family: var(--ov-font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.ov-body *, body.ov-body *::before, body.ov-body *::after { box-sizing: border-box; }
+
+    .ov-shell { display: flex; min-height: 100dvh; background: var(--ov-bg); }
+    .ov-main { flex: 1 1 0; min-width: 0; padding: 36px clamp(12px, 4vw, 40px) 48px; }
+    .ov-container { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+    .ov-back {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+      color: var(--ov-muted); font-size: 14px; font-weight: 500; text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .ov-back:hover { color: var(--ov-ink); }
+    .ov-back svg { width: 16px; height: 16px; }
+
+    .ov-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; }
+    .ov-hero-copy { min-width: 0; }
+    .ov-title {
+      margin: 0; overflow: hidden; color: var(--ov-ink);
+      font-family: var(--ov-font-display); font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 100%;
+    }
+    .ov-sub { margin: 10px 0 0; color: var(--ov-muted); font-size: 15px; }
+    .ov-mono { font-family: var(--ov-mono); font-size: 0.92em; color: var(--ov-ink); }
+
+    .ov-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .ov-status {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: var(--ov-soft); color: var(--ov-muted); font-size: 13px; font-weight: 600;
+    }
+    .ov-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #9CA3AF; flex: none; }
+    .ov-status.is-online { background: #DCFCE7; color: #166534; }
+    .ov-status.is-online .ov-status-dot { background: var(--ov-ok); }
+    .ov-status.is-starting { background: #FEF3C7; color: #92400E; }
+    .ov-status.is-starting .ov-status-dot { background: var(--ov-warn); }
+    .ov-status.is-offline { background: #F3F4F6; color: #4B5563; }
+    .ov-status.is-offline .ov-status-dot { background: #9CA3AF; }
+    .ov-badge {
+      display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+      background: var(--ov-surface); border: 1px solid var(--ov-border); color: var(--ov-muted);
+      font-family: var(--ov-mono); font-size: 12px; font-weight: 500;
+    }
+    .ov-copy-address { gap: 7px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .ov-copy-address:hover { background: var(--ov-soft); border-color: rgba(11,11,18,0.28); color: var(--ov-ink); }
+    .ov-copy-address:focus-visible { outline: 2px solid #111827; outline-offset: 2px; }
+    .ov-copy-address svg { width: 13px; height: 13px; flex: none; opacity: 0.55; }
+    .ov-copy-address:hover svg { opacity: 1; }
+    .ov-copy-address.is-copied { border-color: #16A34A; color: #15803D; }
+    .ov-copy-address.is-copied svg { opacity: 1; }
+
+    .ov-power { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 6px; }
+    .ov-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 18px; border: 1px solid rgba(11,11,18,0.18); border-radius: 999px;
+      background: transparent; color: var(--ov-ink); font: inherit; font-size: 14px; font-weight: 600;
+      line-height: 1; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+    .ov-btn:hover { border-color: rgba(11,11,18,0.35); background: rgba(11,11,18,0.04); }
+    .ov-btn:active { transform: translateY(1px); }
+    .ov-btn:disabled { opacity: 0.55; cursor: default; }
+    .ov-btn-primary { background: #000; border-color: #000; color: #fff; }
+    .ov-btn-primary:hover { background: #2A2A38; border-color: #2A2A38; color: #fff; }
+    .ov-btn-danger { color: #B91C1C; border-color: rgba(185,28,28,0.35); }
+    .ov-btn-danger:hover { background: rgba(185,28,28,0.06); border-color: #B91C1C; }
+    .ov-btn svg { width: 15px; height: 15px; flex: none; }
+
+    .ov-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+    .ov-stat {
+      min-width: 0; padding: 18px 20px; border: 1px solid var(--ov-border); border-radius: 18px;
+      background: var(--ov-surface); box-shadow: 0 1px 0 rgba(11,11,18,0.02);
+    }
+    .ov-stat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ov-stat-label {
+      display: flex; align-items: center; gap: 7px; color: var(--ov-muted);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .ov-stat-label svg { width: 13px; height: 13px; }
+    .ov-stat-value { color: var(--ov-ink); font-family: var(--ov-font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .ov-bar { position: relative; height: 6px; margin-top: 14px; border-radius: 999px; background: var(--ov-line); overflow: hidden; }
+    .ov-bar-fill { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: inherit; background: #111827; transition: width 350ms ease; }
+    .ov-stat[data-stat="mem"] .ov-bar-fill { background: #2563EB; }
+    .ov-stat[data-stat="disk"] .ov-bar-fill { background: #7C3AED; }
+
+    .ov-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; padding: 5px; border: 1px solid var(--ov-border); border-radius: 999px; background: var(--ov-surface); width: fit-content; max-width: 100%; }
+    .ov-tab {
+      padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ov-muted);
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
+    }
+    .ov-tab:hover { color: var(--ov-ink); }
+    .ov-tab.is-active { background: #000; color: #fff; }
+
+    .ov-card {
+      margin-top: 18px; padding: 20px; border: 1px solid var(--ov-border); border-radius: 22px;
+      background: var(--ov-surface); box-shadow: 0 1px 0 rgba(11,11,18,0.02);
+    }
+
+    .ov-panel.is-hidden { display: none; }
+
+    /* Console */
+    .ov-console-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .ov-console-title { display: flex; align-items: center; gap: 8px; font-family: var(--ov-font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .ov-console-title svg { width: 16px; height: 16px; }
+    .ov-console-state { color: var(--ov-muted); font-size: 12px; font-weight: 600; }
+    .ov-console {
+      height: 420px; margin: 0; padding: 16px; overflow-y: auto; border-radius: 14px;
+      background: #0B0B12; color: #D4D4DE; font-family: var(--ov-mono); font-size: 13px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .ov-line { white-space: pre-wrap; }
+    .ov-line.is-muted { color: #7A7A8C; }
+    .ov-line.is-error { color: #F87171; }
+    .ov-command { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 6px 6px 14px; border: 1px solid var(--ov-border); border-radius: 12px; background: var(--ov-soft); }
+    .ov-prompt { color: #22C55E; font-family: var(--ov-mono); font-size: 14px; font-weight: 700; }
+    .ov-command input {
+      flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: var(--ov-ink);
+      font-family: var(--ov-mono); font-size: 13px; outline: none;
+    }
+    .ov-command input:disabled { opacity: 0.6; }
+    .ov-send { padding: 9px 18px; border: 0; border-radius: 9px; background: #000; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .ov-send:hover { background: #2A2A38; }
+    .ov-send:disabled { opacity: 0.5; cursor: default; }
+
+    /* Files */
+    .ov-files-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .ov-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-width: 0; }
+    .ov-crumb {
+      max-width: 220px; overflow: hidden; padding: 5px 8px; border: 0; border-radius: 8px; background: transparent;
+      color: var(--ov-muted); font: inherit; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+    }
+    .ov-crumb:hover { background: var(--ov-soft); color: var(--ov-ink); }
+    .ov-crumb-sep { color: #C0C0CC; font-size: 13px; }
+    .ov-file-actions-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ov-chip-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 1px solid rgba(11,11,18,0.16);
+      border-radius: 999px; background: transparent; color: var(--ov-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .ov-chip-btn:hover { border-color: rgba(11,11,18,0.34); background: rgba(11,11,18,0.04); }
+    .ov-chip-btn svg { width: 14px; height: 14px; }
+    .ov-files { border: 1px solid var(--ov-line); border-radius: 14px; overflow: hidden; }
+    .ov-file-head { display: grid; grid-template-columns: minmax(0, 1fr) 110px 160px 150px; gap: 10px; padding: 11px 16px; background: #F8F8FC; border-bottom: 1px solid var(--ov-line); color: var(--ov-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ov-file { display: grid; grid-template-columns: minmax(0, 1fr) 110px 160px 150px; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--ov-line); }
+    .ov-file:last-child { border-bottom: 0; }
+    .ov-file:hover { background: #FAFAFD; }
+    .ov-file-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ov-file-icon { display: inline-flex; flex: none; color: var(--ov-muted); }
+    .ov-file-icon svg { width: 18px; height: 18px; }
+    .ov-file-icon.is-dir { color: #D97706; }
+    .ov-file-open {
+      max-width: 100%; overflow: hidden; padding: 2px 0; border: 0; background: transparent; color: var(--ov-ink);
+      font: inherit; font-size: 14px; font-weight: 500; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+    }
+    .ov-file-open:hover { text-decoration: underline; }
+    .ov-file-meta { overflow: hidden; color: var(--ov-muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ov-file-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+    .ov-mini-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ov-muted); cursor: pointer; }
+    .ov-mini-btn svg { width: 16px; height: 16px; }
+    .ov-mini-btn:hover { background: var(--ov-soft); color: var(--ov-ink); border-color: var(--ov-line); }
+    .ov-mini-btn:focus-visible { outline: 2px solid #111827; outline-offset: 1px; }
+    .ov-mini-btn.is-danger:hover { background: rgba(220,38,38,0.08); color: #B91C1C; }
+    .ov-files-empty { padding: 42px 20px; text-align: center; color: var(--ov-muted); font-size: 14px; }
+
+    /* Startup / details */
+    .ov-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .ov-detail { padding: 14px 16px; border: 1px solid var(--ov-line); border-radius: 14px; background: #F8F8FC; }
+    .ov-detail-label { color: var(--ov-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ov-detail-value { margin-top: 6px; overflow-wrap: anywhere; color: var(--ov-ink); font-size: 14px; font-weight: 500; }
+    .ov-detail-grid + .ov-detail-label { margin-top: 18px; }
+    .ov-startup-command { margin: 14px 0 0; padding: 14px 16px; border-radius: 12px; background: #0B0B12; color: #D4D4DE; font-family: var(--ov-mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .ov-image-row { margin: 16px 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+    .ov-image-row .ov-field { margin: 0; }
+    .ov-select { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--ov-border); background: #FFFFFF; color: var(--ov-ink); font: inherit; font-size: 13px; outline: none; }
+    .ov-select:focus { border-color: #111827; }
+    .ov-image-save { padding: 9px 16px; border-radius: 9px; border: 1px solid #000; background: #000; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .ov-image-save:disabled, .ov-select:disabled { opacity: 0.55; cursor: default; }
+    @media (max-width: 640px) { .ov-image-row { grid-template-columns: 1fr; } }
+    .ov-vars { margin-top: 18px; }
+    .ov-vars-title { margin: 0 0 10px; font-family: var(--ov-font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .ov-var { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--ov-line); }
+    .ov-var:last-child { border-bottom: 0; }
+    .ov-var-label { color: var(--ov-muted); font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .ov-var-label small { display: block; margin-top: 2px; color: #8A8A9A; font-weight: 400; overflow-wrap: anywhere; }
+    .ov-var input { width: 100%; padding: 9px 11px; border: 1px solid var(--ov-border); border-radius: 9px; background: #fff; color: var(--ov-ink); font: inherit; font-size: 13px; outline: none; }
+    .ov-var input:focus { border-color: #111827; }
+    .ov-var-save { padding: 9px 16px; border: 1px solid #000; border-radius: 9px; background: #000; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ov-var-save:disabled { opacity: 0.55; cursor: default; }
+    .ov-var-save:hover:not(:disabled) { background: #2A2A38; }
+
+    /* Settings */
+    .ov-settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .ov-setting-card { min-width: 0; padding: 18px; border: 1px solid var(--ov-line); border-radius: 16px; background: #F8F8FC; }
+    .ov-settings-grid + .ov-setting-card { margin-top: 16px; }
+    .ov-setting-card.is-danger { border-color: rgba(220,38,38,0.24); background: rgba(220,38,38,0.035); }
+    .ov-setting-title { margin: 0; font-family: var(--ov-font-display); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+    .ov-setting-sub { margin: 6px 0 0; color: var(--ov-muted); font-size: 13px; line-height: 1.55; }
+    .ov-field { margin-top: 14px; }
+    .ov-field-label { display: block; margin-bottom: 6px; color: var(--ov-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ov-input, .ov-textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--ov-border); border-radius: 10px;
+      background: #fff; color: var(--ov-ink); font: inherit; font-size: 14px; outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .ov-input:focus, .ov-textarea:focus { border-color: #111827; box-shadow: 0 0 0 3px rgba(17,24,39,0.08); }
+    .ov-textarea { min-height: 82px; resize: vertical; }
+    .ov-setting-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .ov-sftp { margin-top: 14px; border: 1px solid var(--ov-line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .ov-sftp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--ov-line); }
+    .ov-sftp-row:last-child { border-bottom: 0; }
+    .ov-sftp-label { flex: none; color: var(--ov-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ov-sftp-value { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .ov-sftp-text { overflow: hidden; color: var(--ov-ink); font-family: var(--ov-mono); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+    .ov-sftp .ov-mini-btn { flex: none; width: 28px; height: 28px; }
+    .ov-danger-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+    .ov-danger-row .ov-setting-sub { margin: 0; }
+
+    /* Editor modal */
+    .ov-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .ov-modal.is-open { display: flex; }
+    .ov-modal-panel { position: relative; width: 100%; max-width: 860px; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ov-border); border-radius: 18px; background: #fff; box-shadow: 0 24px 48px -12px rgba(0,0,0,0.3); }
+    .ov-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--ov-line); }
+    .ov-modal-title { margin: 0; overflow: hidden; font-family: var(--ov-font-display); font-size: 16px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .ov-modal-x { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; padding: 0; border: 1px solid var(--ov-border); border-radius: 8px; background: #fff; color: var(--ov-muted); cursor: pointer; }
+    .ov-modal-x:hover { background: #F9FAFB; color: #000; }
+    .ov-editor { flex: 1; min-height: 320px; margin: 0; padding: 16px 20px; border: 0; background: #0B0B12; color: #D4D4DE; font-family: var(--ov-mono); font-size: 13px; line-height: 1.6; resize: vertical; outline: none; tab-size: 2; }
+    .ov-modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--ov-line); }
+    .ov-modal-foot .ov-btn { padding: 10px 18px; }
+
+    .ov-missing { padding: 60px 24px; border: 1px solid var(--ov-border); border-radius: 24px; background: #fff; text-align: center; }
+    .ov-missing h1 { margin: 0; font-family: var(--ov-font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+    .ov-missing p { margin: 10px 0 22px; color: var(--ov-muted); font-size: 15px; }
+
+    @keyframes ov-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .ov-hero { animation: ov-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .ov-stats { animation: ov-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards; }
+    .ov-tabs { animation: ov-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards; }
+    .ov-card { animation: ov-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s backwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ov-hero, .ov-stats, .ov-tabs, .ov-card { animation: none; }
+    }
+
+    @media (min-width: 768px) { .ov-shell { padding-left: var(--ln-space, 4rem); } }
+
+    @media (max-width: 860px) {
+      .ov-file-head { display: none; }
+      .ov-file { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name actions" "meta meta"; row-gap: 4px; }
+      .ov-file-name { grid-area: name; }
+      .ov-file-actions { grid-area: actions; }
+      .ov-file-meta { grid-area: meta; }
+      .ov-file-meta.is-size { display: none; }
+      .ov-file-meta.is-date { padding-left: 28px; }
+    }
+
+    @media (max-width: 640px) {
+      .ov-main { padding: 28px 16px 40px; }
+      .ov-stats { grid-template-columns: 1fr; }
+      .ov-tabs { width: 100%; }
+      .ov-tab { flex: 1; text-align: center; padding: 9px 10px; }
+      .ov-console { height: 360px; }
+      .ov-power { width: 100%; }
+      .ov-power .ov-btn { flex: 1; }
+      .ov-card { padding: 16px; border-radius: 18px; }
+      .ov-var { grid-template-columns: 1fr; align-items: stretch; }
+      .ov-modal-panel { border-radius: 16px; }
+      .ov-modal { padding: 14px; }
+    }
+  </style>
+</head>
+
+<body class="ov-body">
+
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+
+  <div id="ln-page" class="ov-shell">
+    <main class="ov-main">
+      <div class="ov-container">
+        <%
+          var ovRequestedId = (req.query && typeof req.query.id === 'string') ? req.query.id : '';
+          var ovServer = null;
+          if (pterodactyl && pterodactyl.relationships && pterodactyl.relationships.servers && Array.isArray(pterodactyl.relationships.servers.data)) {
+            ovServer = pterodactyl.relationships.servers.data.find(function (s) {
+              return s && s.attributes && (
+                s.attributes.identifier === ovRequestedId ||
+                String(s.attributes.id) === ovRequestedId ||
+                s.attributes.uuid === ovRequestedId
+              );
+            }) || null;
+          }
+        %>
+
+        <% if (!ovServer) { %>
+          <div class="ov-missing">
+            <h1>Server not found</h1>
+            <p>We couldn't find that server on your account.</p>
+            <a href="/servers" class="ov-btn ov-btn-primary">Back to servers</a>
+          </div>
+        <% } else { %>
+          <div id="ovRoot"
+               data-server-id="<%= ovServer.attributes.identifier %>"
+               data-server-uuid="<%= ovServer.attributes.uuid || ovServer.attributes.identifier %>"
+               data-memory-mb="<%= Number(ovServer.attributes.limits && ovServer.attributes.limits.memory) || 0 %>"
+               data-disk-mb="<%= Number(ovServer.attributes.limits && ovServer.attributes.limits.disk) || 0 %>"
+               data-cpu-limit="<%= Number(ovServer.attributes.limits && ovServer.attributes.limits.cpu) || 100 %>"
+               data-sftp-username="<%= pterodactyl && pterodactyl.username ? pterodactyl.username + '.' + ovServer.attributes.identifier : '' %>">
+
+            <a href="/servers" class="ov-back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+              Back to servers
+            </a>
+
+            <header class="ov-hero">
+              <div class="ov-hero-copy">
+                <h1 class="ov-title" title="<%= ovServer.attributes.name %>"><%= ovServer.attributes.name %></h1>
+                <p class="ov-sub">Server ID <span class="ov-mono"><%= ovServer.attributes.identifier %></span></p>
+                <div class="ov-badges">
+                  <span id="ovStatus" class="ov-status is-unknown">
+                    <span class="ov-status-dot"></span>
+                    <span id="ovStatusText">Checking...</span>
+                  </span>
+                  <button type="button" id="ovAddress" class="ov-badge ov-copy-address" title="Copy address">
+                    <span id="ovAddressText">Loading address...</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ov-power" role="group" aria-label="Power controls">
+                <button type="button" class="ov-btn ov-btn-primary" data-power="start">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" /></svg>
+                  Start
+                </button>
+                <button type="button" class="ov-btn" data-power="restart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.023 9.348h4.992M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" /></svg>
+                  Restart
+                </button>
+                <button type="button" class="ov-btn" data-power="stop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>
+                  Stop
+                </button>
+                <button type="button" class="ov-btn ov-btn-danger" data-power="kill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  Kill
+                </button>
+              </div>
+            </header>
+
+            <section class="ov-stats" aria-label="Resource usage">
+              <div class="ov-stat" data-stat="cpu">
+                <div class="ov-stat-head">
+                  <span class="ov-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg>
+                    CPU
+                  </span>
+                  <span class="ov-stat-value" id="ovCpuValue">—</span>
+                </div>
+                <div class="ov-bar"><span class="ov-bar-fill" id="ovCpuBar"></span></div>
+              </div>
+              <div class="ov-stat" data-stat="mem">
+                <div class="ov-stat-head">
+                  <span class="ov-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="2" /><path d="M7 17v3M12 17v3M17 17v3M7 8V5M12 8V5M17 8V5" /></svg>
+                    Memory
+                  </span>
+                  <span class="ov-stat-value" id="ovMemValue">—</span>
+                </div>
+                <div class="ov-bar"><span class="ov-bar-fill" id="ovMemBar"></span></div>
+              </div>
+              <div class="ov-stat" data-stat="disk">
+                <div class="ov-stat-head">
+                  <span class="ov-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></svg>
+                    Disk
+                  </span>
+                  <span class="ov-stat-value" id="ovDiskValue">—</span>
+                </div>
+                <div class="ov-bar"><span class="ov-bar-fill" id="ovDiskBar"></span></div>
+              </div>
+            </section>
+
+            <div class="ov-tabs" role="tablist" aria-label="Server sections">
+              <button type="button" class="ov-tab is-active" data-tab="console" role="tab" aria-selected="true">Console</button>
+              <button type="button" class="ov-tab" data-tab="files" role="tab" aria-selected="false">Files</button>
+              <button type="button" class="ov-tab" data-tab="startup" role="tab" aria-selected="false">Startup</button>
+              <button type="button" class="ov-tab" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+            </div>
+
+            <section class="ov-panel" data-panel="console" role="tabpanel">
+              <div class="ov-card">
+                <div class="ov-console-head">
+                  <span class="ov-console-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M13 15h4" /></svg>
+                    Server console
+                  </span>
+                  <span class="ov-console-state" id="ovConsoleState">Connecting...</span>
+                </div>
+                <div class="ov-console" id="ovConsole" aria-live="polite"></div>
+                <form class="ov-command" id="ovCommandForm">
+                  <span class="ov-prompt" aria-hidden="true">$</span>
+                  <input id="ovCommand" type="text" placeholder="Type a command and press Enter..." autocomplete="off" spellcheck="false" disabled>
+                  <button type="submit" class="ov-send" id="ovSend" disabled>Send</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="ov-panel is-hidden" data-panel="files" role="tabpanel">
+              <div class="ov-card">
+                <div class="ov-files-toolbar">
+                  <div class="ov-crumbs" id="ovBreadcrumb"></div>
+                  <div class="ov-file-actions-bar">
+                    <button type="button" class="ov-chip-btn" id="ovNewFile">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M13 4v6h6M13 4l6 6" /></svg>
+                      New file
+                    </button>
+                    <button type="button" class="ov-chip-btn" id="ovNewFolder">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M12 11v4M10 13h4" /></svg>
+                      New folder
+                    </button>
+                    <button type="button" class="ov-chip-btn" id="ovUploadBtn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
+                      Upload
+                    </button>
+                    <button type="button" class="ov-chip-btn" id="ovRefreshFiles">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.023 9.348h4.992M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" /></svg>
+                      Refresh
+                    </button>
+                    <input type="file" id="ovUpload" multiple hidden>
+                  </div>
+                </div>
+                <div class="ov-files" id="ovFiles">
+                  <div class="ov-files-empty">Loading files...</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ov-panel is-hidden" data-panel="startup" role="tabpanel">
+              <div class="ov-card" id="ovStartup">
+                <div class="ov-files-empty">Loading server details...</div>
+              </div>
+            </section>
+
+            <section class="ov-panel is-hidden" data-panel="settings" role="tabpanel">
+              <div class="ov-card" id="ovSettings">
+                <div class="ov-files-empty">Loading settings...</div>
+              </div>
+            </section>
+          </div>
+
+          <div id="ovEditorModal" class="ov-modal" role="dialog" aria-modal="true" aria-labelledby="ovEditorTitle">
+            <div class="ov-modal-panel">
+              <div class="ov-modal-head">
+                <h2 class="ov-modal-title" id="ovEditorTitle">Edit file</h2>
+                <button type="button" class="ov-modal-x" data-editor-close aria-label="Close editor">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                </button>
+              </div>
+              <textarea class="ov-editor" id="ovEditorText" spellcheck="false"></textarea>
+              <div class="ov-modal-foot">
+                <button type="button" class="ov-btn" data-editor-close>Cancel</button>
+                <button type="button" class="ov-btn ov-btn-primary" id="ovEditorSave">Save file</button>
+              </div>
+            </div>
+          </div>
+
+          <script>
+            (function () {
+              var root = document.getElementById('ovRoot');
+              if (!root) return;
+
+              var serverId = root.getAttribute('data-server-id');
+              var apiBase = '/api/server/' + encodeURIComponent(serverId);
+              var memoryLimit = Number(root.getAttribute('data-memory-mb')) || 0;
+              var diskLimit = Number(root.getAttribute('data-disk-mb')) || 0;
+              var cpuLimit = Number(root.getAttribute('data-cpu-limit')) || 100;
+
+              var consoleEl = document.getElementById('ovConsole');
+              var consoleStateEl = document.getElementById('ovConsoleState');
+              var commandForm = document.getElementById('ovCommandForm');
+              var commandInput = document.getElementById('ovCommand');
+              var sendBtn = document.getElementById('ovSend');
+              var statusEl = document.getElementById('ovStatus');
+              var statusTextEl = document.getElementById('ovStatusText');
+              var addressEl = document.getElementById('ovAddress');
+              var addressTextEl = document.getElementById('ovAddressText');
+              var filesEl = document.getElementById('ovFiles');
+              var breadcrumbEl = document.getElementById('ovBreadcrumb');
+              var startupEl = document.getElementById('ovStartup');
+              var settingsEl = document.getElementById('ovSettings');
+              var sftpUsername = root.getAttribute('data-sftp-username') || '';
+              var editorModal = document.getElementById('ovEditorModal');
+              var editorText = document.getElementById('ovEditorText');
+              var editorTitle = document.getElementById('ovEditorTitle');
+              var editorSave = document.getElementById('ovEditorSave');
+
+              var socket = null;
+              var socketReady = false;
+              var reconnectTimer = null;
+              var resourceTimer = null;
+              var disposed = false;
+              var filesLoaded = false;
+              var detailsLoaded = false;
+              var currentPath = '/';
+              var editorPath = null;
+              var ansiState = createAnsiState();
+              var baseline = window.location.pathname + window.location.search;
+
+              function makeEl(tag, className, text) {
+                var el = document.createElement(tag);
+                if (className) el.className = className;
+                if (text !== undefined && text !== null) el.textContent = text;
+                return el;
+              }
+
+              function notify(type, message) {
+                if (window.alertify && typeof alertify[type] === 'function') {
+                  alertify[type](message);
+                } else {
+                  if (type === 'error' && window.console) console.error(message);
+                }
+              }
+
+              function copyText(value, message) {
+                if (!value) return;
+
+                function done() {
+                  notify('success', message || 'Copied to clipboard.');
+                }
+
+                function fallback() {
+                  try {
+                    var textarea = document.createElement('textarea');
+                    textarea.value = value;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    var copied = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    if (copied) done();
+                    else notify('error', 'Unable to copy to the clipboard.');
+                  } catch (error) {
+                    notify('error', 'Unable to copy to the clipboard.');
+                  }
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(value).then(done, fallback);
+                } else {
+                  fallback();
+                }
+              }
+
+              function copyAddress() {
+                if (!addressEl) return;
+                var value = addressTextEl ? addressTextEl.textContent.trim() : addressEl.textContent.trim();
+                if (!value || value === 'Loading address...' || value === 'No allocation') return;
+
+                function markCopied() {
+                  notify('success', 'Address copied to clipboard.');
+                  addressEl.classList.add('is-copied');
+                  if (addressEl._copyTimer) clearTimeout(addressEl._copyTimer);
+                  addressEl._copyTimer = setTimeout(function () { addressEl.classList.remove('is-copied'); }, 1400);
+                }
+
+                function fallback() {
+                  try {
+                    var textarea = document.createElement('textarea');
+                    textarea.value = value;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    var copied = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    if (copied) markCopied();
+                    else notify('error', 'Unable to copy the address.');
+                  } catch (error) {
+                    notify('error', 'Unable to copy the address.');
+                  }
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(value).then(markCopied, fallback);
+                } else {
+                  fallback();
+                }
+              }
+
+              function formatBytes(bytes) {
+                bytes = Number(bytes) || 0;
+                if (bytes < 1024) return bytes + ' B';
+                var units = ['KB', 'MB', 'GB', 'TB'];
+                var value = bytes / 1024;
+                var index = 0;
+                while (value >= 1024 && index < units.length - 1) {
+                  value /= 1024;
+                  index++;
+                }
+                return (value >= 100 ? value.toFixed(0) : value.toFixed(value >= 10 ? 1 : 2)) + ' ' + units[index];
+              }
+
+              var ANSI_PALETTE = [
+                '#5C6370', '#E06C75', '#98C379', '#E5C07B',
+                '#61AFEF', '#C678DD', '#56B6C2', '#D4D4DE',
+                '#7F848E', '#FF7B86', '#A5E075', '#FFD68A',
+                '#7CC4FF', '#DDA0F0', '#73D8E6', '#FFFFFF'
+              ];
+
+              function createAnsiState() {
+                return { fg: null, bg: null, bold: false, dim: false, italic: false, underline: false, inverse: false };
+              }
+
+              function resetAnsiState(state) {
+                state.fg = null;
+                state.bg = null;
+                state.bold = false;
+                state.dim = false;
+                state.italic = false;
+                state.underline = false;
+                state.inverse = false;
+              }
+
+              function ansiHasStyle(state) {
+                return !!(state.fg || state.bg || state.bold || state.dim || state.italic || state.underline || state.inverse);
+              }
+
+              function ansiRgb(r, g, b) {
+                function part(value) {
+                  value = Math.max(0, Math.min(255, Number(value) || 0));
+                  return (value < 16 ? '0' : '') + value.toString(16);
+                }
+                return '#' + part(r) + part(g) + part(b);
+              }
+
+              function ansi256ToHex(code) {
+                code = Number(code) || 0;
+                if (code < 16) return ANSI_PALETTE[code] || null;
+                if (code >= 16 && code <= 231) {
+                  var n = code - 16;
+                  var toRgb = function (value) { return value === 0 ? 0 : 55 + value * 40; };
+                  return ansiRgb(toRgb(Math.floor(n / 36)), toRgb(Math.floor((n % 36) / 6)), toRgb(n % 6));
+                }
+                if (code >= 232 && code <= 255) {
+                  var gray = 8 + (code - 232) * 10;
+                  return ansiRgb(gray, gray, gray);
+                }
+                return null;
+              }
+
+              function applyAnsiSgr(state, sequence) {
+                var codes = sequence === '' ? [0] : sequence.split(';').map(function (part) {
+                  if (part === '') return 0;
+                  var value = parseInt(part, 10);
+                  return isNaN(value) ? 0 : value;
+                });
+
+                for (var i = 0; i < codes.length; i++) {
+                  var code = codes[i];
+                  if (code === 0) resetAnsiState(state);
+                  else if (code === 1) state.bold = true;
+                  else if (code === 2) state.dim = true;
+                  else if (code === 3) state.italic = true;
+                  else if (code === 4) state.underline = true;
+                  else if (code === 7) state.inverse = true;
+                  else if (code === 22) { state.bold = false; state.dim = false; }
+                  else if (code === 23) state.italic = false;
+                  else if (code === 24) state.underline = false;
+                  else if (code === 27) state.inverse = false;
+                  else if (code === 39) state.fg = null;
+                  else if (code === 49) state.bg = null;
+                  else if (code >= 30 && code <= 37) state.fg = ANSI_PALETTE[code - 30];
+                  else if (code >= 90 && code <= 97) state.fg = ANSI_PALETTE[code - 90 + 8];
+                  else if (code >= 40 && code <= 47) state.bg = ANSI_PALETTE[code - 40];
+                  else if (code >= 100 && code <= 107) state.bg = ANSI_PALETTE[code - 100 + 8];
+                  else if (code === 38 || code === 48) {
+                    var isForeground = code === 38;
+                    if (codes[i + 1] === 5 && i + 2 < codes.length) {
+                      var indexed = ansi256ToHex(codes[i + 2]);
+                      if (isForeground) state.fg = indexed; else state.bg = indexed;
+                      i += 2;
+                    } else if (codes[i + 1] === 2 && i + 4 < codes.length) {
+                      var trueColor = ansiRgb(codes[i + 2], codes[i + 3], codes[i + 4]);
+                      if (isForeground) state.fg = trueColor; else state.bg = trueColor;
+                      i += 4;
+                    }
+                  }
+                }
+              }
+
+              function styleAnsiSpan(span, state) {
+                var fg = state.fg;
+                var bg = state.bg;
+                if (state.inverse) {
+                  var swap = fg;
+                  fg = bg || '#D4D4DE';
+                  bg = swap || '#0B0B12';
+                }
+                if (fg) span.style.color = fg;
+                if (bg) span.style.backgroundColor = bg;
+                if (state.bold) span.style.fontWeight = '700';
+                if (state.dim) span.style.opacity = '0.72';
+                if (state.italic) span.style.fontStyle = 'italic';
+                if (state.underline) span.style.textDecoration = 'underline';
+              }
+
+              function appendAnsiText(lineEl, text, state) {
+                if (!text) return;
+                if (!ansiHasStyle(state)) {
+                  lineEl.appendChild(document.createTextNode(text));
+                  return;
+                }
+                var span = document.createElement('span');
+                styleAnsiSpan(span, state);
+                span.textContent = text;
+                lineEl.appendChild(span);
+              }
+
+              function renderAnsiInto(lineEl, text, state) {
+                var index = 0;
+                var start = 0;
+                while (index < text.length) {
+                  if (text.charCodeAt(index) !== 27) {
+                    index++;
+                    continue;
+                  }
+
+                  appendAnsiText(lineEl, text.slice(start, index), state);
+                  var next = text.charAt(index + 1);
+
+                  if (next === '[') {
+                    var end = index + 2;
+                    while (end < text.length) {
+                      var charCode = text.charCodeAt(end);
+                      if (charCode >= 0x40 && charCode <= 0x7e) break;
+                      end++;
+                    }
+                    if (end >= text.length) {
+                      index = text.length;
+                      start = index;
+                      break;
+                    }
+                    if (text.charAt(end) === 'm') {
+                      applyAnsiSgr(state, text.slice(index + 2, end));
+                    }
+                    index = end + 1;
+                  } else if (next === ']') {
+                    var oscEnd = index + 2;
+                    while (oscEnd < text.length) {
+                      var oscCode = text.charCodeAt(oscEnd);
+                      if (oscCode === 7) { oscEnd++; break; }
+                      if (oscCode === 27 && text.charAt(oscEnd + 1) === '\\') { oscEnd += 2; break; }
+                      oscEnd++;
+                    }
+                    index = oscEnd;
+                  } else {
+                    index += 2;
+                  }
+                  start = index;
+                }
+
+                appendAnsiText(lineEl, text.slice(start), state);
+              }
+
+              function setStatus(state) {
+                var normalized = String(state || '').toLowerCase();
+                var cls = 'is-offline';
+                var label = normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : 'Unknown';
+
+                if (normalized === 'running') { cls = 'is-online'; label = 'Online'; }
+                else if (normalized === 'starting' || normalized === 'stopping' || normalized === 'installing') { cls = 'is-starting'; label = normalized.charAt(0).toUpperCase() + normalized.slice(1); }
+                else if (normalized === 'offline') { cls = 'is-offline'; label = 'Offline'; }
+
+                if (statusEl) {
+                  statusEl.classList.remove('is-online', 'is-starting', 'is-offline', 'is-unknown');
+                  statusEl.classList.add(cls);
+                }
+                if (statusTextEl) statusTextEl.textContent = label;
+              }
+
+              function setConsoleState(text) {
+                if (consoleStateEl) consoleStateEl.textContent = text;
+              }
+
+              function setCommandEnabled(enabled) {
+                if (commandInput) commandInput.disabled = !enabled;
+                if (sendBtn) sendBtn.disabled = !enabled;
+              }
+
+              function appendConsole(raw, style) {
+                if (!consoleEl) return;
+                if (style) ansiState = createAnsiState();
+                var text = String(raw === undefined || raw === null ? '' : raw);
+                var lines = text.split(/\r?\n/);
+                for (var i = 0; i < lines.length; i++) {
+                  if (i === lines.length - 1 && lines[i] === '') continue;
+                  var line = makeEl('div', 'ov-line' + (style ? ' ' + style : ''));
+                  renderAnsiInto(line, lines[i], ansiState);
+                  consoleEl.appendChild(line);
+                }
+                while (consoleEl.childNodes.length > 2000) {
+                  consoleEl.removeChild(consoleEl.firstChild);
+                }
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+              }
+
+              function updateStat(name, used, limit, text) {
+                var valueEl = document.getElementById('ov' + name + 'Value');
+                var barEl = document.getElementById('ov' + name + 'Bar');
+                if (valueEl) valueEl.textContent = text;
+                if (barEl) {
+                  var percent = limit > 0 ? (used / limit) * 100 : 0;
+                  barEl.style.width = Math.max(0, Math.min(100, percent)) + '%';
+                }
+              }
+
+              function updateStats(stats) {
+                if (!stats) return;
+                var cpu = Number(stats.cpu_absolute) || 0;
+                var memory = Number(stats.memory_bytes) || 0;
+                var disk = Number(stats.disk_bytes) || 0;
+                var memoryLimitBytes = memoryLimit * 1024 * 1024;
+                var diskLimitBytes = diskLimit * 1024 * 1024;
+
+                updateStat('Cpu', cpu, cpuLimit, cpu.toFixed(1) + '%');
+                updateStat('Mem', memory, memoryLimitBytes, formatBytes(memory) + (memoryLimitBytes > 0 ? ' / ' + formatBytes(memoryLimitBytes) : ''));
+                updateStat('Disk', disk, diskLimitBytes, formatBytes(disk) + (diskLimitBytes > 0 ? ' / ' + formatBytes(diskLimitBytes) : ''));
+              }
+
+              function sendEvent(event, args) {
+                if (!socket || socket.readyState !== WebSocket.OPEN) return;
+                try {
+                  socket.send(JSON.stringify({ event: event, args: args || [] }));
+                } catch (error) {}
+              }
+
+              function handleSocketMessage(raw) {
+                var message;
+                try {
+                  message = JSON.parse(raw);
+                } catch (error) {
+                  return;
+                }
+                if (!message || !message.event) return;
+                var args = message.args || [];
+
+                switch (message.event) {
+                  case 'auth success':
+                    socketReady = true;
+                    setCommandEnabled(true);
+                    setConsoleState('Connected');
+                    appendConsole('Console connected.', 'is-muted');
+                    sendEvent('send logs', []);
+                    sendEvent('send stats', []);
+                    break;
+                  case 'console output':
+                    appendConsole(args[0]);
+                    break;
+                  case 'daemon message':
+                  case 'install output':
+                    appendConsole(args[0]);
+                    break;
+                  case 'daemon error':
+                    appendConsole(args[0], 'is-error');
+                    break;
+                  case 'status':
+                    setStatus(args[0]);
+                    break;
+                  case 'stats':
+                    try { updateStats(JSON.parse(args[0])); } catch (error) {}
+                    break;
+                  case 'install started':
+                    setStatus('installing');
+                    break;
+                  case 'install completed':
+                    setStatus('offline');
+                    break;
+                  case 'token expiring':
+                  case 'token expired':
+                  case 'jwt error':
+                    appendConsole('Refreshing console session...', 'is-muted');
+                    try { socket.close(); } catch (error) {}
+                    break;
+                }
+              }
+
+              function scheduleReconnect() {
+                if (reconnectTimer || disposed) return;
+                reconnectTimer = setTimeout(function () {
+                  reconnectTimer = null;
+                  connectConsole();
+                }, 4000);
+              }
+
+              function connectConsole() {
+                if (disposed) return;
+                ansiState = createAnsiState();
+                var protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                var url = protocol + '//' + window.location.host + '/api/server/ws?id=' + encodeURIComponent(serverId);
+                setConsoleState('Connecting...');
+                try {
+                  socket = new WebSocket(url);
+                } catch (error) {
+                  setConsoleState('Unavailable');
+                  scheduleReconnect();
+                  return;
+                }
+
+                socket.addEventListener('open', function () {
+                  appendConsole('Opening console connection...', 'is-muted');
+                });
+
+                socket.addEventListener('message', function (event) {
+                  handleSocketMessage(event.data);
+                });
+
+                socket.addEventListener('close', function () {
+                  socketReady = false;
+                  setCommandEnabled(false);
+                  setConsoleState('Disconnected');
+                  scheduleReconnect();
+                });
+
+                socket.addEventListener('error', function () {
+                  setConsoleState('Connection error');
+                });
+              }
+
+              async function apiRequest(path, options) {
+                var response = await fetch(apiBase + path, options);
+                var data;
+                try {
+                  data = await response.json();
+                } catch (error) {
+                  data = { success: false, message: 'Unexpected response from the server.' };
+                }
+                if (!response.ok && data && !data.message) data.message = 'Request failed.';
+                return data;
+              }
+
+              async function refreshResources() {
+                if (disposed) return;
+                try {
+                  var data = await apiRequest('/resources', { cache: 'no-store' });
+                  if (data.success && data.data && data.data.attributes) {
+                    var attributes = data.data.attributes;
+                    if (attributes.current_state) setStatus(attributes.current_state);
+                    var resources = attributes.resources || {};
+                    updateStats({
+                      cpu_absolute: resources.cpu_absolute,
+                      memory_bytes: resources.memory_bytes,
+                      disk_bytes: resources.disk_bytes
+                    });
+                    if (attributes.is_suspended && statusTextEl) statusTextEl.textContent = 'Suspended';
+                  }
+                } catch (error) {}
+              }
+
+              async function loadAddress() {
+                try {
+                  var data = await apiRequest('/details', { cache: 'no-store' });
+                  if (data.success && data.data && data.data.attributes) {
+                    var attributes = data.data.attributes;
+                    var allocation = attributes.allocation || {};
+                    var address = allocation.ip && allocation.port ? (allocation.ip_alias || allocation.ip) + ':' + allocation.port : '';
+                    if (!address && attributes.relationships && attributes.relationships.allocations && attributes.relationships.allocations.data && attributes.relationships.allocations.data[0]) {
+                      var alloc = attributes.relationships.allocations.data[0].attributes;
+                      address = (alloc.ip_alias || alloc.ip) + ':' + alloc.port;
+                    }
+                    if (addressTextEl) addressTextEl.textContent = address || 'No allocation';
+                    else if (addressEl) addressEl.textContent = address || 'No allocation';
+                    renderStartup(attributes);
+                    renderSettings(attributes);
+                    detailsLoaded = true;
+                  }
+                } catch (error) {}
+              }
+
+              function joinPath(base, name) {
+                if (base === '/' || !base) return '/' + name;
+                return base.replace(/\/+$/, '') + '/' + name;
+              }
+
+              function fileIcon(isFile) {
+                if (isFile) {
+                  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+                }
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+              }
+
+              function iconButton(className, label, icon, handler) {
+                var button = makeEl('button', className);
+                button.type = 'button';
+                button.title = label;
+                button.setAttribute('aria-label', label);
+                button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + icon + '</svg>';
+                button.addEventListener('click', handler);
+                return button;
+              }
+
+              function formatDate(value) {
+                if (!value) return '—';
+                var date = new Date(value);
+                if (isNaN(date.getTime())) return '—';
+                return date.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+              }
+
+              function renderBreadcrumb(path) {
+                if (!breadcrumbEl) return;
+                breadcrumbEl.innerHTML = '';
+                var home = makeEl('button', 'ov-crumb', 'Root');
+                home.type = 'button';
+                home.addEventListener('click', function () { loadFiles('/'); });
+                breadcrumbEl.appendChild(home);
+
+                var parts = String(path || '/').split('/').filter(Boolean);
+                var accumulated = '';
+                parts.forEach(function (part) {
+                  accumulated += '/' + part;
+                  var target = accumulated;
+                  breadcrumbEl.appendChild(makeEl('span', 'ov-crumb-sep', '/'));
+                  var crumb = makeEl('button', 'ov-crumb', part);
+                  crumb.type = 'button';
+                  crumb.addEventListener('click', function () { loadFiles(target); });
+                  breadcrumbEl.appendChild(crumb);
+                });
+              }
+
+              function renderFiles(files) {
+                if (!filesEl) return;
+                filesEl.innerHTML = '';
+
+                if (!files || !files.length) {
+                  filesEl.appendChild(makeEl('div', 'ov-files-empty', 'This folder is empty.'));
+                  return;
+                }
+
+                var sorted = files.slice().sort(function (a, b) {
+                  if (a.is_file !== b.is_file) return a.is_file ? 1 : -1;
+                  return String(a.name).localeCompare(String(b.name), undefined, { numeric: true, sensitivity: 'base' });
+                });
+
+                var head = makeEl('div', 'ov-file-head');
+                head.appendChild(makeEl('span', '', 'Name'));
+                head.appendChild(makeEl('span', 'is-size', 'Size'));
+                head.appendChild(makeEl('span', 'is-date', 'Modified'));
+                head.appendChild(makeEl('span', '', ''));
+                filesEl.appendChild(head);
+
+                sorted.forEach(function (file) {
+                  var row = makeEl('div', 'ov-file');
+                  var nameCell = makeEl('div', 'ov-file-name');
+                  var icon = makeEl('span', 'ov-file-icon' + (file.is_file ? '' : ' is-dir'));
+                  icon.innerHTML = fileIcon(file.is_file);
+                  nameCell.appendChild(icon);
+
+                  var fullPath = joinPath(currentPath, file.name);
+                  var nameButton = makeEl('button', 'ov-file-open', file.name);
+                  nameButton.type = 'button';
+                  nameButton.title = file.name;
+                  if (file.is_file) {
+                    nameButton.addEventListener('click', function () { openEditor(fullPath, file.name); });
+                  } else {
+                    nameButton.addEventListener('click', function () { loadFiles(fullPath); });
+                  }
+                  nameCell.appendChild(nameButton);
+
+                  var sizeCell = makeEl('div', 'ov-file-meta is-size', file.is_file ? formatBytes(file.size) : '—');
+                  var dateCell = makeEl('div', 'ov-file-meta is-date', formatDate(file.modified_at));
+
+                  var actions = makeEl('div', 'ov-file-actions');
+                  if (file.is_file) {
+                    actions.appendChild(iconButton(
+                      'ov-mini-btn',
+                      'Download ' + file.name,
+                      '<path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/>',
+                      function () { downloadFile(fullPath); }
+                    ));
+                  }
+                  actions.appendChild(iconButton(
+                    'ov-mini-btn',
+                    'Rename ' + file.name,
+                    '<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+                    function () { renameEntry(file.name); }
+                  ));
+                  actions.appendChild(iconButton(
+                    'ov-mini-btn is-danger',
+                    'Delete ' + file.name,
+                    '<path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+                    function () { deleteEntry(file.name, file.is_file); }
+                  ));
+
+                  row.appendChild(nameCell);
+                  row.appendChild(sizeCell);
+                  row.appendChild(dateCell);
+                  row.appendChild(actions);
+                  filesEl.appendChild(row);
+                });
+              }
+
+              async function loadFiles(path) {
+                if (!filesEl) return;
+                currentPath = path || '/';
+                renderBreadcrumb(currentPath);
+                filesEl.innerHTML = '';
+                filesEl.appendChild(makeEl('div', 'ov-files-empty', 'Loading files...'));
+                try {
+                  var data = await apiRequest('/files?directory=' + encodeURIComponent(currentPath), { cache: 'no-store' });
+                  if (!data.success) {
+                    filesEl.innerHTML = '';
+                    filesEl.appendChild(makeEl('div', 'ov-files-empty', data.message || 'Unable to list files.'));
+                    return;
+                  }
+                  var files = [];
+                  var payload = data.data;
+                  if (payload && Array.isArray(payload.data)) {
+                    files = payload.data.map(function (item) {
+                      return item && item.attributes ? item.attributes : item;
+                    });
+                  } else if (payload && payload.attributes && Array.isArray(payload.attributes.files)) {
+                    files = payload.attributes.files;
+                  }
+                  renderFiles(files);
+                  filesLoaded = true;
+                } catch (error) {
+                  filesEl.innerHTML = '';
+                  filesEl.appendChild(makeEl('div', 'ov-files-empty', 'Unable to list files.'));
+                }
+              }
+
+              async function downloadFile(filePath) {
+                var data = await apiRequest('/files/download?file=' + encodeURIComponent(filePath));
+                if (data.success && data.url) {
+                  window.open(data.url, '_blank', 'noopener');
+                } else {
+                  notify('error', data.message || 'Unable to download the file.');
+                }
+              }
+
+              async function openEditor(filePath, name) {
+                if (!editorModal) return;
+                editorPath = filePath;
+                if (editorTitle) editorTitle.textContent = name || 'Edit file';
+                if (editorText) editorText.value = 'Loading...';
+                editorModal.classList.add('is-open');
+                try {
+                  var data = await apiRequest('/files/contents?file=' + encodeURIComponent(filePath), { cache: 'no-store' });
+                  if (data.success) {
+                    editorText.value = data.content || '';
+                  } else {
+                    editorText.value = '';
+                    notify('error', data.message || 'Unable to read the file.');
+                  }
+                } catch (error) {
+                  editorText.value = '';
+                  notify('error', 'Unable to read the file.');
+                }
+              }
+
+              function closeEditor() {
+                if (editorModal) editorModal.classList.remove('is-open');
+              }
+
+              async function saveEditor() {
+                if (!editorPath || !editorText) return;
+                editorSave.disabled = true;
+                try {
+                  var data = await apiRequest('/files/write?file=' + encodeURIComponent(editorPath), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    body: editorText.value
+                  });
+                  if (data.success) {
+                    notify('success', 'File saved.');
+                    closeEditor();
+                    if (filesLoaded) loadFiles(currentPath);
+                  } else {
+                    notify('error', data.message || 'Unable to save the file.');
+                  }
+                } catch (error) {
+                  notify('error', 'Unable to save the file.');
+                } finally {
+                  editorSave.disabled = false;
+                }
+              }
+
+              async function createFile() {
+                var name = await LN.prompt({
+                  title: 'New file',
+                  message: 'Enter a name for the new file.',
+                  value: 'new-file.txt',
+                  confirmText: 'Create file',
+                  placeholder: 'filename.txt'
+                });
+                if (!name) return;
+                var filePath = joinPath(currentPath, name);
+                try {
+                  var data = await apiRequest('/files/write?file=' + encodeURIComponent(filePath), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    body: ''
+                  });
+                  if (data.success) {
+                    await loadFiles(currentPath);
+                    openEditor(filePath, name);
+                  } else {
+                    notify('error', data.message || 'Unable to create the file.');
+                  }
+                } catch (error) {
+                  notify('error', 'Unable to create the file.');
+                }
+              }
+
+              async function createFolder() {
+                var name = await LN.prompt({
+                  title: 'New folder',
+                  message: 'Enter a name for the new folder.',
+                  value: 'new-folder',
+                  confirmText: 'Create folder',
+                  placeholder: 'folder'
+                });
+                if (!name) return;
+                try {
+                  var data = await apiRequest('/files/create-folder', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ root: currentPath, name: name })
+                  });
+                  if (data.success) {
+                    notify('success', 'Folder created.');
+                    loadFiles(currentPath);
+                  } else {
+                    notify('error', data.message || 'Unable to create the folder.');
+                  }
+                } catch (error) {
+                  notify('error', 'Unable to create the folder.');
+                }
+              }
+
+              async function renameEntry(name) {
+                var newName = await LN.prompt({
+                  title: 'Rename',
+                  message: 'Rename "' + name + '" to:',
+                  value: name,
+                  confirmText: 'Rename'
+                });
+                if (!newName || newName === name) return;
+                try {
+                  var data = await apiRequest('/files/rename', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ root: currentPath, files: [{ from: name, to: newName }] })
+                  });
+                  if (data.success) {
+                    notify('success', 'Renamed.');
+                    loadFiles(currentPath);
+                  } else {
+                    notify('error', data.message || 'Unable to rename.');
+                  }
+                } catch (error) {
+                  notify('error', 'Unable to rename.');
+                }
+              }
+
+              async function deleteEntry(name, isFile) {
+                var label = isFile ? 'file' : 'folder';
+                var confirmed = await LN.confirm({
+                  title: 'Delete ' + label,
+                  message: 'Delete this ' + label + ' "' + name + '"? This cannot be undone.',
+                  confirmText: 'Delete',
+                  danger: true
+                });
+                if (!confirmed) return;
+                try {
+                  var data = await apiRequest('/files/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ root: currentPath, files: [name] })
+                  });
+                  if (data.success) {
+                    notify('success', 'Deleted.');
+                    loadFiles(currentPath);
+                  } else {
+                    notify('error', data.message || 'Unable to delete.');
+                  }
+                } catch (error) {
+                  notify('error', 'Unable to delete.');
+                }
+              }
+
+              async function uploadFiles(fileList) {
+                if (!fileList || !fileList.length) return;
+                var form = new FormData();
+                for (var i = 0; i < fileList.length; i++) {
+                  form.append('files', fileList[i], fileList[i].name);
+                }
+                notify('success', 'Uploading ' + fileList.length + ' file(s)...');
+                try {
+                  var response = await fetch(apiBase + '/files/upload?directory=' + encodeURIComponent(currentPath), {
+                    method: 'POST',
+                    body: form
+                  });
+                  var data = await response.json();
+                  if (data.success) {
+                    notify('success', 'Upload complete.');
+                    loadFiles(currentPath);
+                  } else {
+                    notify('error', data.message || 'Upload failed.');
+                  }
+                } catch (error) {
+                  notify('error', 'Upload failed.');
+                }
+              }
+
+              function renderStartup(attributes) {
+                if (!startupEl) return;
+                startupEl.innerHTML = '';
+                var relationships = attributes.relationships || {};
+                var eggRelationship = relationships.egg;
+                var egg = eggRelationship
+                  ? (eggRelationship.attributes || (eggRelationship.data && eggRelationship.data.attributes) || null)
+                  : null;
+                var variables = relationships.variables && relationships.variables.data
+                  ? relationships.variables.data.map(function (variable) { return variable.attributes; })
+                  : [];
+
+                var startup = attributes.invocation
+                  || (attributes.container && attributes.container.startup_command)
+                  || attributes.startup
+                  || (egg && egg.startup)
+                  || '';
+
+                var image = attributes.docker_image
+                  || (attributes.container && attributes.container.image)
+                  || (egg && egg.docker_image)
+                  || '';
+                var eggImages = [];
+                if (egg && egg.docker_images && typeof egg.docker_images === 'object' && !Array.isArray(egg.docker_images)) {
+                  eggImages = Object.keys(egg.docker_images).map(function (name) {
+                    var value = egg.docker_images[name];
+                    return { name: name, value: value !== undefined && value !== null ? String(value) : '' };
+                  }).filter(function (item) { return item.value; });
+                } else if (egg && Array.isArray(egg.docker_images)) {
+                  eggImages = egg.docker_images.map(function (entry, index) {
+                    if (entry && typeof entry === 'object') {
+                      var v = entry.value !== undefined && entry.value !== null ? String(entry.value) : '';
+                      var n = entry.name !== undefined && entry.name !== null ? String(entry.name) : '';
+                      return { name: n || v || ('Image ' + (index + 1)), value: v };
+                    }
+                    var str = entry !== undefined && entry !== null ? String(entry) : '';
+                    return { name: str || ('Image ' + (index + 1)), value: str };
+                  }).filter(function (item) { return item.value; });
+                }
+                if (image && !eggImages.some(function (item) { return item.value === image; })) {
+                  eggImages.unshift({ name: 'Current image', value: image });
+                }
+
+                var allocation = attributes.allocation || {};
+                var address = allocation.ip && allocation.port ? (allocation.ip_alias || allocation.ip) + ':' + allocation.port : (addressTextEl ? addressTextEl.textContent : (addressEl ? addressEl.textContent : ''));
+
+                var grid = makeEl('div', 'ov-detail-grid');
+
+                function addDetail(label, value) {
+                  var card = makeEl('div', 'ov-detail');
+                  card.appendChild(makeEl('div', 'ov-detail-label', label));
+                  card.appendChild(makeEl('div', 'ov-detail-value', value || '-'));
+                  grid.appendChild(card);
+                }
+
+                addDetail('Egg', egg ? (egg.name || 'Unknown') : 'Unknown');
+                addDetail('Node', attributes.node || '-');
+                addDetail('Docker image', image);
+                addDetail('Primary allocation', address || '-');
+                startupEl.appendChild(grid);
+
+                if (eggImages.length) {
+                  var imageRow = makeEl('div', 'ov-image-row');
+                  var imageField = makeEl('div', 'ov-field');
+                  var imageLabel = makeEl('label', 'ov-field-label', 'Docker image');
+                  imageLabel.setAttribute('for', 'ovDockerImage');
+                  var imageSelect = makeEl('select', 'ov-select');
+                  imageSelect.id = 'ovDockerImage';
+                  eggImages.forEach(function (item) {
+                    var option = document.createElement('option');
+                    option.value = item.value;
+                    option.textContent = item.name === item.value ? item.value : (item.name + ' - ' + item.value);
+                    if (item.value === image) option.selected = true;
+                    imageSelect.appendChild(option);
+                  });
+                  imageField.appendChild(imageLabel);
+                  imageField.appendChild(imageSelect);
+
+                  var imageSave = makeEl('button', 'ov-image-save', 'Update image');
+                  imageSave.type = 'button';
+                  imageSave.addEventListener('click', async function () {
+                    var nextImage = imageSelect.value;
+                    if (!nextImage) return;
+                    if (nextImage === image) {
+                      notify('success', 'Docker image is already selected.');
+                      return;
+                    }
+                    imageSave.disabled = true;
+                    imageSelect.disabled = true;
+                    try {
+                      var data = await apiRequest('/startup/docker-image', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ docker_image: nextImage })
+                      });
+                      if (data.success) {
+                        image = nextImage;
+                        attributes.docker_image = nextImage;
+                        if (attributes.container && typeof attributes.container === 'object') attributes.container.image = nextImage;
+                        notify('success', 'Docker image updated. Restart the server to apply it.');
+                      } else {
+                        notify('error', data.message || 'Unable to update the Docker image.');
+                      }
+                    } catch (error) {
+                      notify('error', 'Unable to update the Docker image.');
+                    } finally {
+                      imageSave.disabled = false;
+                      imageSelect.disabled = false;
+                    }
+                  });
+
+                  imageRow.appendChild(imageField);
+                  imageRow.appendChild(imageSave);
+                  startupEl.appendChild(imageRow);
+                }
+
+                if (startup) {
+                  startupEl.appendChild(makeEl('div', 'ov-detail-label', 'Startup command'));
+                  startupEl.appendChild(makeEl('pre', 'ov-startup-command', startup));
+                }
+
+                if (variables.length) {
+                  var wrap = makeEl('div', 'ov-vars');
+                  wrap.appendChild(makeEl('h3', 'ov-vars-title', 'Startup variables'));
+                  variables.forEach(function (variable) {
+                    var row = makeEl('div', 'ov-var');
+                    var field = makeEl('div');
+                    var label = makeEl('div', 'ov-var-label', variable.name || variable.env_variable || variable.key);
+                    if (variable.description) label.appendChild(makeEl('small', '', variable.description));
+                    field.appendChild(label);
+                    var isEditable = variable.is_editable !== false && variable.editable !== false;
+                    var currentValue = variable.server_value !== undefined && variable.server_value !== null
+                      ? variable.server_value
+                      : (variable.value !== undefined && variable.value !== null ? variable.value : variable.default_value);
+                    var input = makeEl('input');
+                    input.type = 'text';
+                    input.value = currentValue !== undefined && currentValue !== null ? String(currentValue) : '';
+                    input.disabled = !isEditable;
+                    input.setAttribute('data-key', variable.env_variable || variable.key);
+                    field.appendChild(input);
+
+                    var save = makeEl('button', 'ov-var-save', 'Save');
+                    save.type = 'button';
+                    if (!isEditable) save.disabled = true;
+                    save.addEventListener('click', async function () {
+                      var key = input.getAttribute('data-key');
+                      if (!key) return;
+                      save.disabled = true;
+                      try {
+                        var data = await apiRequest('/startup/variable', {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ key: key, value: input.value })
+                        });
+                        if (data.success) notify('success', 'Variable saved.');
+                        else notify('error', data.message || 'Unable to save the variable.');
+                      } catch (error) {
+                        notify('error', 'Unable to save the variable.');
+                      } finally {
+                        save.disabled = false;
+                      }
+                    });
+
+                    row.appendChild(field);
+                    row.appendChild(save);
+                    wrap.appendChild(row);
+                  });
+                  startupEl.appendChild(wrap);
+                }
+              }
+
+              function renderSettings(attributes) {
+                if (!settingsEl) return;
+                settingsEl.innerHTML = '';
+
+                var general = makeEl('div', 'ov-setting-card');
+                general.appendChild(makeEl('h3', 'ov-setting-title', 'General'));
+                general.appendChild(makeEl('p', 'ov-setting-sub', 'Update the name and description shown across the client.'));
+
+                var nameField = makeEl('div', 'ov-field');
+                var nameLabel = makeEl('label', 'ov-field-label', 'Server name');
+                nameLabel.setAttribute('for', 'ovSettingName');
+                var nameInput = makeEl('input', 'ov-input');
+                nameInput.id = 'ovSettingName';
+                nameInput.type = 'text';
+                nameInput.maxLength = 255;
+                nameInput.value = attributes.name || '';
+                nameField.appendChild(nameLabel);
+                nameField.appendChild(nameInput);
+                general.appendChild(nameField);
+
+                var descriptionField = makeEl('div', 'ov-field');
+                var descriptionLabel = makeEl('label', 'ov-field-label', 'Description');
+                descriptionLabel.setAttribute('for', 'ovSettingDescription');
+                var descriptionInput = makeEl('textarea', 'ov-textarea');
+                descriptionInput.id = 'ovSettingDescription';
+                descriptionInput.value = attributes.description || '';
+                descriptionField.appendChild(descriptionLabel);
+                descriptionField.appendChild(descriptionInput);
+                general.appendChild(descriptionField);
+
+                var generalActions = makeEl('div', 'ov-setting-actions');
+                var saveButton = makeEl('button', 'ov-btn ov-btn-primary', 'Save changes');
+                saveButton.type = 'button';
+                generalActions.appendChild(saveButton);
+                general.appendChild(generalActions);
+
+                saveButton.addEventListener('click', async function () {
+                  var name = nameInput.value.trim();
+                  if (!name) {
+                    notify('error', 'Server name cannot be empty.');
+                    nameInput.focus();
+                    return;
+                  }
+
+                  saveButton.disabled = true;
+                  try {
+                    var data = await apiRequest('/settings/rename', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ name: name, description: descriptionInput.value })
+                    });
+                    if (data.success) {
+                      nameInput.value = name;
+                      attributes.name = name;
+                      attributes.description = descriptionInput.value;
+                      var titleEl = document.querySelector('#ovRoot .ov-title');
+                      if (titleEl) {
+                        titleEl.textContent = name;
+                        titleEl.title = name;
+                      }
+                      notify('success', 'Server details updated.');
+                    } else {
+                      notify('error', data.message || 'Unable to update the server.');
+                    }
+                  } catch (error) {
+                    notify('error', 'Unable to update the server.');
+                  } finally {
+                    saveButton.disabled = false;
+                  }
+                });
+
+                var sftp = makeEl('div', 'ov-setting-card');
+                sftp.appendChild(makeEl('h3', 'ov-setting-title', 'SFTP access'));
+                sftp.appendChild(makeEl('p', 'ov-setting-sub', 'Connect with an SFTP client using your panel username and password.'));
+
+                var sftpBox = makeEl('div', 'ov-sftp');
+                var sftpDetails = attributes.sftp_details || {};
+                var sftpHost = sftpDetails.ip || '';
+                var sftpPort = sftpDetails.port ? String(sftpDetails.port) : '';
+                var sftpUser = sftpUsername || sftpDetails.username || '';
+
+                function addSftpRow(label, value, copyMessage) {
+                  var row = makeEl('div', 'ov-sftp-row');
+                  row.appendChild(makeEl('span', 'ov-sftp-label', label));
+                  var valueWrap = makeEl('div', 'ov-sftp-value');
+                  valueWrap.appendChild(makeEl('span', 'ov-sftp-text', value || '—'));
+                  if (value) {
+                    valueWrap.appendChild(iconButton(
+                      'ov-mini-btn',
+                      'Copy ' + label.toLowerCase(),
+                      '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+                      function () { copyText(value, copyMessage); }
+                    ));
+                  }
+                  row.appendChild(valueWrap);
+                  sftpBox.appendChild(row);
+                }
+
+                addSftpRow('Host', sftpHost, 'SFTP host copied.');
+                addSftpRow('Port', sftpPort, 'SFTP port copied.');
+                addSftpRow('Username', sftpUser, 'SFTP username copied.');
+                sftp.appendChild(sftpBox);
+
+                var danger = makeEl('div', 'ov-setting-card is-danger');
+                danger.appendChild(makeEl('h3', 'ov-setting-title', 'Danger zone'));
+                danger.appendChild(makeEl('p', 'ov-setting-sub', 'Reinstalling will stop the server and run the installer again. Files may be modified or deleted.'));
+
+                var dangerRow = makeEl('div', 'ov-danger-row');
+                dangerRow.appendChild(makeEl('span', 'ov-setting-sub', 'This action cannot be undone.'));
+                var reinstallButton = makeEl('button', 'ov-btn ov-btn-danger', 'Reinstall server');
+                reinstallButton.type = 'button';
+                reinstallButton.addEventListener('click', async function () {
+                  var confirmed = await LN.confirm({
+                    title: 'Reinstall server',
+                    message: 'Reinstall this server? The server will stop and files may be modified or deleted.',
+                    confirmText: 'Reinstall',
+                    danger: true
+                  });
+                  if (!confirmed) return;
+
+                  reinstallButton.disabled = true;
+                  try {
+                    var data = await apiRequest('/settings/reinstall', { method: 'POST' });
+                    if (data.success) {
+                      setStatus('installing');
+                      notify('success', 'Server reinstall started.');
+                    } else {
+                      notify('error', data.message || 'Unable to reinstall the server.');
+                    }
+                  } catch (error) {
+                    notify('error', 'Unable to reinstall the server.');
+                  } finally {
+                    reinstallButton.disabled = false;
+                  }
+                });
+                dangerRow.appendChild(reinstallButton);
+                danger.appendChild(dangerRow);
+
+                var grid = makeEl('div', 'ov-settings-grid');
+                grid.appendChild(general);
+                grid.appendChild(sftp);
+                settingsEl.appendChild(grid);
+                settingsEl.appendChild(danger);
+              }
+
+              async function loadDetails() {
+                if (startupEl) {
+                  startupEl.innerHTML = '';
+                  startupEl.appendChild(makeEl('div', 'ov-files-empty', 'Loading server details...'));
+                }
+                if (settingsEl) {
+                  settingsEl.innerHTML = '';
+                  settingsEl.appendChild(makeEl('div', 'ov-files-empty', 'Loading settings...'));
+                }
+                try {
+                  var data = await apiRequest('/details', { cache: 'no-store' });
+                  if (data.success && data.data && data.data.attributes) {
+                    renderStartup(data.data.attributes);
+                    renderSettings(data.data.attributes);
+                    detailsLoaded = true;
+                    // fallback: fetch docker images explicitly if egg images are missing
+                    try {
+                      var rel = data.data.attributes.relationships || {};
+                      var egg = rel.egg && rel.egg.attributes ? rel.egg.attributes : null;
+                      var hasImages = egg && Array.isArray(egg.docker_images) && egg.docker_images.length > 0;
+                      if (!hasImages) {
+                        var imgData = await apiRequest('/startup/docker-images', { cache: 'no-store' });
+                        if (imgData.success && imgData.data && Array.isArray(imgData.data.images) && imgData.data.images.length) {
+                          var attrs = data.data.attributes;
+                          attrs.relationships = attrs.relationships || {};
+                          var existingEgg = attrs.relationships.egg && attrs.relationships.egg.attributes ? attrs.relationships.egg.attributes : {};
+                          attrs.relationships.egg = { attributes: Object.assign({}, existingEgg, { docker_images: imgData.data.images }) };
+                          renderStartup(attrs);
+                        }
+                      }
+                    } catch (e) { /* ignore */ }
+                  } else {
+                    if (startupEl) {
+                      startupEl.innerHTML = '';
+                      startupEl.appendChild(makeEl('div', 'ov-files-empty', data.message || 'Unable to load server details.'));
+                    }
+                    if (settingsEl) {
+                      settingsEl.innerHTML = '';
+                      settingsEl.appendChild(makeEl('div', 'ov-files-empty', data.message || 'Unable to load settings.'));
+                    }
+                  }
+                } catch (error) {
+                  if (startupEl) {
+                    startupEl.innerHTML = '';
+                    startupEl.appendChild(makeEl('div', 'ov-files-empty', 'Unable to load server details.'));
+                  }
+                  if (settingsEl) {
+                    settingsEl.innerHTML = '';
+                    settingsEl.appendChild(makeEl('div', 'ov-files-empty', 'Unable to load settings.'));
+                  }
+                }
+              }
+
+              function activateTab(name) {
+                var tabs = document.querySelectorAll('#ovRoot [data-tab]');
+                var panels = document.querySelectorAll('#ovRoot [data-panel]');
+                for (var i = 0; i < tabs.length; i++) {
+                  var active = tabs[i].getAttribute('data-tab') === name;
+                  tabs[i].classList.toggle('is-active', active);
+                  tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+                }
+                for (var j = 0; j < panels.length; j++) {
+                  panels[j].classList.toggle('is-hidden', panels[j].getAttribute('data-panel') !== name);
+                }
+                if (name === 'files' && !filesLoaded) loadFiles('/');
+                if ((name === 'startup' || name === 'settings') && !detailsLoaded) loadDetails();
+              }
+
+              document.querySelectorAll('#ovRoot [data-tab]').forEach(function (tab) {
+                tab.addEventListener('click', function () { activateTab(tab.getAttribute('data-tab')); });
+              });
+
+              document.querySelectorAll('#ovRoot [data-power]').forEach(function (button) {
+                button.addEventListener('click', async function () {
+                  var signal = button.getAttribute('data-power');
+                  if (signal === 'kill') {
+                    var confirmed = await LN.confirm({
+                      title: 'Force kill server',
+                      message: 'Force kill this server? Unsaved data may be lost.',
+                      confirmText: 'Force kill',
+                      danger: true
+                    });
+                    if (!confirmed) return;
+                  }
+                  button.disabled = true;
+                  try {
+                    var data = await apiRequest('/power', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ signal: signal })
+                    });
+                    if (data.success) {
+                      notify('success', 'Power signal sent.');
+                      if (signal === 'stop' || signal === 'kill') setStatus('stopping');
+                      else setStatus('starting');
+                    } else {
+                      notify('error', data.message || 'Unable to send the power signal.');
+                    }
+                  } catch (error) {
+                    notify('error', 'Unable to send the power signal.');
+                  } finally {
+                    button.disabled = false;
+                  }
+                });
+              });
+
+              if (commandForm) {
+                commandForm.addEventListener('submit', function (event) {
+                  event.preventDefault();
+                  if (!socketReady || !commandInput) return;
+                  var command = commandInput.value.trim();
+                  if (!command) return;
+                  appendConsole('> ' + command);
+                  sendEvent('send command', [command]);
+                  commandInput.value = '';
+                });
+              }
+
+              var newFileBtn = document.getElementById('ovNewFile');
+              if (newFileBtn) newFileBtn.addEventListener('click', createFile);
+              var newFolderBtn = document.getElementById('ovNewFolder');
+              if (newFolderBtn) newFolderBtn.addEventListener('click', createFolder);
+              var refreshBtn = document.getElementById('ovRefreshFiles');
+              if (refreshBtn) refreshBtn.addEventListener('click', function () { loadFiles(currentPath); });
+              var uploadBtn = document.getElementById('ovUploadBtn');
+              var uploadInput = document.getElementById('ovUpload');
+              if (uploadBtn && uploadInput) {
+                uploadBtn.addEventListener('click', function () { uploadInput.click(); });
+                uploadInput.addEventListener('change', function () {
+                  uploadFiles(uploadInput.files);
+                  uploadInput.value = '';
+                });
+              }
+
+              if (addressEl) addressEl.addEventListener('click', copyAddress);
+
+              if (editorSave) editorSave.addEventListener('click', saveEditor);
+              document.querySelectorAll('[data-editor-close]').forEach(function (button) {
+                button.addEventListener('click', closeEditor);
+              });
+
+              var editorKeydown = function (event) {
+                if (event.key === 'Escape' && editorModal && editorModal.classList.contains('is-open')) closeEditor();
+              };
+              if (editorModal) {
+                editorModal.addEventListener('click', function (event) {
+                  if (event.target === editorModal) closeEditor();
+                });
+                document.addEventListener('keydown', editorKeydown);
+              }
+
+              function cleanup() {
+                if (disposed) return;
+                disposed = true;
+                if (reconnectTimer) clearTimeout(reconnectTimer);
+                if (resourceTimer) clearInterval(resourceTimer);
+                if (editorKeydown) document.removeEventListener('keydown', editorKeydown);
+                if (socket) {
+                  try { socket.close(); } catch (error) {}
+                  socket = null;
+                }
+              }
+
+              function onNavigated(event) {
+                var target = event && event.detail && event.detail.url ? event.detail.url : '';
+                var current;
+                try {
+                  var url = new URL(target, window.location.href);
+                  current = url.pathname + url.search;
+                } catch (error) {
+                  current = target;
+                }
+                if (current === baseline) return;
+                cleanup();
+                window.removeEventListener('ln:navigated', onNavigated);
+              }
+
+              window.addEventListener('ln:navigated', onNavigated);
+              window.addEventListener('pagehide', cleanup);
+
+              connectConsole();
+              refreshResources();
+              resourceTimer = setInterval(refreshResources, 10000);
+              loadAddress();
+            })();
+          </script>
+        <% } %>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

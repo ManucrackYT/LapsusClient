@@ -7,388 +7,240 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-  <% if (settings.music == true) { %>
-    <!-- Music Player -->
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-  <% } %>
 
-  <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        opacity: 0;
-        animation: fadeIn 0.8s ease-in forwards;
-    }
-
     @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* The Modal (background) */
-    .modal {
-        position: fixed;
-        z-index: 1;
-        padding-top: 100px;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        overflow: auto;
-        background-color: rgb(0, 0, 0);
-        background-color: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        transition: 0.5s;
-        opacity: 0;
-        visibility: hidden;
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
 
-    .modal.show {
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in {
+        animation: none;
         opacity: 1;
-        visibility: visible;
-        animation: modalFadeIn 0.5s forwards;
+        transform: none;
+      }
     }
 
-    @keyframes modalFadeIn {
-        from { 
-            opacity: 0;
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-        }
-        to { 
-            opacity: 1;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
+    .security-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* Modal Content */
-    .modal-content {
-        background-color: #fefefe;
-        margin: auto;
-        padding: 40px;
-        width: 30%;
-        border-radius: 16px;
-        margin-top: 12%;
-        transition: 0.5s;
-        transform: translateY(-50px);
-        opacity: 0;
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.25);
     }
 
-    .modal.show .modal-content {
-        transform: translateY(0);
-        opacity: 1;
-        animation: modalContentSlide 0.5s forwards;
+    .security-tip {
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
-    @keyframes modalContentSlide {
-        from { 
-            transform: translateY(-50px);
-            opacity: 0;
-        }
-        to { 
-            transform: translateY(0);
-            opacity: 1;
-        }
+    .security-tip:hover {
+      background-color: #f3f4f6;
+      transform: translateX(2px);
     }
 
-    .close:hover,
-    .close:focus {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.5s;
-    }
-
-    /* Alert animations */
-    .alert-box {
-        animation: slideInRight 0.5s ease-out forwards;
-        transform: translateX(100%);
-    }
-
-    @keyframes slideInRight {
-        from { transform: translateX(100%); }
-        to { transform: translateX(0); }
-    }
-
-    /* Content animations */
-    .content-section {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .content-section.animated {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    /* Piggy bank animation */
-    .piggy-bank {
-        animation: bounce 2s infinite alternate;
-        transform-origin: center;
-    }
-
-    @keyframes bounce {
-        from { transform: translateY(0) rotate(-5deg); }
-        to { transform: translateY(-10px) rotate(5deg); }
-    }
-
-    /* Coin counter animation */
     .coin-counter {
-        position: relative;
-        display: inline-block;
+      position: relative;
+      display: inline-block;
     }
 
     .coin-pulse {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: gold;
-        border-radius: 50%;
-        opacity: 0;
-        transform: scale(1.5);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(1.5);
     }
 
     .coin-added {
-        animation: coinPulse 0.5s ease-out;
+      animation: coinPulse 0.5s ease-out;
     }
 
     @keyframes coinPulse {
-        0% { 
-            opacity: 0.8;
-            transform: scale(1);
-        }
-        100% { 
-            opacity: 0;
-            transform: scale(2.5);
-        }
+      0% { opacity: 0.8; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2.5); }
     }
 
-    /* Ad card animations */
-    .ad-card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .ad-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Progress bar for countdown */
     .progress-bar {
-        height: 4px;
-        width: 100%;
-        background: #e5e7eb;
-        border-radius: 2px;
-        margin-top: 10px;
-        overflow: hidden;
+      height: 6px;
+      width: 100%;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
     }
 
     .progress-fill {
-        height: 100%;
-        width: 0%;
-        background: #10B981;
-        border-radius: 2px;
-        transition: width 1s linear;
+      height: 100%;
+      width: 0%;
+      background: #111827;
+      border-radius: 999px;
+      transition: width 1s linear;
     }
 
-    /* Floating coins animation */
-    .floating-coin {
-        position: absolute;
-        width: 20px;
-        height: 20px;
-        background: gold;
-        border-radius: 50%;
-        opacity: 0;
-    }
-
-    @keyframes floatCoin {
-        0% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        100% {
-            opacity: 0;
-            transform: translateY(-100px) scale(0.5);
-        }
-    }
-
-    /* Status indicators */
-    .status-connected {
-        color: #10B981;
-    }
-    
-    .status-disconnected {
-        color: #EF4444;
-    }
-    
-    .status-connecting {
-        color: #F59E0B;
-    }
+    .status-connected { color: #10B981; }
+    .status-disconnected { color: #EF4444; }
+    .status-connecting { color: #F59E0B; }
   </style>
 </head>
 
 <body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-  <%- include('components/navigation') %>
-  <div class="md:pl-48 flex flex-col flex-1">
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+  <div id="ln-page" class="md:pl-48 flex flex-col flex-1">
     <main class="flex-1">
       <div class="py-6">
         <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-          <!-- Alert messages with animation -->
-          <% if (req.session.password) { %>
-          <% } %>
-          
-          <% if (req.query.err == "REF") { %>
-          <div class="alert-box rounded-md bg-red-800 p-4 mb-8">
-            <div class="flex">
-              <div class="flex-shrink-0">
-                <svg class="h-5 w-5 text-red-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
-                </svg>
+
+          <div class="flex flex-col gap-3 mb-8 sm:flex-row sm:items-center sm:justify-between animate-fade-in">
+            <div class="flex items-center gap-3">
+              <div class="rounded-xl bg-white p-3 shadow">
+                <svg class="h-6 w-6 text-gray-700" aria-hidden="true"><use href="#ln-i-earn"></use></svg>
               </div>
-              <div class="ml-3 flex-1 md:flex md:justify-between">
-                <p class="text-sm text-red-400">There was an issue with your browser during the creation of the LV link.</p>
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Earn</h1>
+                <p class="mt-1 text-sm text-gray-500">Collect coins automatically just by keeping this page open.</p>
               </div>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-600 shadow">
+              <svg class="h-5 w-5 text-gray-500" aria-hidden="true"><use href="#ln-i-coins"></use></svg>
+              <%= coins %> coins
             </div>
           </div>
-          <% } %>
-          
-          <% if (req.query.err == "none") { %>
-          <div class="alert-box rounded-md bg-green-800 p-4 mb-8">
-            <div class="flex">
-              <div class="flex-shrink-0">
-                <svg class="h-5 w-5 text-green-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+
+          <% if (req.query.err) { %>
+            <% const earnSuccess = req.query.err == "none"; %>
+            <div class="rounded-xl bg-white p-4 mb-8 shadow animate-fade-in">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 flex-shrink-0 <%= earnSuccess ? 'text-gray-700' : 'text-red-500' %>" aria-hidden="true">
+                  <use href="<%= earnSuccess ? '#ln-i-check' : '#ln-i-close' %>"></use>
                 </svg>
-              </div>
-              <div class="ml-3 flex-1 md:flex md:justify-between">
-                <p class="text-sm text-green-400">Success! 5 Coins have been added to your account.</p>
+                <p class="text-sm <%= earnSuccess ? 'text-gray-700' : 'text-red-500' %>">
+                  <% if (req.query.err == "REF") { %>
+                    There was an issue with your browser during the creation of the LV link.
+                  <% } else if (req.query.err == "none") { %>
+                    Success! 5 coins have been added to your account.
+                  <% } else { %>
+                    Something went wrong. Please try again.
+                  <% } %>
+                </p>
               </div>
             </div>
-          </div>
           <% } %>
 
-          <!-- Main content section -->
-          <div class="content-section flex flex-col items-center justify-center h-full mt-8">
-            <img src="https://img.freepik.com/vector-gratis/hucha_53876-25494.jpg?w=2000" class="piggy-bank w-24 h-24 bg-white p-2 rounded-lg" />
-            <p class="text-center text-2xl font-bold text-gray-900 mt-6 tracking-tight">You are now earning coins</p>
-            <p class="text-center text-md font-medium text-gray-700 mb-2">
-              <% if (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.enabled) { %>
-                <%= settings.api.adsterra.afk_page.coins || 1 %> coin(s) will be added to your account every <%= settings.api.adsterra.afk_page.every || 60 %> seconds.
-              <% } else { %>
-                Coin earning is currently disabled.
-              <% } %>
-            </p>
-            <p class="text-center text-gray-500 mb-4">You can leave this page opened and continue doing other things.</p>
-            
-            <div class="flex items-center justify-center mb-2">
-              <p class="text-center text-gray-500 mr-4">Countdown: <span id="adsterra-timer" class="font-semibold">
-                <% if (settings.api.adsterra && settings.api.adsterra.afk_page) { %>
-                  <%= settings.api.adsterra.afk_page.every || 60 %>
-                <% } else { %>
-                  60
-                <% } %>
-              </span> seconds</p>
-              &nbsp;&nbsp;
-              <p class="text-center text-gray-500">Earned: <span id="adsterra-gained-coins" class="coin-counter font-semibold">0</span> coins</p>
-            </div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="sm:col-span-2 rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-100">
+              <div class="flex flex-col items-center rounded-lg bg-gray-50 p-6 text-center">
+                <img src="https://img.freepik.com/vector-gratis/hucha_53876-25494.jpg?w=2000" alt="" class="h-24 w-24 rounded-xl bg-white p-2 shadow-sm" />
 
-            <div class="flex items-center justify-center mb-4">
-              <span id="connection-status" class="text-sm status-connecting">
-                <svg class="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                </svg>
-                Connecting to Adsterra...
-              </span>
-            </div>
-            
-            <div class="progress-bar w-64 mb-8">
-              <div class="progress-fill" id="countdown-progress"></div>
-            </div>
+                <p class="mt-5 text-lg font-semibold text-gray-900">You are now earning coins</p>
+                <p class="mt-1 text-sm text-gray-500">
+                  <% if (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.enabled) { %>
+                    <%= settings.api.adsterra.afk_page.coins || 1 %> coin(s) will be added to your account every <%= settings.api.adsterra.afk_page.every || 60 %> seconds.
+                  <% } else { %>
+                    Coin earning is currently disabled.
+                  <% } %>
+                </p>
 
-            <div class="relative bg-transparent">
-              <div class="relative max-w-7xl mx-auto">
-                <div class="mt-12 max-w-lg mx-auto grid gap-5 lg:grid-cols-2 lg:max-w-none">
-                  <!-- Ad Card 1 -->
-                  <div class="ad-card flex flex-col rounded-lg shadow-lg overflow-hidden">
-                    <div class="flex-shrink-0">
-                      <% if (settings.api.adsterra && settings.api.adsterra.banner_zone_id) { %>
-                        <script type="text/javascript">
-                          atOptions = {
-                            'key' : '<%= settings.api.adsterra.banner_zone_id %>',
-                            'format' : 'iframe',
-                            'height' : 90,
-                            'width' : 728,
-                            'params' : {}
-                          };
-                          document.write('<scr' + 'ipt type="text/javascript" src="//www.topcreativeformat.com/<%= settings.api.adsterra.banner_zone_id %>/invoke.js"></scr' + 'ipt>');
-                        </script>
-                      <% } else { %>
-                        <div class="h-24 bg-gray-200 flex items-center justify-center">
-                          <p class="text-gray-500">Adsterra Banner Ad</p>
-                        </div>
-                      <% } %>
-                    </div>
-                    <div class="flex-1 bg-white p-6 flex flex-col justify-between">
-                      <div class="flex-1">
-                        <p class="text-sm font-medium text-black-600">
-                          <a href="#" class="hover:underline"> Ad </a>
-                        </p>
-                        <a href="#" class="block mt-2">
-                          <p class="text-xl font-semibold text-gray-900"> You're seeing an ad, why? </p>
-                          <p class="mt-3 text-base text-gray-500 mb-4"> Ads help <%= settings.name %> to earn money while you earn coins, they'll really appreciate it </p>
-                        </a>
-                      </div>
-                    </div>
+                <div class="mt-6 grid w-full max-w-lg grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-white p-4 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Next reward</p>
+                    <p class="mt-1 text-xl font-bold text-gray-900">
+                      <span id="adsterra-timer">
+                        <% if (settings.api.adsterra && settings.api.adsterra.afk_page) { %><%= settings.api.adsterra.afk_page.every || 60 %><% } else { %>60<% } %>
+                      </span>s
+                    </p>
                   </div>
-
-                  <!-- Ad Card 2 -->
-                  <div class="ad-card flex flex-col rounded-lg shadow-lg overflow-hidden">
-                    <div class="flex-shrink-0">
-                      <% if (settings.api.adsterra && settings.api.adsterra.popunder_zone_id) { %>
-                        <script type="text/javascript">
-                          atOptions = {
-                            'key' : '<%= settings.api.adsterra.popunder_zone_id %>',
-                            'format' : 'iframe',
-                            'height' : 250,
-                            'width' : 300,
-                            'params' : {}
-                          };
-                          document.write('<scr' + 'ipt type="text/javascript" src="//www.topcreativeformat.com/<%= settings.api.adsterra.popunder_zone_id %>/invoke.js"></scr' + 'ipt>');
-                        </script>
-                      <% } else { %>
-                        <div class="h-64 bg-gray-200 flex items-center justify-center">
-                          <p class="text-gray-500">Adsterra Popunder Ad</p>
-                        </div>
-                      <% } %>
-                    </div>
-                    <div class="flex-1 bg-white p-6 flex flex-col justify-between">
-                      <div class="flex-1">
-                        <p class="text-sm font-medium text-black-600">
-                          <a href="#" class="hover:underline"> Ad </a>
-                        </p>
-                        <a href="#" class="block mt-2">
-                          <p class="text-xl font-semibold text-gray-900"> You're seeing an ad, why? </p>
-                          <p class="mt-3 text-base text-gray-500 mb-4"> Ads help <%= settings.name %> to earn money while you earn coins, they'll really appreciate it </p>
-                        </a>
-                      </div>
-                    </div>
+                  <div class="rounded-lg bg-white p-4 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Earned</p>
+                    <p class="mt-1 text-xl font-bold text-gray-900">
+                      <span id="adsterra-gained-coins" class="coin-counter">0</span>
+                    </p>
                   </div>
+                </div>
+
+                <div class="progress-bar mt-5 w-full max-w-lg">
+                  <div class="progress-fill" id="countdown-progress"></div>
+                </div>
+
+                <span id="connection-status" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium status-connecting shadow-sm">
+                  <span class="h-2 w-2 rounded-full" style="background-color: currentColor;"></span>
+                  Connecting...
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <div class="ad-card overflow-hidden rounded-xl bg-white shadow-lg security-card animate-fade-in delay-200">
+                <div class="flex-shrink-0">
+                  <% if (settings.api.adsterra && settings.api.adsterra.banner_zone_id) { %>
+                    <script type="text/javascript">
+                      atOptions = {
+                        'key' : '<%= settings.api.adsterra.banner_zone_id %>',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                      };
+                      document.write('<scr' + 'ipt type="text/javascript" src="//www.topcreativeformat.com/<%= settings.api.adsterra.banner_zone_id %>/invoke.js"></scr' + 'ipt>');
+                    </script>
+                  <% } else { %>
+                    <div class="flex h-24 items-center justify-center bg-gray-100">
+                      <p class="text-sm text-gray-400">Adsterra Banner Ad</p>
+                    </div>
+                  <% } %>
+                </div>
+                <div class="p-6">
+                  <p class="text-xs font-semibold tracking-wide text-gray-400">Sponsored</p>
+                  <h3 class="mt-2 text-lg font-semibold text-gray-900">You're seeing an ad, why?</h3>
+                  <p class="mt-2 text-sm text-gray-500">Ads help <%= settings.name %> earn money while you earn coins, they'll really appreciate it.</p>
+                </div>
+              </div>
+
+              <div class="ad-card overflow-hidden rounded-xl bg-white shadow-lg security-card animate-fade-in delay-300">
+                <div class="flex-shrink-0">
+                  <% if (settings.api.adsterra && settings.api.adsterra.popunder_zone_id) { %>
+                    <script type="text/javascript">
+                      atOptions = {
+                        'key' : '<%= settings.api.adsterra.popunder_zone_id %>',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                      };
+                      document.write('<scr' + 'ipt type="text/javascript" src="//www.topcreativeformat.com/<%= settings.api.adsterra.popunder_zone_id %>/invoke.js"></scr' + 'ipt>');
+                    </script>
+                  <% } else { %>
+                    <div class="flex h-48 items-center justify-center bg-gray-100">
+                      <p class="text-sm text-gray-400">Adsterra Popunder Ad</p>
+                    </div>
+                  <% } %>
+                </div>
+                <div class="p-6">
+                  <p class="text-xs font-semibold tracking-wide text-gray-400">Sponsored</p>
+                  <h3 class="mt-2 text-lg font-semibold text-gray-900">You're seeing an ad, why?</h3>
+                  <p class="mt-2 text-sm text-gray-500">Ads help <%= settings.name %> earn money while you earn coins, they'll really appreciate it.</p>
                 </div>
               </div>
             </div>
           </div>
 
           <script>
-            // Adsterra WebSocket connection for coin earning
             (function() {
               let earnedCoins = 0;
               let countdown = <%= (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.every) ? settings.api.adsterra.afk_page.every : 60 %>;
@@ -399,36 +251,34 @@
               const statusElement = document.getElementById('connection-status');
               let ws;
               let countdownInterval;
+              let stopped = false;
 
               function updateStatus(status, message) {
                 if (!statusElement) return;
-                
-                statusElement.className = 'text-sm status-' + status;
-                switch(status) {
-                  case 'connected':
-                    statusElement.innerHTML = '';
-                    break;
-                  case 'disconnected':
-                    statusElement.innerHTML = '';
-                    break;
-                  case 'connecting':
-                    statusElement.innerHTML = '';
-                    break;
-                }
+
+                const labels = {
+                  connected: 'Connected',
+                  disconnected: 'Disconnected',
+                  connecting: 'Connecting...'
+                };
+
+                statusElement.className = 'mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium status-' + status + ' shadow-sm';
+                statusElement.innerHTML = '<span class="h-2 w-2 rounded-full" style="background-color: currentColor;"></span>' + (message || labels[status] || status);
               }
 
               function connectWebSocket() {
+                if (stopped) return;
                 <% if (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.enabled) { %>
                   const protocol = '<%= req.session.adsterrasessiontoken || "" %>';
                   const path = '<%= settings.api.adsterra.afk_page.path || "afkwspath" %>';
-                  
+
                   if (!protocol) {
                     updateStatus('disconnected', 'No session token');
                     return;
                   }
 
                   updateStatus('connecting', '');
-                  
+
                   try {
                     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
                     ws = new WebSocket(`${wsProtocol}//${window.location.host}/${path}`, protocol);
@@ -440,7 +290,8 @@
 
                     ws.onclose = function(event) {
                       console.log('Disconnected from Adsterra AFK service:', event.code, event.reason);
-                      if (event.code !== 1000) { // Normal closure
+                      if (stopped) return;
+                      if (event.code !== 1000) {
                         updateStatus('disconnected', 'Reconnecting...');
                         setTimeout(connectWebSocket, 5000);
                       } else {
@@ -464,6 +315,7 @@
               }
 
               function startCountdown() {
+                if (stopped) return;
                 if (countdownInterval) {
                   clearInterval(countdownInterval);
                 }
@@ -475,16 +327,13 @@
                     const totalTime = <%= (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.every) ? settings.api.adsterra.afk_page.every : 60 %>;
                     progressBar.style.width = ((totalTime - countdown) / totalTime * 100) + '%';
                   }
-                  
+
                   if (countdown <= 0) {
-                    // Add coins visually
                     earnedCoins += coinsPerInterval;
                     if (coinsElement) coinsElement.textContent = earnedCoins;
-                    
-                    // Animate coin addition
+
                     animateCoinAddition();
-                    
-                    // Reset countdown
+
                     countdown = <%= (settings.api.adsterra && settings.api.adsterra.afk_page && settings.api.adsterra.afk_page.every) ? settings.api.adsterra.afk_page.every : 60 %>;
                     if (timerElement) timerElement.textContent = countdown;
                     if (progressBar) progressBar.style.width = '0%';
@@ -498,92 +347,55 @@
                   const pulse = document.createElement('div');
                   pulse.classList.add('coin-pulse');
                   coinCounter.appendChild(pulse);
-                  
+
                   setTimeout(() => {
                     pulse.classList.add('coin-added');
                   }, 10);
-                  
+
                   setTimeout(() => {
                     if (pulse.parentNode === coinCounter) {
                       coinCounter.removeChild(pulse);
                     }
                   }, 500);
-                  
-                  createFloatingCoin();
                 }
               }
 
-              function createFloatingCoin() {
-                const piggyBank = document.querySelector('.piggy-bank');
-                if (!piggyBank) return;
-                
-                const rect = piggyBank.getBoundingClientRect();
-                
-                for (let i = 0; i < 3; i++) {
-                  const coin = document.createElement('div');
-                  coin.classList.add('floating-coin');
-                  
-                  // Position at the piggy bank
-                  coin.style.left = (rect.left + rect.width/2 - 10) + 'px';
-                  coin.style.top = (rect.top + rect.height/2 - 10) + 'px';
-                  
-                  // Random slight variation in position
-                  coin.style.left = (parseInt(coin.style.left) + (Math.random() * 40 - 20)) + 'px';
-                  coin.style.top = (parseInt(coin.style.top) + (Math.random() * 40 - 20)) + 'px';
-                  
-                  document.body.appendChild(coin);
-                  
-                  // Animate the coin
-                  coin.style.animation = `floatCoin ${1 + Math.random() * 0.5}s forwards`;
-                  
-                  // Remove after animation completes
-                  setTimeout(() => {
-                    if (coin.parentNode) {
-                      document.body.removeChild(coin);
-                    }
-                  }, 1500);
-                }
-              }
-
-              // Initialize
-              document.addEventListener('DOMContentLoaded', function() {
-                // Animate content sections
-                const contentSections = document.querySelectorAll('.content-section');
-                contentSections.forEach(section => {
-                  section.classList.add('animated');
-                });
-                
-                // Start WebSocket connection and countdown
+              (window.lnOnReady || function (fn) { document.addEventListener('DOMContentLoaded', fn); })(function() {
                 connectWebSocket();
                 startCountdown();
-                
-                // Add hover effects to ad cards
-                const adCards = document.querySelectorAll('.ad-card');
-                adCards.forEach(card => {
-                  card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-5px)';
-                    this.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)';
-                  });
-                  
-                  card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0)';
-                    this.style.boxShadow = '';
-                  });
-                });
               });
 
-              // Cleanup on page unload
-              window.addEventListener('beforeunload', function() {
-                if (ws) {
-                  ws.close();
-                }
+              function cleanup() {
+                if (stopped) return;
+                stopped = true;
+
+                window.removeEventListener('beforeunload', cleanup);
+                window.removeEventListener('pagehide', cleanup);
+                window.removeEventListener('ln:navigated', cleanup);
+
                 if (countdownInterval) {
                   clearInterval(countdownInterval);
+                  countdownInterval = null;
                 }
-              });
+
+                if (ws) {
+                  ws.onopen = null;
+                  ws.onclose = null;
+                  ws.onerror = null;
+                  try {
+                    ws.close(1000, 'Leaving page');
+                  } catch (error) {}
+                  ws = null;
+                }
+              }
+
+              window.addEventListener('beforeunload', cleanup);
+              window.addEventListener('pagehide', cleanup);
+              window.addEventListener('ln:navigated', cleanup);
 
             })();
           </script>
+
         </div>
       </div>
     </main>

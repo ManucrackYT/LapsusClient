@@ -1,266 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
+    <meta charset="utf-8">
     <title><%= settings.name %></title>
     <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="../assets/tailwind.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/tailwind.css">
     <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #0B0B12;
+            --muted: #5B5B6B;
+            --surface: #FAFAFB;
+            --border: #D8D8E2;
+            --accent: #6D28D9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--surface);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .auth-page {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--surface);
+        }
+
+        .auth-left {
+            flex: 1;
+            min-width: 440px;
+            background: var(--surface);
+            display: flex;
+        }
+
+        .auth-left-inner {
+            flex: 1;
+            width: 100%;
+            padding: 32px 48px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex: none;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .auth-content {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-title {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 650;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            color: var(--ink);
+        }
+
+        .auth-subtitle {
+            margin: 8px 0 0;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .auth-buttons {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .auth-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            height: 46px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 550;
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+        }
+
+        .auth-btn:hover {
+            border-color: var(--ink);
+            box-shadow: 0 1px 2px rgba(11, 11, 18, 0.06), 0 8px 20px rgba(11, 11, 18, 0.07);
+        }
+
+        .auth-btn:active {
+            transform: translateY(1px);
+        }
+
+        .auth-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .auth-btn svg {
+            width: 18px;
+            height: 18px;
+            flex: none;
+        }
+
+        .auth-btn[aria-disabled="true"] {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .auth-btn[aria-disabled="true"]:hover {
+            border-color: var(--border);
+            box-shadow: none;
+        }
+
+        .auth-btn[aria-disabled="true"]:active {
+            transform: none;
+        }
+
+        .auth-user-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--ink);
+            text-decoration: none;
+            transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        }
+
+        .auth-user-card:hover {
+            border-color: var(--ink);
+            box-shadow: 0 1px 2px rgba(11, 11, 18, 0.06), 0 8px 20px rgba(11, 11, 18, 0.07);
+        }
+
+        .auth-user-card:active {
+            transform: translateY(1px);
+        }
+
+        .auth-user-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .auth-user-avatar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            flex: none;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f0edff;
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 650;
+            letter-spacing: 0.01em;
+        }
+
+        .auth-user-avatar img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .auth-user-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .auth-user-name {
+            font-size: 15px;
+            font-weight: 650;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .auth-user-email {
+            font-size: 13px;
+            line-height: 1.3;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .auth-user-arrow {
+            width: 18px;
+            height: 18px;
+            flex: none;
+            margin-left: auto;
+            color: var(--muted);
+            transition: color 150ms ease, transform 150ms ease;
+        }
+
+        .auth-user-card:hover .auth-user-arrow {
+            color: var(--ink);
+            transform: translateX(2px);
+        }
+
+        .auth-logout {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 44px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 550;
+            text-decoration: none;
+            transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+        }
+
+        .auth-logout:hover {
+            border-color: var(--border);
+            background: #ffffff;
+            color: var(--ink);
+        }
+
+        .auth-logout:active {
+            transform: translateY(1px);
+        }
+
+        .auth-logout:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .legal {
+            margin: 20px 0 0;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .legal a {
+            color: var(--ink);
+            font-weight: 550;
+            text-decoration: none;
+        }
+
+        .legal a:hover {
+            color: var(--accent);
+        }
+
+        .auth-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .auth-footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            color: var(--ink);
+        }
+
+        .auth-right {
+            flex: 1.15;
+            min-width: 440px;
+            display: flex;
+        }
+
+        .auth-right-inner {
+            flex: 1;
+            width: 100%;
+            padding: 12px;
+            display: flex;
+        }
+
+        .visual-card {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            background-color: #07040F;
+        }
+
+        .visual-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            padding: 24px;
+            overflow-y: auto;
+            background-color: rgba(11, 11, 18, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            animation: nmFadeIn 0.2s ease-out;
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #ffffff;
+            margin: auto;
+            width: 100%;
+            max-width: 460px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px -12px rgba(11, 11, 18, 0.3);
+            animation: nmSlideIn 0.25s ease-out;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Login modal internals */
+        .nm-header {
+            padding: 28px 28px 20px;
+        }
+
+        .nm-title {
+            margin: 0;
+            font-size: 1.375rem;
+            line-height: 1.3;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .nm-subtitle {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .nm-body {
+            padding: 0 28px 28px;
+        }
+
+        .nm-list {
+            list-style: none;
+            margin: 0 0 24px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nm-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .nm-check {
+            display: inline-flex;
+            width: 18px;
+            height: 18px;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            color: var(--ink);
+        }
+
+        .nm-check svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .nm-item-text {
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        @keyframes nmFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes nmSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nm-header {
+                padding: 24px 20px 16px;
+            }
+
+            .nm-body {
+                padding: 0 20px 24px;
+            }
+        }
+
+        .tooltip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #0f172a;
+            color: #fff;
+            padding: 5px;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .tooltip.show {
+            opacity: 0.85;
+            visibility: visible;
+        }
+
+        .tooltip-arrow {
+            width: 0;
+            height: 0;
+            border-style: solid;
+            position: absolute;
+            margin: 5px;
+        }
+
+        .tooltip-arrow[data-popper-placement^='top'] {
+            border-width: 5px 5px 0 5px;
+            border-color: #0f172a transparent transparent transparent;
+            bottom: -5px;
+            left: 50%;
+            margin-left: -5px;
+        }
+
+        @media (max-width: 899px) {
+            .auth-page {
+                flex-direction: column;
+                flex-wrap: nowrap;
+            }
+
+            .auth-left,
+            .auth-right {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .auth-left {
+                flex: 1 1 auto;
+            }
+
+            .auth-left-inner {
+                padding: 28px 24px;
+            }
+
+            .auth-right {
+                flex: 0 0 auto;
+                height: clamp(180px, 30vh, 280px);
+            }
+
+            .auth-right-inner {
+                padding: 12px;
+            }
+
+            .auth-content {
+                max-width: 360px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .auth-page {
+                min-height: 100vh;
+                min-height: 100dvh;
+            }
+
+            .auth-right {
+                order: -1;
+                height: 200px;
+                min-height: 0;
+            }
+
+            .auth-right-inner {
+                padding: 0;
+            }
+
+            .visual-card {
+                min-height: 200px;
+                border-radius: 0;
+            }
+
+            .auth-left {
+                min-height: calc(100vh - 176px);
+                min-height: calc(100dvh - 176px);
+                margin-top: -24px;
+                position: relative;
+                z-index: 2;
+                border-radius: 24px 24px 0 0;
+            }
+
+            .auth-left-inner {
+                padding: 0 20px 20px;
+            }
+
+            .brand {
+                margin-top: -24px;
+                align-items: flex-end;
+            }
+
+            .brand-name {
+                display: none;
+            }
+
+            .brand-mark {
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                border: 4px solid var(--surface);
+            }
+
+            .auth-content {
+                max-width: 100%;
+                margin: 20px auto 0;
+                justify-content: flex-start;
+            }
+
+            .auth-title {
+                font-size: 28px;
+            }
+
+            .auth-buttons {
+                margin-top: 24px;
+            }
+
+            .auth-btn {
+                height: 48px;
+                border-radius: 12px;
+            }
+
+            .legal {
+                margin-top: auto;
+                padding-top: 20px;
+            }
+
+            .auth-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding-top: 16px;
+            }
+        }
+    </style>
 </head>
 
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
+<body>
+    <%
+        var isLoggedIn = !!(userinfo && pterodactyl);
+        var loginName = (userinfo && (userinfo.username || userinfo.global_name)) || 'Your profile';
+        var loginEmail = (userinfo && userinfo.email) ? userinfo.email : 'No email available';
 
-    /* The Modal (background) */
-    .modal {
-        display: none;
-        /* Hidden by default */
-        position: fixed;
-        /* Stay in place */
-        z-index: 1;
-        /* Sit on top */
-        padding-top: 100px;
-        /* Location of the box */
-        left: 0;
-        top: 0;
-        width: 100%;
-        /* Full width */
-        height: 100%;
-        /* Full height */
-        overflow: auto;
-        /* Enable scroll if needed */
-        background-color: rgb(0, 0, 0);
-        /* Fallback color */
-        background-color: rgba(0, 0, 0, 0.4);
-        /* Black w/ opacity */
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
+        var loginAvatarRaw = (userinfo && (userinfo.avatar || userinfo.picture)) ? String(userinfo.avatar || userinfo.picture).trim() : '';
+        var loginAvatar = null;
+        if (loginAvatarRaw) {
+            if (loginAvatarRaw.indexOf('//') === 0) {
+                loginAvatar = 'https:' + loginAvatarRaw;
+            } else if (/^https?:\/\//i.test(loginAvatarRaw)) {
+                loginAvatar = loginAvatarRaw.replace(/^http:\/\//i, 'https://');
+            } else if (loginAvatarRaw.charAt(0) === '/') {
+                loginAvatar = loginAvatarRaw;
+            } else {
+                loginAvatar = 'https://cdn.discordapp.com/avatars/' + userinfo.id + '/' + loginAvatarRaw + '?size=128';
+            }
+        }
 
-    /* Modal Content */
-    .modal-content {
-        background-color: #fefefe;
-        margin: auto;
-        padding: 40px;
-        width: 30%;
-        border-radius: 16px;
-        margin-top: 12%
-    }
+        var loginInitials = (function (name) {
+            var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return '?';
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        })(loginName);
+    %>
+    <div class="auth-page">
+        <main class="auth-left">
+            <div class="auth-left-inner">
+            <div class="brand">
+                <span class="brand-mark">
+                    <img src="<%= settings.logo.url %>" alt="">
+                </span>
+                <span class="brand-name"><%= settings.name %></span>
+            </div>
 
-    .close:hover,
-    .close:focus {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-    }
-</style>
-<style>
-    .tooltip {
-        background-color: #0f172a;
-        color: #fff;
-        padding: 5px;
-        border-radius: 5px;
-        font-size: 12px;
-        opacity: 0;
-        transition: opacity 0.3s;
-        z-index: 1;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
+            <div class="auth-content">
+                <h1 class="auth-title">Welcome back</h1>
+                <p class="auth-subtitle"><%= isLoggedIn ? 'You are already signed in. Continue to your dashboard.' : 'Sign in with your social account to continue to your dashboard.' %></p>
 
-    .tooltip.show {
-        opacity: 0.75;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
+                <div class="auth-buttons">
+                    <% if (isLoggedIn) { %>
+                    <a href="/dashboard" class="auth-user-card" aria-label="Continue to dashboard as <%= loginName %>">
+                        <span class="auth-user-avatar">
+                            <span><%= loginInitials %></span>
+                            <% if (loginAvatar) { %>
+                            <img src="<%= loginAvatar %>" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                            <% } %>
+                        </span>
+                        <span class="auth-user-copy">
+                            <span class="auth-user-name"><%= loginName %></span>
+                            <span class="auth-user-email"><%= loginEmail %></span>
+                        </span>
+                        <svg class="auth-user-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                    </a>
+                    <a href="/logout" class="auth-logout">Log out</a>
+                    <% } else { %>
+                    <button id="<%= (settings.api.client.oauth2.enabled !== false) ? 'myBtn' : 'discordBtnDisabled' %>"
+                        type="button"
+                        class="auth-btn auth-btn-discord<%= (settings.api.client.oauth2.enabled !== false) ? '' : ' is-disabled' %>"
+                        <%- (settings.api.client.oauth2.enabled !== false) ? '' : 'aria-disabled="true"' %>>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="#5865F2"
+                            aria-hidden="true">
+                            <path
+                                d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" />
+                        </svg>
+                        <span>Continue with Discord</span>
+                    </button>
 
-    .tooltip-arrow {
-        width: 0;
-        height: 0;
-        border-style: solid;
-        position: absolute;
-        margin: 5px;
-    }
-
-    .tooltip-arrow[data-popper-placement^='top'] {
-        border-width: 5px 5px 0 5px;
-        border-color: #555 transparent transparent transparent;
-        bottom: -5px;
-        left: 50%;
-        margin-left: -5px;
-    }
-</style>
-
-<body class="bg-gray-50 h-full" style="font-family: 'Inter'">
-    <div class="min-h-full flex">
-        <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
-            <div class="mx-auto w-full max-w-sm lg:w-96">
-                <div>
-                    <img class="h-12 w-auto"
-                        src="<%= settings.logo.url %>"
-                        alt="Logo">
-                    <h2 class="mt-6 text-3xl font-extrabold text-gray-900">Login to your account</h2>
-                    <p class="mt-2 text-sm text-gray-600">
-                        Select a social media account to login with.
-                    </p>
+                    <a id="comingsoon"
+                        href="<%= (settings.api.client.oauth2.google && settings.api.client.oauth2.google.enabled === true) ? '/login/google' : '#' %>"
+                        class="auth-btn auth-btn-google<%= (settings.api.client.oauth2.google && settings.api.client.oauth2.google.enabled === true) ? '' : ' is-disabled' %>"
+                        <%- (settings.api.client.oauth2.google && settings.api.client.oauth2.google.enabled === true) ? '' : 'aria-disabled="true"' %>>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#EA4335"
+                                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                            <path fill="#4285F4"
+                                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                            <path fill="#FBBC05"
+                                d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                            <path fill="#34A853"
+                                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                        </svg>
+                        <span>Continue with Google</span>
+                    </a>
+                    <% } %>
                 </div>
 
-                <div class="mt-8">
+                <p class="legal">
+                    By continuing, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy
+                        Policy</a>.
+                </p>
+            </div>
+
+            <footer class="auth-footer">
+                <span>&copy; 2026 <%= settings.name %></span>
+                <span>Need help? <a href="<%= settings.discord_server %>" target="_blank"
+                        rel="noopener noreferrer">Contact support</a></span>
+            </footer>
+            </div>
+        </main>
+
+        <aside class="auth-right" aria-label="Lapsus Client artwork">
+            <div class="auth-right-inner">
+                <div class="visual-card">
+                    <img class="visual-image" src="/assets/img/wallpaper_1.jpg" alt="" />
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <div class="nm-header">
+                <h2 class="nm-title">One more thing</h2>
+                <p class="nm-subtitle">Please confirm that you allow us to:</p>
+            </div>
+            <div class="nm-body">
+                <ul class="nm-list">
+                    <li class="nm-item">
+                        <span class="nm-check">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 10.5l4 4 8-9" />
+                            </svg>
+                        </span>
+                        <span class="nm-item-text">Automatically join you to our Discord server</span>
+                    </li>
+                    <li class="nm-item">
+                        <span class="nm-check">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 10.5l4 4 8-9" />
+                            </svg>
+                        </span>
+                        <span class="nm-item-text">Access your email address, username &amp; avatar</span>
+                    </li>
+                </ul>
+                <div class="mt-1 grid grid-cols-2 gap-3">
                     <div>
-                        <div>
-
-                            <div class="mt-1 grid grid-cols-2 gap-3">
-                                <div>
-                                    <a id="myBtn"
-                                        class="cursor-pointer w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
-                                        <span class="sr-only">Sign in with Discord</span>
-                                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 127.14 96.36">
-                                            <g id="" data-name="">
-                                                <g id="Discord_Logos" data-name="Discord Logos">
-                                                    <g id="Discord_Logo_-_Large_-_White"
-                                                        data-name="Discord Logo - Large - White">
-                                                        <path
-                                                            d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" />
-                                                    </g>
-                                                </g>
-                                            </g>
-                                        </svg>
-                                        Discord
-                                    </a>
-                                </div>
-
-                                <!-- The Modal -->
-                                <div id="myModal" class="modal">
-
-                                    <!-- Modal content -->
-                                    <div class="modal-content">
-                                        <h2 class="text-gray-900 text-xl font-bold mb-2">One more thing</h2>
-                                        <p class="text-gray-600 font-medium">Please confirm that you allow us to:</p>
-                                        <ul class="list-disc ml-5 text-gray-500 mb-8">
-                                            <li>Automatically join you to our Discord server</li>
-                                            <li>Access your email address, username & avatar</li>
-                                        </ul>
-                                        <div class="mt-1 grid grid-cols-2 gap-3">
-                                            <div>
-                                                <a href="../login"
-                                                    class="cursor-pointer w-full inline-flex justify-center py-2 px-4 rounded-md shadow-sm bg-black-500 text-sm font-medium text-white hover:bg-gray-700 transition">
-                                                    Continue
-                                                </a>
-                                            </div>
-            
-                                            <div>
-                                                <a
-                                                    class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-                                                    Cancel
-                                                </a>
-                                            </div>
-            
-                                        </div>
-                                    </div>
-
-                                </div>
-
-
-                                <div>
-                                    <a id="comingsoon"
-                                        class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-                                        <span class="sr-only">Sign in with Google</span>
-                                        <svg class="w-5 h-5 mr-3" fill="black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                            <path fill-rule="evenodd" d="M12.037 21.998a10.313 10.313 0 0 1-7.168-3.049 9.888 9.888 0 0 1-2.868-7.118 9.947 9.947 0 0 1 3.064-6.949A10.37 10.37 0 0 1 12.212 2h.176a9.935 9.935 0 0 1 6.614 2.564L16.457 6.88a6.187 6.187 0 0 0-4.131-1.566 6.9 6.9 0 0 0-4.794 1.913 6.618 6.618 0 0 0-2.045 4.657 6.608 6.608 0 0 0 1.882 4.723 6.891 6.891 0 0 0 4.725 2.07h.143c1.41.072 2.8-.354 3.917-1.2a5.77 5.77 0 0 0 2.172-3.41l.043-.117H12.22v-3.41h9.678c.075.617.109 1.238.1 1.859-.099 5.741-4.017 9.6-9.746 9.6l-.215-.002Z" clip-rule="evenodd"/>
-                                          </svg>
-                                          
-                                        Google
-                                    </a>
-                                </div>
-
-                            </div>
-                        </div>
+                        <a href="../login/discord"
+                            class="cursor-pointer w-full inline-flex justify-center py-2 px-4 rounded-md shadow-sm bg-black-500 text-sm font-medium text-white hover:bg-gray-700 transition">
+                            Continue
+                        </a>
                     </div>
 
-
-                    <div class="mt-6">
-                        <form action="#" method="POST" class="space-y-6">
-                            <div class="tooltip" role="tooltip" id="tooltip">
-                                <div class="tooltip-arrow" data-popper-variation="1"></div>
-                                <div class="tooltip-inner">
-                                    &nbsp; Coming soon. We're working on this. &nbsp;
-                                </div>
-                            </div>
-                        </form>
+                    <div>
+                        <a
+                            class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
+                            Cancel
+                        </a>
                     </div>
-
-                    <script>
-                        // Get the modal
-                        var modal = document.getElementById("myModal");
-
-                        // Get the button that opens the modal
-                        var btn = document.getElementById("myBtn");
-
-                        // Get the <span> element that closes the modal
-                        var span = document.getElementsByClassName("close")[0];
-
-                        // When the user clicks the button, open the modal 
-                        btn.onclick = function () {
-                            modal.style.display = "block";
-                        }
-
-                        // When the user clicks on <span> (x), close the modal
-                        span.onclick = function () {
-                            modal.style.display = "none";
-                        }
-
-                        // When the user clicks anywhere outside of the modal, close it
-                        window.onclick = function (event) {
-                            if (event.target == modal) {
-                                modal.style.display = "none";
-                            }
-                        }
-                    </script>
-
-                    <script>
-                        // Initialize the Popper.js tooltip
-                        const tooltip = document.getElementById('tooltip');
-                        const button = document.getElementById('comingsoon');
-                        const popperInstance = Popper.createPopper(button, tooltip, {
-                            placement: 'top',
-                            modifiers: [{
-                                    name: 'offset',
-                                    options: {
-                                        offset: [0, 10],
-                                    },
-                                },
-                                {
-                                    name: 'arrow',
-                                    options: {
-                                        element: '.tooltip-arrow',
-                                    },
-                                },
-                            ],
-                        });
-
-                        // Show/hide the tooltip when the button is hovered
-                        button.addEventListener('mouseenter', function () {
-                            tooltip.classList.add('show');
-                            popperInstance.update();
-                        });
-
-                        button.addEventListener('mouseleave', function () {
-                            tooltip.classList.remove('show');
-                        });
-                    </script>
                 </div>
             </div>
         </div>
-        <div class="hidden lg:block relative w-0 flex-1">
-            <img class="absolute inset-0 h-full w-full object-cover"
-                src="/assets/img/wallpaper_1.jpg"
-                alt="wallpaper_1">
+    </div>
+
+    <!-- Tooltips -->
+    <div class="tooltip" role="tooltip" id="tooltip">
+        <div class="tooltip-arrow" data-popper-variation="1"></div>
+        <div class="tooltip-inner">
+            &nbsp; Google login is currently disabled. &nbsp;
         </div>
     </div>
+    <div class="tooltip" role="tooltip" id="discord-tooltip">
+        <div class="tooltip-arrow" data-popper-variation="1"></div>
+        <div class="tooltip-inner">
+            &nbsp; Discord login is currently unavailable. &nbsp;
+        </div>
+    </div>
+
+    <script>
+        // Get the modal
+        var modal = document.getElementById("myModal");
+
+        // Get the button that opens the modal
+        var btn = document.getElementById("myBtn");
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks the button, open the modal
+        if (btn && modal) {
+            btn.onclick = function () {
+                modal.style.display = "flex";
+            }
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        if (span && modal) {
+            span.onclick = function () {
+                modal.style.display = "none";
+            }
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+    <% if (!(settings.api.client.oauth2.google && settings.api.client.oauth2.google.enabled === true)) { %>
+    <script>
+        // Initialize the Popper.js tooltip
+        const tooltip = document.getElementById('tooltip');
+        const button = document.getElementById('comingsoon');
+        const popperInstance = Popper.createPopper(button, tooltip, {
+            placement: 'top',
+            modifiers: [{
+                name: 'offset',
+                options: {
+                    offset: [0, 10],
+                },
+            },
+            {
+                name: 'arrow',
+                options: {
+                    element: '.tooltip-arrow',
+                },
+            },
+            ],
+        });
+
+        // Show/hide the tooltip when the button is hovered
+        button.addEventListener('mouseenter', function () {
+            tooltip.classList.add('show');
+            popperInstance.update();
+        });
+
+        button.addEventListener('mouseleave', function () {
+            tooltip.classList.remove('show');
+        });
+    </script>
+    <% } %>
+
+    <% if (settings.api.client.oauth2.enabled === false) { %>
+    <script>
+        // Initialize the Discord disabled tooltip
+        const discordTooltip = document.getElementById('discord-tooltip');
+        const discordButton = document.getElementById('discordBtnDisabled');
+        const discordPopper = Popper.createPopper(discordButton, discordTooltip, {
+            placement: 'top',
+            modifiers: [{
+                name: 'offset',
+                options: {
+                    offset: [0, 10],
+                },
+            },
+            {
+                name: 'arrow',
+                options: {
+                    element: discordTooltip.querySelector('.tooltip-arrow'),
+                },
+            },
+            ],
+        });
+
+        // Show/hide the tooltip when the button is hovered
+        discordButton.addEventListener('mouseenter', function () {
+            discordTooltip.classList.add('show');
+            discordPopper.update();
+        });
+
+        discordButton.addEventListener('mouseleave', function () {
+            discordTooltip.classList.remove('show');
+        });
+    </script>
+    <% } %>
 </body>
+
+</html>

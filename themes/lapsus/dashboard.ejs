@@ -1,6 +1,8 @@
+<!DOCTYPE html>
 <!-- Running Lapsus Client <%= settings.version %> -->
-
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title><%= settings.name %></title>
   <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
   <link rel="stylesheet" href="../assets/tailwind.css">
@@ -8,65 +10,13 @@
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
-  <% if (settings.music == true) { %>
-  <!-- Music Player -->
-  <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-<div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-  <% } %>
-
-  <!-- Inter font -->
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
+  <!-- Inter + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   body {
       font-family: Arial, Helvetica, sans-serif;
-  }
-
-  /* The Modal (background) */
-  .modal {
-      position: fixed;
-      /* Stay in place */
-      z-index: 1;
-      /* Sit on top */
-      padding-top: 100px;
-      /* Location of the box */
-      left: 0;
-      top: 0;
-      width: 100%;
-      /* Full width */
-      height: 100%;
-      /* Full height */
-      overflow: auto;
-      /* Enable scroll if needed */
-      background-color: rgb(0, 0, 0);
-      /* Fallback color */
-      background-color: rgba(0, 0, 0, 0.4);
-      /* Black w/ opacity */
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: 0.5s;
-      animation: fadeIn 0.3s ease-in-out;
-  }
-
-  /* Modal Content */
-  .modal-content {
-      background-color: #fefefe;
-      margin: auto;
-      padding: 40px;
-      width: 30%;
-      border-radius: 16px;
-      margin-top: 12%;
-      transition: 0.5s;
-      animation: slideIn 0.4s ease-out;
-  }
-
-  .close:hover,
-  .close:focus {
-      color: #000;
-      text-decoration: none;
-      cursor: pointer;
-      transition: 0.5s;
   }
 
   /* Button animations */
@@ -186,20 +136,20 @@
     width: 55px;
     height: 55px;
     border-radius: 50%;
-    background: #EEF7FE;
+    background: #F3F4F6;
     animation: pulse 1.5s infinite;
   }
   
   .noti__message h2 {
     font-size: 20px;
-    color: #22215B;
+    color: #0B0B12;
     font-weight: 500;
     margin-bottom: 5px;
   }
   
   .noti__message p {
     font-size: 18px;
-    color: rgba(34, 33, 91, 0.6);
+    color: rgba(11, 11, 18, 0.6);
   }
   
   /* Hover effect for close button */
@@ -222,194 +172,796 @@
     50% { transform: translateY(-10px); }
     100% { transform: translateY(0px); }
   }
-</style>
 
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-  <% if (req.query.loggedin) { %>
-  <div class="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 px-6 py-2.5 sm:px-3.5 sm:before:flex-1 animate__animated animate__fadeInDown">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p class="text-sm ml-24 leading-6 text-gray-900">
-          Welcome back 👋! You've logged in as <strong class="font-semibold">@<%= userinfo.username %></strong>
-        </p>
-      </div>
-      <div class="flex flex-1 justify-end">
-        <a href="../dashboard" type="button" class="-m-3 p-3 focus-visible:outline-offset-[-4px] close-btn">
-          <span class="sr-only">Dismiss</span>
-          <svg class="h-5 w-5 text-gray-900" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  <% } %>
-<div>
-<!-- The Modal -->
-<% if (req.query.news) { %>
-<div id="myModal" class="modal">
-
-  <!-- Modal content -->
-  <div class="modal-content">
-      <h2 class="text-gray-900 text-xl font-bold mb-4">
-          <span class="inline-block whitespace-nowrap rounded-[0.27rem] bg-black-500 px-[0.65em] pb-[0.25em] pt-[0.35em] text-center align-baseline text-sm font-bold leading-none text-white">Lapsus Client</span> <span class="inline-block whitespace-nowrap rounded-[0.27rem] bg-gray-100 px-[0.65em] pb-[0.25em] pt-[0.35em] text-center align-baseline text-sm leading-none text-black-700">News</span>
-      </h2>
-      <h2 class="text-gray-900 text-xl font-bold mb-2">
-          Welcome to Lapsus Client!
-      </h2>
-      <p class="text-gray-600 font-medium">What can I do here?</p>
-      <ul class="list-disc ml-5 text-gray-500 mb-8">
-          <li>Create, edit & delete servers</li>
-          <li>Earn & spend coins to buy resources</li>
-          <li>Reset credentials & manage account</li>
-          <li>More!</li>
-      </ul>
-      <div class="mt-1 grid grid-cols-2 gap-3">
-          <div>
-              <% if (req.query.loggedin) { %>
-              <a href="../dashboard?loggedin=true"
-                  class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 btn-hover btn-active">
-                  Close
-              </a>
-              <% } else { %>
-              <a href="../dashboard"
-                  class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 btn-hover btn-active">
-                  Dismiss
-              </a>
-              <% } %>
-          </div>
-      </div>
-  </div>
-</div>
-<% } %>
-  <%- include('components/navigation') %>
-  <div class="md:pl-48 flex flex-col flex-1">
-    <main class="flex-1">
-      <div class="py-6">
-        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-          <!-- Replace with your content -->
-          <!-- This example requires Tailwind CSS v2.0+ -->
-          <div class="lg:flex lg:items-center lg:justify-between mb-8 animate__animated animate__fadeIn">
-            <div class="min-w-0 flex-1">
-              <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Dashboard</h2>
-              <p class="text-md font-medium text-gray-600">Resources, news & recommendations all in one place.</p>
-            </div>
-            &nbsp;&nbsp;
-          
-  <%
-  let ram = 0;
-  let disk = 0;
-  let cpu = 0;
-  let databases = 0;
-  let servers = pterodactyl.relationships.servers.data.length;
-  for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
-      ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
-      disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
-      cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
-      databases = databases + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.databases == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.databases : 0);
+  /* Dashboard redesign */
+  :root {
+    --dash-bg: #F4F4F7;
+    --dash-surface: #FFFFFF;
+    --dash-border: #E6E6EE;
+    --dash-ink: #0B0B12;
+    --dash-muted: #5B5B6B;
+    --dash-accent: #000000;
+    --dash-accent-soft: #F3F4F6;
+    --dash-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --dash-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
-%>
-<dl class="mt-5 grid grid-cols-5 gap-5 sm:grid-cols-5">
-  <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6 resource-card animate__animated animate__fadeInUp animate__delay-0.5s">
-    <dt class="text-sm font-medium text-gray-500 truncate">CPU Cores</dt>
-    <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= packages.cpu/100 + extraresources.cpu/100 - cpu/100 %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-  </div>
 
-  <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6 resource-card animate__animated animate__fadeInUp animate__delay-0.7s">
-    <dt class="text-sm font-medium text-gray-500 truncate">Memory (GiB)</dt>
-    <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= packages.ram/1024 + extraresources.ram/1024 - ram/1024 %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-  </div>
+  body.dash-body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--dash-bg);
+    color: var(--dash-ink);
+    font-family: var(--dash-font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-  <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6 resource-card animate__animated animate__fadeInUp animate__delay-0.9s">
-    <dt class="text-sm font-medium text-gray-500 truncate">Storage (GiB)</dt>
-    <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= packages.disk/1024 + extraresources.disk/1024 - disk/1024 %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-  </div>
+  body.dash-body *,
+  body.dash-body *::before,
+  body.dash-body *::after {
+    box-sizing: border-box;
+  }
 
-  <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6 resource-card animate__animated animate__fadeInUp animate__delay-1.1s">
-    <dt class="text-sm font-medium text-gray-500 truncate">Databases</dt>
-    <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= packages.databases %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-  </div>
+  .dash-shell {
+    display: flex;
+    min-height: 100dvh;
+    background: var(--dash-bg);
+  }
 
-  <div class="px-4 py-5 bg-white shadow rounded-lg overflow-hidden sm:p-6 resource-card animate__animated animate__fadeInUp animate__delay-1.3s">
-    <dt class="text-sm font-medium text-gray-500 truncate">Servers</dt>
-    <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= packages.servers + extraresources.servers/1 - servers/1  %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-  </div>
-</dl>
-</div>
+  .dash-main {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 960px;
+    padding: 40px clamp(12px, 4vw, 40px) 48px;
+    background: var(--dash-bg);
+  }
 
-  
-<div class="p-16 lg:flex lg:items-center lg:justify-between rounded-lg shadow-lg bg-deploy deploy-card animate__animated animate__fadeIn">
-  <div class="min-w-0 flex-1">
-    <h2 class="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">Deploy a new server</h2>
-    <p class="text-md font-medium text-gray-200">It only takes a few moments.</p>
-  </div>
-  <div class="mt-5 flex lg:ml-4 lg:mt-0">
-      <span class="sm:ml-3">
-        <a href="../servers/new" type="button" class="transition inline-flex items-center rounded-md bg-black-600/50 px-6 py-6 text-sm font-semibold text-white hover:shadow-inner hover:shadow-gray-700 hover:bg-gradient-to-bl hover:from-gray-600 hover:to-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 floating-btn btn-hover btn-active">
-          <svg class="h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
-            </svg>                                
-          </a>
-      </span>
-    </div>
-</div>
-<!-- This example requires Tailwind CSS v2.0+ -->
-<div class="relative bg-transparent">
-<div class="relative max-w-7xl mx-auto">
-  <div class="mt-12 max-w-lg mx-auto grid gap-5 lg:grid-cols-2 lg:max-w-none">
-    <div class="flex flex-col rounded-lg shadow-lg overflow-hidden news-card animate__animated animate__fadeIn">
-      <div class="flex-shrink-0">
-        <img class="h-48 w-full object-cover" src=" <%= settings.news.new1_img %> " alt="">
-      </div>
-      <div class="flex-1 bg-white p-6 flex flex-col justify-between">
-        <div class="flex-1">
-          <p class="text-sm font-medium text-black-600">
-            <a href="#" class="hover:underline"> <%= settings.news.new1_type %> </a>
-          </p>
-          <a href="#" class="block mt-2">
-            <p class="text-xl font-semibold text-gray-900"> <%= settings.news.new1_title %> </p>
-            <p class="mt-3 text-base text-gray-500 mb-4"> <%= settings.news.new1_message %> </p>
-          </a>
-        </div>
-        <div class="mt-6 flex items-center">
-          <div class="flex-shrink-0">
-            <a href=" <%= settings.news.new1_button_link %> " target="_blank" class="transition delay-100 group relative justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none btn-hover btn-active">
-              <%= settings.news.new1_button_text %>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+  .dash-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
 
-    <div class="flex flex-col rounded-lg shadow-lg overflow-hidden news-card animate__animated animate__fadeIn">
-      <div class="flex-shrink-0">
-        <img class="h-48 w-full object-cover" src=" <%= settings.news.new2_img %> " alt="">
-      </div>
-      <div class="flex-1 bg-white p-6 flex flex-col justify-between">
-        <div class="flex-1">
-          <p class="text-sm font-medium text-black-600">
-            <a href="#" class="hover:underline"> <%= settings.news.new2_type %> </a>
-          </p>
-          <a href="#" class="block mt-2">
-            <p class="text-xl font-semibold text-gray-900"> <%= settings.news.new2_title %> </p>
-            <p class="mt-3 text-base text-gray-500 mb-4"> <%= settings.news.new2_message %> </p>
-          </a>
-        </div>
-        <div class="mt-6 flex items-center">
-          <div class="flex-shrink-0">
-            <a href=" <%= settings.news.new2_button_link %> " target="_blank" class="transition delay-100 group relative justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none btn-hover btn-active">
-              <%= settings.news.new2_button_text %>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
+  .dash-hero {
+    max-width: 880px;
+  }
 
-          <!-- /End replace -->
-        </div>
+  .dash-chip {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #DCFCE7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px rgba(11, 11, 18, 0.12);
+    transform: translateX(-50%);
+    animation: dash-chip-flash 4s ease forwards;
+  }
+
+  @keyframes dash-chip-flash {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+    }
+    8% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    82% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      visibility: hidden;
+    }
+  }
+
+  .dash-chip-dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: #22C55E;
+  }
+
+  .dash-chip-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dash-title {
+    margin: 0;
+    color: var(--dash-ink);
+    font-family: var(--dash-font-display);
+    font-size: clamp(40px, 5.2vw, 68px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .dash-subtitle {
+    max-width: 640px;
+    margin: 16px 0 0;
+    color: var(--dash-muted);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .dash-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .dash-row > * {
+    min-width: 0;
+  }
+
+  .dash-row-deploy { margin-top: 44px; }
+  .dash-row-news { margin-top: 16px; }
+
+  /* Deploy tile */
+  .dash-deploy {
+    position: relative;
+    display: flex;
+    flex: 2 1 520px;
+    min-height: 400px;
+    overflow: hidden;
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: 28px;
+    background: #000;
+    box-shadow: 0 20px 48px rgba(14, 10, 30, 0.18);
+    color: #FFFFFF;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dash-deploy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 56px rgba(14, 10, 30, 0.22);
+  }
+
+  .dash-deploy-figures {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .dash-deploy-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .dash-deploy-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 560px;
+  }
+
+  .dash-eyebrow {
+    margin-bottom: 12px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .dash-deploy-title {
+    margin: 0;
+    color: #FFFFFF;
+    font-family: var(--dash-font-display);
+    font-size: clamp(34px, 4.2vw, 56px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .dash-deploy-sub {
+    margin: 14px 0 0;
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .dash-deploy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding: 15px 24px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #0B0B12;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dash-deploy-btn:hover {
+    background: #E5E7EB;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .dash-deploy-arrow,
+  .dash-news-arrow {
+    display: block;
+    flex: none;
+  }
+
+  .dash-rack {
+    display: flex;
+    flex: 0 0 148px;
+    flex-direction: column;
+    gap: 10px;
+    width: 148px;
+    max-width: 30%;
+  }
+
+  .dash-rack-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .dash-rack-dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: #000000;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+  }
+
+  .dash-rack-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .dash-rack-line {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .dash-rack-line:last-child { width: 62%; }
+
+  .dash-rack-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .dash-rack-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    color: #FFFFFF;
+  }
+
+  .dash-rack-plus svg {
+    display: block;
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Resources tile */
+  .dash-resources {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    min-height: 350px;
+    padding: 28px 32px;
+    border: 1px solid var(--dash-border);
+    border-radius: 28px;
+    background: var(--dash-surface);
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dash-resources:hover,
+  .dash-news:hover {
+    transform: translateY(-2px);
+    border-color: rgba(11, 11, 18, 0.35);
+    box-shadow: 0 12px 32px rgba(11, 11, 18, 0.08);
+  }
+
+  .dash-resources-title {
+    margin: 0 0 10px;
+    color: var(--dash-muted);
+    font-family: var(--dash-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .dash-resource-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .dash-resource-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid #ECECF2;
+  }
+
+  .dash-resource-row:first-child { border-top: 0; }
+
+  .dash-resource-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: var(--dash-ink);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .dash-resource-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--dash-accent-soft);
+    color: #000000;
+  }
+
+  .dash-resource-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dash-resource-value {
+    margin: 0;
+    color: var(--dash-ink);
+    font-family: var(--dash-font-display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* News tiles */
+  .dash-news {
+    position: relative;
+    display: flex;
+    flex: 1 1 400px;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 300px;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid var(--dash-border);
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(11, 11, 18, 0.04), transparent 52%),
+      linear-gradient(135deg, #FFFFFF 0%, #F8F8FC 100%);
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dash-news-mark {
+    position: absolute;
+    right: -96px;
+    bottom: -96px;
+    z-index: 0;
+    width: 340px;
+    height: 340px;
+    color: rgba(11, 11, 18, 0.06);
+    pointer-events: none;
+  }
+
+  .dash-news-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dash-news-tag {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(11, 11, 18, 0.06);
+    color: var(--dash-ink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .dash-news-title {
+    max-width: 22ch;
+    margin: 0;
+    color: var(--dash-ink);
+    font-family: var(--dash-font-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .dash-news-body {
+    max-width: 48ch;
+    margin: 14px 0 0;
+    color: var(--dash-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .dash-news-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .dash-news-btn-primary {
+    background: var(--dash-ink);
+    color: #FFFFFF;
+  }
+
+  .dash-news-btn-primary:hover {
+    background: #2A2A38;
+    box-shadow: 0 10px 22px rgba(11, 11, 18, 0.18);
+    transform: translateY(-1px);
+  }
+
+  .dash-news-btn-secondary {
+    border: 1px solid rgba(11, 11, 18, 0.25);
+    background: transparent;
+    color: var(--dash-ink);
+  }
+
+  .dash-news-btn-secondary:hover {
+    border-color: var(--dash-ink);
+    background: rgba(11, 11, 18, 0.04);
+    transform: translateY(-1px);
+  }
+
+  .dash-news-btn:active,
+  .dash-deploy-btn:active { transform: translateY(1px); }
+
+  .dash-deploy-btn:focus-visible,
+  .dash-news-btn:focus-visible,
+  .modal a:focus-visible,
+  .modal button:focus-visible {
+    outline: 2px solid var(--dash-accent);
+    outline-offset: 2px;
+  }
+
+  .dash-deploy-btn:focus-visible {
+    outline-color: #FFFFFF;
+  }
+
+  /* Entrance animations */
+  @keyframes dash-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dash-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .dash-title {
+    animation: dash-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .dash-subtitle {
+    animation: dash-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
+  }
+
+  .dash-deploy {
+    animation: dash-rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
+  }
+
+  .dash-resources {
+    animation: dash-rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+  }
+
+  .dash-news {
+    animation: dash-fade 0.6s ease 0.28s backwards;
+  }
+
+  .dash-row-news .dash-news:nth-child(2) {
+    animation-delay: 0.36s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dash-title,
+    .dash-subtitle,
+    .dash-deploy,
+    .dash-resources,
+    .dash-news {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .dash-shell { padding-left: var(--ln-space, 4rem); }
+  }
+
+  @media (max-width: 767px) {
+    .dash-shell { display: block; }
+  }
+
+  @media (max-width: 720px) {
+    .dash-deploy-inner { gap: 0; }
+    .dash-rack { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .dash-resource-value { font-size: 26px; }
+    .dash-news { padding: 28px; }
+    .dash-news-mark { right: -120px; bottom: -120px; }
+  }
+</style>
+</head>
+
+<body class="dash-body">
+
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+
+  <div id="ln-page" class="dash-shell">
+    <main class="dash-main">
+      <div class="dash-container">
+        <section class="dash-hero" aria-labelledby="dash-welcome">
+          <% if (req.query.loggedin) { %>
+          <span class="dash-chip" title="Signed in as @<%= userinfo.username %>">
+            <span class="dash-chip-dot" aria-hidden="true"></span>
+            <span class="dash-chip-text">Signed in as @<%= userinfo.username %></span>
+          </span>
+          <% } %>
+          <h1 class="dash-title" id="dash-welcome">Welcome back.</h1>
+          <p class="dash-subtitle">Resources, news &amp; recommendations all in one place.</p>
+        </section>
+
+        <%
+        let ram = 0;
+        let disk = 0;
+        let cpu = 0;
+        let databases = 0;
+        let servers = pterodactyl.relationships.servers.data.length;
+        for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
+            ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
+            disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
+            cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
+            databases = databases + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.databases == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.databases : 0);
+        }
+        %>
+
+        <section class="dash-row dash-row-deploy" aria-label="Deploy a server and resource usage">
+          <article class="dash-deploy">
+            <svg class="dash-deploy-figures" viewBox="0 0 800 400" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+              <circle cx="660" cy="70" r="150" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <circle cx="660" cy="70" r="96" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              <circle cx="120" cy="340" r="170" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              <circle cx="120" cy="340" r="112" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+              <circle cx="714" cy="322" r="22" fill="rgba(255,255,255,0.22)" />
+              <circle cx="736" cy="290" r="10" fill="rgba(255,255,255,0.16)" />
+              <path d="M48 82h128M48 98h76" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round" />
+              <path d="M610 356h148M650 374h108" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+
+            <div class="dash-deploy-inner">
+              <div class="dash-deploy-copy">
+                <span class="dash-eyebrow">New server</span>
+                <h2 class="dash-deploy-title">Deploy a new server</h2>
+                <p class="dash-deploy-sub">It only takes a few moments.</p>
+                <a class="dash-deploy-btn" href="../servers/new">
+                  Deploy now
+                  <svg class="dash-deploy-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="dash-rack" aria-hidden="true">
+                <div class="dash-rack-card">
+                  <span class="dash-rack-dot"></span>
+                  <span class="dash-rack-lines">
+                    <span class="dash-rack-line"></span>
+                    <span class="dash-rack-line"></span>
+                  </span>
+                </div>
+                <div class="dash-rack-slot">
+                  <span class="dash-rack-plus" aria-hidden="true">
+                    <svg viewBox="0 0 10 10" fill="none" focusable="false">
+                      <path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  Next server
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dash-resources" aria-labelledby="dash-resources-title">
+            <h2 class="dash-resources-title" id="dash-resources-title">Your resources</h2>
+            <dl class="dash-resource-list">
+              <div class="dash-resource-row">
+                <dt class="dash-resource-label">
+                  <span class="dash-resource-icon" aria-hidden="true">
+                    <svg aria-hidden="true" focusable="false"><use href="#ln-i-cpu"></use></svg>
+                  </span>
+                  CPU Cores
+                </dt>
+                <dd class="dash-resource-value"><%= packages.cpu/100 + extraresources.cpu/100 - cpu/100 %></dd>
+              </div>
+
+              <div class="dash-resource-row">
+                <dt class="dash-resource-label">
+                  <span class="dash-resource-icon" aria-hidden="true">
+                    <svg aria-hidden="true" focusable="false"><use href="#ln-i-memory"></use></svg>
+                  </span>
+                  Memory (GiB)
+                </dt>
+                <dd class="dash-resource-value"><%= packages.ram/1024 + extraresources.ram/1024 - ram/1024 %></dd>
+              </div>
+
+              <div class="dash-resource-row">
+                <dt class="dash-resource-label">
+                  <span class="dash-resource-icon" aria-hidden="true">
+                    <svg aria-hidden="true" focusable="false"><use href="#ln-i-storage"></use></svg>
+                  </span>
+                  Storage (GiB)
+                </dt>
+                <dd class="dash-resource-value"><%= packages.disk/1024 + extraresources.disk/1024 - disk/1024 %></dd>
+              </div>
+
+              <div class="dash-resource-row">
+                <dt class="dash-resource-label">
+                  <span class="dash-resource-icon" aria-hidden="true">
+                    <svg aria-hidden="true" focusable="false"><use href="#ln-i-resources"></use></svg>
+                  </span>
+                  Databases
+                </dt>
+                <dd class="dash-resource-value"><%= packages.databases %></dd>
+              </div>
+
+              <div class="dash-resource-row">
+                <dt class="dash-resource-label">
+                  <span class="dash-resource-icon" aria-hidden="true">
+                    <svg aria-hidden="true" focusable="false"><use href="#ln-i-servers"></use></svg>
+                  </span>
+                  Servers
+                </dt>
+                <dd class="dash-resource-value"><%= packages.servers + extraresources.servers/1 - servers/1 %></dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <%
+          var newsSettings = settings.news || {};
+          var news1Hidden = newsSettings.new1_hidden === true;
+          var news2Hidden = newsSettings.new2_hidden === true;
+        %>
+        <% if (!news1Hidden || !news2Hidden) { %>
+        <section class="dash-row dash-row-news" aria-label="Latest news">
+          <% if (!news1Hidden) { %>
+          <article class="dash-news">
+            <svg class="dash-news-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+              <rect x="24" y="24" width="152" height="152" rx="46" stroke="currentColor" stroke-width="3" />
+              <path d="M68 56v88h68" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M68 104h52" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="dash-news-content">
+              <span class="dash-news-tag"><%= settings.news.new1_type %></span>
+              <h2 class="dash-news-title"><%= settings.news.new1_title %></h2>
+              <p class="dash-news-body"><%= settings.news.new1_message %></p>
+              <a class="dash-news-btn dash-news-btn-primary" href="<%= settings.news.new1_button_link %>" target="_blank" rel="noopener noreferrer">
+                <%= settings.news.new1_button_text %>
+                <svg class="dash-news-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <% } %>
+
+          <% if (!news2Hidden) { %>
+          <article class="dash-news">
+            <svg class="dash-news-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+              <rect x="24" y="24" width="152" height="152" rx="46" stroke="currentColor" stroke-width="3" />
+              <path d="M68 56v88h68" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M68 104h52" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="dash-news-content">
+              <span class="dash-news-tag"><%= settings.news.new2_type %></span>
+              <h2 class="dash-news-title"><%= settings.news.new2_title %></h2>
+              <p class="dash-news-body"><%= settings.news.new2_message %></p>
+              <a class="dash-news-btn dash-news-btn-secondary" href="<%= settings.news.new2_button_link %>" target="_blank" rel="noopener noreferrer">
+                <%= settings.news.new2_button_text %>
+                <svg class="dash-news-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <% } %>
+        </section>
+        <% } %>
       </div>
     </main>
   </div>
-</div>
 </body>
+</html>

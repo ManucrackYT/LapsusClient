@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+  <div id="ln-nav"><%- include('components/admin_navigation') %></div>
+
+  <div id="ln-page" class="adm-shell">
+    <main class="adm-main">
+      <div class="adm-container">
+        <header class="adm-hero">
+          <div class="adm-hero-copy">
+            <h1 class="adm-title">Software</h1>
+            <p class="adm-subtitle">Manage the server software (eggs) users can choose when creating a server.</p>
+          </div>
+        </header>
+
+        <%
+          var softwareEntries = Object.entries(settings.api.client.eggs || {}).sort(function (a, b) {
+            var an = String(a[1] && a[1].display ? a[1].display : a[0]);
+            var bn = String(b[1] && b[1].display ? b[1].display : b[0]);
+            return an.localeCompare(bn);
+          });
+        %>
+
+        <div class="adm-locations-layout">
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div class="adm-card-copy">
+                <h2 class="adm-card-title" id="formTitle">Add software</h2>
+                <p class="adm-card-sub">The ID is used internally and the egg ID must match your Pterodactyl panel.</p>
+              </div>
+            </div>
+
+            <form class="adm-form" id="softwareForm">
+              <input type="hidden" name="originalId" id="swOriginalId">
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="swId">Software ID</label>
+                  <input class="adm-input" type="text" id="swId" name="id" pattern="[A-Za-z0-9_-]+" maxlength="64" placeholder="paper" autocomplete="off" required>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swDisplay">Display name</label>
+                  <input class="adm-input" type="text" id="swDisplay" name="display" maxlength="80" placeholder="Minecraft Java - Paper" autocomplete="off" required>
+                </div>
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="swIcon">Icon URL</label>
+                <input class="adm-input" type="text" id="swIcon" name="icon" maxlength="500" placeholder="https://example.com/icon.png" autocomplete="off">
+              </div>
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="swEgg">Pterodactyl egg ID</label>
+                  <input class="adm-input" type="text" id="swEgg" name="egg" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="4" autocomplete="off" required>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swDocker">Docker image</label>
+                  <input class="adm-input" type="text" id="swDocker" name="docker_image" maxlength="200" placeholder="ghcr.io/pterodactyl/yolks:java_21" autocomplete="off" required>
+                </div>
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="swStartup">Startup command</label>
+                <textarea class="adm-input" id="swStartup" name="startup" rows="3" style="min-height: 96px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;" placeholder="java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}" required></textarea>
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="swEnvironment">Environment variables (JSON)</label>
+                <textarea class="adm-input" id="swEnvironment" name="environment" rows="9" style="min-height: 170px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;" placeholder="{&#10;  &quot;SERVER_JARFILE&quot;: &quot;server.jar&quot;&#10;}"></textarea>
+              </div>
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="swMinRam">Minimum RAM (MB)</label>
+                  <input class="adm-input" type="text" id="swMinRam" name="minRam" inputmode="decimal" placeholder="1024" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swMinDisk">Minimum disk (MB)</label>
+                  <input class="adm-input" type="text" id="swMinDisk" name="minDisk" inputmode="decimal" placeholder="1024" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swMinCpu">Minimum CPU (%)</label>
+                  <input class="adm-input" type="text" id="swMinCpu" name="minCpu" inputmode="decimal" placeholder="50" autocomplete="off">
+                </div>
+              </div>
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="swMaxRam">Maximum RAM (MB)</label>
+                  <input class="adm-input" type="text" id="swMaxRam" name="maxRam" inputmode="decimal" placeholder="Unlimited" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swMaxDisk">Maximum disk (MB)</label>
+                  <input class="adm-input" type="text" id="swMaxDisk" name="maxDisk" inputmode="decimal" placeholder="Unlimited" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swMaxCpu">Maximum CPU (%)</label>
+                  <input class="adm-input" type="text" id="swMaxCpu" name="maxCpu" inputmode="decimal" placeholder="Unlimited" autocomplete="off">
+                </div>
+              </div>
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="swDatabases">Databases</label>
+                  <input class="adm-input" type="text" id="swDatabases" name="databases" inputmode="numeric" placeholder="4" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swBackups">Backups</label>
+                  <input class="adm-input" type="text" id="swBackups" name="backups" inputmode="numeric" placeholder="4" autocomplete="off">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="swAllocations">Allocations</label>
+                  <input class="adm-input" type="text" id="swAllocations" name="allocations" inputmode="numeric" placeholder="2" autocomplete="off">
+                </div>
+              </div>
+              <div class="adm-actions">
+                <button class="adm-btn" type="submit" id="swSubmit">Add software</button>
+                <button class="adm-btn adm-btn-secondary" type="button" id="swCancel" hidden>Cancel</button>
+              </div>
+              <p class="adm-location-status" id="softwareStatus" role="status" hidden></p>
+            </form>
+          </article>
+
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div class="adm-card-copy">
+                <h2 class="adm-card-title">Configured software</h2>
+                <p class="adm-card-sub"><%= softwareEntries.length %> software option<% if (softwareEntries.length !== 1) { %>s<% } %> available to users.</p>
+              </div>
+            </div>
+
+            <% if (softwareEntries.length === 0) { %>
+              <p class="adm-empty">No software is configured yet. Add one above to make it available during server creation.</p>
+            <% } else { %>
+              <div class="adm-location-list">
+                <% softwareEntries.forEach(function (entry) { %>
+                  <%
+                    var softwareId = entry[0];
+                    var software = entry[1] || {};
+                    var info = software.info && typeof software.info === "object" ? software.info : {};
+                    var min = software.minimum && typeof software.minimum === "object" ? software.minimum : {};
+                    var max = software.maximum && typeof software.maximum === "object" ? software.maximum : {};
+                    var envCount = info.environment && typeof info.environment === "object" ? Object.keys(info.environment).length : 0;
+                    var minRam = Number(min.ram);
+                    var maxRam = Number(max.ram);
+                    var ramLabel = maxRam > 0 ? ("Max " + maxRam + " MB RAM") : (minRam > 0 ? ("Min " + minRam + " MB RAM") : "Any RAM");
+                  %>
+                  <div class="adm-location-row">
+                    <div class="adm-location-copy">
+                      <span class="adm-location-name"><%= software.display || softwareId %></span>
+                      <span class="adm-location-meta">ID <%= softwareId %> &middot; Egg <%= info.egg || '—' %> &middot; <%= envCount %> env var<% if (envCount !== 1) { %>s<% } %></span>
+                    </div>
+                    <span class="adm-location-pkg"><%= ramLabel %></span>
+                    <div class="adm-location-actions">
+                      <button class="adm-btn adm-btn-secondary adm-btn-sm" type="button" data-software-action="edit" data-software-id="<%= softwareId %>">Edit</button>
+                      <button class="adm-btn adm-btn-danger adm-btn-sm" type="button" data-software-action="delete" data-software-id="<%= softwareId %>">Delete</button>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } %>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <script type="application/json" id="softwareData"><%- JSON.stringify(settings.api.client.eggs || {}).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029") %></script>
+    <script src="/assets/js/admin-software.js?v=20261207a"></script>
+  </div>
+</body>
+</html>

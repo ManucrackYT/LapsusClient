@@ -1,188 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title><%= settings.name %></title>
-    <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="../assets/tailwind.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-    <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <% if (settings.music == true) { %>
-      <!-- Music Player -->
-      <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-      <% } %>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .security-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.25);
+    }
+
+    .security-tip {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .security-tip:hover {
+      background-color: #f3f4f6;
+      transform: translateX(2px);
+    }
+  </style>
 </head>
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
-
-    /* The Modal (background) */
-    .modal {
-        position: fixed;
-        /* Stay in place */
-        z-index: 1;
-        /* Sit on top */
-        padding-top: 100px;
-        /* Location of the box */
-        left: 0;
-        top: 0;
-        width: 100%;
-        /* Full width */
-        height: 100%;
-        /* Full height */
-        overflow: auto;
-        /* Enable scroll if needed */
-        background-color: rgb(0, 0, 0);
-        /* Fallback color */
-        background-color: rgba(0, 0, 0, 0.4);
-        /* Black w/ opacity */
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        transition: 0.5s;
-    }
-
-    /* Modal Content */
-    .modal-content {
-        background-color: #fefefe;
-        margin: auto;
-        padding: 40px;
-        width: 30%;
-        border-radius: 16px;
-        margin-top: 12%;
-        transition: 0.5s
-    }
-
-    .close:hover,
-    .close:focus {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.5s
-    }
-</style>
-
 <body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-<!-- The Modal -->
-
-    <%- include('components/navigation') %>
-<div class="md:pl-48 flex flex-col flex-1">
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+  <div id="ln-page" class="md:pl-48 flex flex-col flex-1">
     <main class="flex-1">
       <div class="py-6">
         <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-            <!-- Replace with your content -->
-            <!-- This example requires Tailwind CSS v2.0+ -->
-            <div class="main-panel">
-              <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Linkvertise</h2>
-              <p class="text-md font-medium text-gray-600">Earn free Coins for completing LV links.</p>
-              &nbsp;
-              <div class="row">
-                <div class="col-md-6 grid-margin stretch-card">
-                  <div class="card">
-                    <form id="genForm" action="/lv/gen" method="GET" onsubmit="return verifyCaptcha();">
-                    <div class="card-body" style="display: none;" id="generate-panel">
-                    
-                        <p >Every time you complete a Linkvertise link, you will earn <%= settings.linkvertise.coins%> Coins!
-                        <br></br>
-                        <div class="g-recaptcha" data-sitekey="<%= settings.recaptcha.site %>" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
-                        <br>
-                        <button class="transition delay-100 group relative  justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none" onclick="generate()">Generate Link</button></p>
-                    </div>
+
+          <div class="flex flex-col gap-3 mb-8 sm:flex-row sm:items-center sm:justify-between animate-fade-in">
+            <div class="flex items-center gap-3">
+              <div class="rounded-xl bg-white p-3 shadow">
+                <svg class="h-6 w-6 text-gray-700" aria-hidden="true"><use href="#ln-i-link"></use></svg>
+              </div>
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Linkvertise</h1>
+                <p class="mt-1 text-sm text-gray-500">Earn free coins by completing Linkvertise links.</p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-600 shadow">
+              <svg class="h-5 w-5 text-gray-500" aria-hidden="true"><use href="#ln-i-coins"></use></svg>
+              <%= settings.linkvertise.coins %> coins per link
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="sm:col-span-2 rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-100">
+              <div class="flex items-center gap-3">
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-700">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-link"></use></svg>
+                </div>
+                <div>
+                  <h2 class="text-lg font-semibold text-gray-900">Generate a link</h2>
+                  <p class="mt-1 text-sm text-gray-500">Complete the captcha and finish the link to earn coins.</p>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <div id="loading-panel" class="text-sm text-gray-500">Loading...</div>
+
+                <form id="genForm" action="/lv/gen" method="GET" onsubmit="return verifyCaptcha();">
+                  <div id="generate-panel" style="display: none;">
+                    <p class="text-sm text-gray-600">Every time you complete a Linkvertise link, you will earn <span class="font-semibold text-gray-900"><%= settings.linkvertise.coins %> coins</span>.</p>
+                    <div class="mt-6 g-recaptcha" data-sitekey="<%= settings.recaptcha.site %>"></div>
+                    <button type="submit" class="mt-6 inline-flex items-center justify-center rounded-lg bg-black-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700">Generate Link</button>
                   </div>
+                </form>
 
-                    <div class="card-body" style="display: none;" id="generate-panel">
-                      <p class="text-darker">Every time you complete a Linkvertise link, you will earn <%= settings.linkvertise.coins%> Coins!<br><br>
-                        <div class="g-recaptcha" data-sitekey="<%= settings.recaptcha.site %>" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
-                        <br>
-                        <button class="transition ease-in-out delay-100 group relative flex w-auto justify-center rounded-md border border-transparent bg-rose-400 py-2 px-4 text-sm font-medium text-white hover:bg-rose-500 focus:outline-none" onclick="generate()">Generate Link</button></p>
-									  </div>
-                  </form>
-                    <div class="card-body" id="loading-panel">
-                      <h3 class="text-white">Loading...</h3>
-                    </div>
-                    <div id="error-panel" style="display: none;">
-                      <h3 class="text-white">An error occured! Refresh the page and try again</h3>
-                    </div>
-                    <div id="cooldown-panel" style="display: none;">
-                        <h3 class="text-darker">You are on cooldown before you can complete another linkvertise link!</h3>
-                        <p class="text-darker">Please wait <span id="cooldown-seconds"></span> seconds before you can complete another link.</p>
-                    </div>
-                    <div id="dailylimit-panel" style="display: none;">
-                        <h3 class="text-darker">You have reached the maximum number of links you can complete today!</h3>
-                        <p class="text-darker">You can complete more after <span id="daily-timeleft"></span>.</p>
-                    </div>
-                    <script type="text/javascript">
-                      const loadingPanel = document.getElementById('loading-panel')
-                      fetch(`/api/lvcooldown`).then(res => res.json())
-                      .then(json => {
-                        if (json.cooldown === null) {
-                          const genPanel = document.getElementById('generate-panel')
-                          loadingPanel.style.display = 'none'
-                          return genPanel.style.display = ''
-                        } else if (json.dailyLimit) {
-                          const dailyPanel = document.getElementById('dailylimit-panel')
-                          dailyPanel.style.display = ''
-                          loadingPanel.style.display = 'none'
-                          const timeLeft = document.getElementById('daily-timeleft')
-                          timeLeft.innerHTML = json.readable
-                        } else if (json.error) {
-                          const errorPanel = document.getElementById('error-panel')
-                          loadingPanel.style.display = 'none'
-                          errorPanel.style.display = ''
-                        } else {
-                          loadingPanel.style.display = 'none'
-                          const cooldownPanel = document.getElementById('cooldown-panel')
-                          const cooldownTimer = document.getElementById('cooldown-seconds')
-                          setInterval(() => {
-                            const timeLeft = json.cooldown - Date.now()
-                            if (timeLeft < 0) return window.location.replace('/lv')
-                            cooldownTimer.innerHTML = Math.floor(timeLeft / 1000)
-                          }, 1000)
-                          cooldownPanel.style.display = ''
-                        }
-                      })
-                      .catch(() => {
-                        loadingPanel.style.display = 'none'
-                        const errorPanel = document.getElementById('error-panel')
-                        errorPanel.style.display = ''
-                      })
-                    </script>
-                  <script type="text/javascript">
-                    function generate() {
-                      window.location.replace(`/lv/gen`)
-                    }
-                  </script>
+                <div id="error-panel" style="display: none;" class="rounded-lg bg-gray-50 p-4">
+                  <p class="text-sm text-red-500">An error occured! Refresh the page and try again.</p>
+                </div>
 
-<script>
-  function enableButton() {
-      document.getElementById('generateBtn').disabled = false;
-  }
+                <div id="cooldown-panel" style="display: none;" class="rounded-lg bg-gray-50 p-4">
+                  <h3 class="text-sm font-semibold text-gray-900">Cooldown active</h3>
+                  <p class="mt-1 text-sm text-gray-600">Please wait <span id="cooldown-seconds"></span> seconds before completing another link.</p>
+                </div>
 
-  function verifyCaptcha() {
+                <div id="dailylimit-panel" style="display: none;" class="rounded-lg bg-gray-50 p-4">
+                  <h3 class="text-sm font-semibold text-gray-900">Daily limit reached</h3>
+                  <p class="mt-1 text-sm text-gray-600">You can complete more after <span id="daily-timeleft"></span>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-200">
+              <div class="mb-4 flex items-center gap-3">
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-700">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-question"></use></svg>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-900">How it works</h2>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Complete the captcha to unlock a link.</span>
+                </li>
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Finish the Linkvertise link to claim your reward.</span>
+                </li>
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Cooldowns and daily limits prevent abuse.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  <script type="text/javascript">
+    var loadingPanel = document.getElementById('loading-panel')
+    fetch(`/api/lvcooldown`).then(res => res.json())
+    .then(json => {
+      if (json.cooldown === null) {
+        const genPanel = document.getElementById('generate-panel')
+        loadingPanel.style.display = 'none'
+        return genPanel.style.display = ''
+      } else if (json.dailyLimit) {
+        const dailyPanel = document.getElementById('dailylimit-panel')
+        dailyPanel.style.display = ''
+        loadingPanel.style.display = 'none'
+        const timeLeft = document.getElementById('daily-timeleft')
+        timeLeft.innerHTML = json.readable
+      } else if (json.error) {
+        const errorPanel = document.getElementById('error-panel')
+        loadingPanel.style.display = 'none'
+        errorPanel.style.display = ''
+      } else {
+        loadingPanel.style.display = 'none'
+        const cooldownPanel = document.getElementById('cooldown-panel')
+        const cooldownTimer = document.getElementById('cooldown-seconds')
+        setInterval(() => {
+          const timeLeft = json.cooldown - Date.now()
+          if (timeLeft < 0) return window.location.replace('/lv')
+          cooldownTimer.innerHTML = Math.floor(timeLeft / 1000)
+        }, 1000)
+        cooldownPanel.style.display = ''
+      }
+    })
+    .catch(() => {
+      loadingPanel.style.display = 'none'
+      const errorPanel = document.getElementById('error-panel')
+      errorPanel.style.display = ''
+    })
+  </script>
+
+  <script>
+    function verifyCaptcha() {
       const response = grecaptcha.getResponse();
       if (!response) {
+        if (window.LN) {
+          window.LN.alert({ title: 'Captcha required', message: 'Please complete the CAPTCHA first.', icon: 'info' });
+        } else {
           alert("Please complete the CAPTCHA first.");
-          return false;
+        }
+        return false;
       }
       return true;
-  }
-
-  // Enable the button once captcha is completed
-  function recaptchaCallback() {
-      document.getElementById('generateBtn').disabled = false;
-  }
-</script>
-</div>
-  
-            <!-- /End replace -->
-          </div>
-        </div>
-      </main>
-    </div>
+    }
+  </script>
   </div>
 </body>
+</html>

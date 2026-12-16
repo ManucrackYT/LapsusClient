@@ -1,204 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title><%= settings.name %></title>
-    <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="../assets/tailwind.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-    <% if (settings.music == true) { %>
-      <!-- Music Player -->
-      <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-      <% } %>
 
-    <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js" defer></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .security-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.25);
+    }
+
+    .security-tip {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .security-tip:hover {
+      background-color: #f3f4f6;
+      transform: translateX(2px);
+    }
+  </style>
 </head>
 <body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-<%
-let ram = 0;
-let disk = 0;
-let cpu = 0;
-let servers = pterodactyl.relationships.servers.data.length;
-for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
-    ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
-    disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
-    cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
-}
-%>
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+  <div id="ln-page" class="md:pl-48 flex flex-col flex-1">
+    <main class="flex-1">
+      <div class="py-6">
+        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
 
-    /* The Modal (background) */
-    .modal {
-        position: fixed;
-        /* Stay in place */
-        z-index: 1;
-        /* Sit on top */
-        padding-top: 100px;
-        /* Location of the box */
-        left: 0;
-        top: 0;
-        width: 100%;
-        /* Full width */
-        height: 100%;
-        /* Full height */
-        overflow: auto;
-        /* Enable scroll if needed */
-        background-color: rgb(0, 0, 0);
-        /* Fallback color */
-        background-color: rgba(0, 0, 0, 0.4);
-        /* Black w/ opacity */
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        transition: 0.5s;
-    }
-
-    /* Modal Content */
-    .modal-content {
-        background-color: #fefefe;
-        margin: auto;
-        padding: 40px;
-        width: 30%;
-        border-radius: 16px;
-        margin-top: 12%;
-        transition: 0.5s
-    }
-
-    .close:hover,
-    .close:focus {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.5s
-    }
-</style>
-<% if (req.query.success) { %>
-<div id="myModal" class="modal">
-
-    <!-- Modal content -->
-    <div class="modal-content">
-        <h2 class="text-gray-900 text-xl font-bold mb-2">
-            Success!
-        </h2>
-        <p class="text-gray-600 font-medium">The coins have been transferred successfully</p><br>
-        <div class="mt-1 grid grid-cols-2 gap-3">
-            <div>
-                <a href="../transfer"
-                    class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-                    Dismiss
-                </a>
-            </div>
-
-        </div>
-    </div>
-</div>
-<% } %>
-    <%- include('components/navigation') %>
-    <div class="md:pl-48 flex flex-col flex-1">
-      <main class="flex-1">
-        <div class="py-6">
-          <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-            <!-- Replace with your content -->
-            <div class="lg:flex lg:items-center lg:justify-between mb-8">
-              <div class="min-w-0 flex-1">
-                <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Transfer</h2>
-                <p class="text-md font-medium text-gray-600">Transfer your coins to a different user's account.</p>
+          <div class="flex flex-col gap-3 mb-8 sm:flex-row sm:items-center sm:justify-between animate-fade-in">
+            <div class="flex items-center gap-3">
+              <div class="rounded-xl bg-white p-3 shadow">
+                <svg class="h-6 w-6 text-gray-700" aria-hidden="true"><use href="#ln-i-transfer"></use></svg>
+              </div>
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Transfer</h1>
+                <p class="mt-1 text-sm text-gray-500">Transfer your coins to another user's account.</p>
               </div>
             </div>
-            <% if (req.query.err) { %>
-              <div class="rounded-md bg-white shadow-md p-4 mb-8">
-                <div class="flex">
-                  <div class="flex-shrink-0">
-                    <!-- Heroicon name: solid/information-circle -->
-                    <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
-                    </svg>
-                  </div>
-                  <div class="ml-3 flex-1 md:flex md:justify-between">
-                    <p class="text-sm text-red-500">
-                                      <% if (req.query.err == "MISSINGVARIABLE") { %>
-                                          You have not filled out all of the server information.
-                                      <% } else if (req.query.err == "ERRORONCREATE") { %>
-                                         This location is having issues right now. Please try again later or use a different location.
-                                      <% } else if (req.query.err == "TOOLITTLECOINS") { %>
-                                         Server creation denied due to remaining debt. Please ensure that your coins balance is not in the minus. Debt must be repaid within 14 days or your account will be suspended.
-                                      <% } else if (req.query.err == "MISSINGEGG") { %>
-                                          The server type for this server is not registered as a valid server type, therefore your server's RAM, disk and/or CPU could not be changed.
-                       <% } else if (req.query.err == "TOOMUCHSERVERS") { %>
-                            Server limit per account is 2. You can upgrade your account to increase this limit.
-              
-                                      <% } else { %>
-                                          <% if (req.query.num) { %>
-                                              <% if (!isNaN(parseFloat(req.query.num))) { %>
-                                                  <% if (req.query.err == "TOOLITTLERAM" || req.query.err == "TOOLITTLEDISK" || req.query.err == "TOOLITTLECPU") { %>
-                                                      You must make a server with at least <b><%= req.query.num %></b>
-                                                      <% if (req.query.err.slice(-3) == "RAM") { %>
-                                                          MB RAM
-                                                      <% } else if (req.query.err.slice(-4) == "DISK") { %>
-                                                          MB disk
-                                                      <% } else { // CPU %>
-                                                          % CPU
-                                                      <% } %>
-                                                      if you want to modified a server with the server type you have selected.
-                                                  <% } else if (req.query.err == "TOOMUCHRAM" || req.query.err == "TOOMUCHDISK" || req.query.err == "TOOMUCHCPU") { %>
-                                                      With the selected server type, you can have a maximum of <b><%= req.query.num %></b>
-                                                      <% if (req.query.err.slice(-3) == "RAM") { %>
-                                                          MB RAM
-                                                      <% } else if (req.query.err.slice(-4) == "DISK") { %>
-                                                          MB disk
-                                                      <% } else { // CPU %>
-                                                          % CPU
-                                                      <% } %>
-                                                      on the server.
-                                                  <% } else if (req.query.err == "EXCEEDRAM" || req.query.err == "EXCEEDDISK" || req.query.err == "EXCEEDCPU") { %>
-                                                      The server could not be modified because you have requested to modified a server that exceeds your plan.
-                                  <% } %>
-                                
-                                <% } %>
-                              <% } else { %>
-                                Failed to transfer
-                              <% } %>
-                                                
-                                      <% } %>
-              </p>
-                  </div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-600 shadow">
+              <svg class="h-5 w-5 text-gray-500" aria-hidden="true"><use href="#ln-i-coins"></use></svg>
+              <%= coins %> coins
+            </div>
+          </div>
+
+          <% if (req.query.success) { %>
+            <div class="rounded-lg bg-white p-4 mb-8 shadow animate-fade-in">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 flex-shrink-0 text-gray-700" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                <p class="text-sm text-gray-700">The coins have been transferred successfully.</p>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (req.query.err) { %>
+            <div class="rounded-lg bg-white p-4 mb-8 shadow animate-fade-in">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 flex-shrink-0 text-red-500" aria-hidden="true"><use href="#ln-i-close"></use></svg>
+                <p class="text-sm text-red-500">
+                  <% if (req.query.err == "MISSINGFIELDS") { %>
+                    Please enter a Discord ID and an amount.
+                  <% } else if (req.query.err == "CANNOTGIFTYOURSELF") { %>
+                    You cannot transfer coins to yourself.
+                  <% } else if (req.query.err == "TOOLOWCOINS") { %>
+                    The amount must be at least 1 coin.
+                  <% } else if (req.query.err == "USERDOESNTEXIST") { %>
+                    That Discord ID is not registered.
+                  <% } else if (req.query.err == "CANTAFFORD") { %>
+                    You do not have enough coins for this transfer.
+                  <% } else { %>
+                    Failed to transfer. Please try again.
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="sm:col-span-2 rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-100">
+              <div class="flex items-center gap-3">
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-700">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-transfer"></use></svg>
+                </div>
+                <div>
+                  <h2 class="text-lg font-semibold text-gray-900">Send coins</h2>
+                  <p class="mt-1 text-sm text-gray-500">Enter the recipient's Discord ID and the amount to send.</p>
                 </div>
               </div>
-                          <% } %>
-            <!-- This example requires Tailwind CSS v2.0+ -->
-            <div class="card">
-              <div class="card-body">
-                  <label for="ram">Discord ID:</label>
-                  <input type="text" class="focus:border-gray-400 focus:ring-gray-400 transition ease-in-out delay-100 group relative border border-gray-300 flex w-1/4 justify-center form-control rounded-md" id="dc" placeholder="00000000000000000">
-                  <br>
-                  <label for="disk">Amount:</label>
-                  <input type="text" class="focus:border-gray-400  focus:ring-gray-400 transition ease-in-out delay-100 group relative border border-gray-300 flex w-1/4 justify-center form-control rounded-md" id="amount" placeholder="<%= coins %>">
-                  <br>
-                  
-                  <button onclick="submitForm()" class="transition delay-100 group relative  justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none">Transfer</button>
-              <br></div>
-              <script>
-                  async function submitForm() {
-                      let id = encodeURIComponent(document.getElementById("dc").value);
-                      let coins = encodeURIComponent(document.getElementById("amount").value);
-                      document.location.href = `/giftcoins?id=${id}&coins=${coins}`;
-                  };
-              </script>
+
+              <div class="mt-6">
+                <div>
+                  <label for="dc" class="text-xs font-medium text-gray-500">Discord ID</label>
+                  <input id="dc" type="text" placeholder="000000000000000000" class="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 focus:border-gray-400 focus:outline-none">
+                </div>
+
+                <div class="mt-6">
+                  <label for="amount" class="text-xs font-medium text-gray-500">Amount</label>
+                  <input id="amount" type="text" placeholder="<%= coins %>" class="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 focus:border-gray-400 focus:outline-none">
+                </div>
+
+                <button type="button" onclick="submitForm()" class="mt-6 inline-flex items-center justify-center rounded-lg bg-black-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700">Transfer</button>
               </div>
+            </div>
+
+            <div class="rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-200">
+              <div class="mb-4 flex items-center gap-3">
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-700">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-users"></use></svg>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-900">Before you send</h2>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Double-check the recipient's Discord ID.</span>
+                </li>
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Coins are sent instantly.</span>
+                </li>
+                <li class="security-tip flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Transfers cannot be reversed.</span>
+                </li>
+              </ul>
+            </div>
           </div>
-            <!-- /End replace -->
-          </div>
+
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/AlertifyJS/1.13.1/alertify.js" integrity="sha512-eOUPKZXJTfgptSYQqVilRmxUNYm0XVHwcRHD4mdtCLWf/fC9XWe98IT8H1xzBkLL4Mo9GL0xWMSJtgS5te9rQA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    async function submitForm() {
+      let id = encodeURIComponent(document.getElementById("dc").value);
+      let coins = encodeURIComponent(document.getElementById("amount").value);
+      document.location.href = `/giftcoins?id=${id}&coins=${coins}`;
+    };
+  </script>
 </body>
+</html>

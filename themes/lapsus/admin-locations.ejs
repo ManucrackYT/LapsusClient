@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+  <div id="ln-nav"><%- include('components/admin_navigation') %></div>
+
+  <div id="ln-page" class="adm-shell">
+    <main class="adm-main">
+      <div class="adm-container">
+        <header class="adm-hero">
+          <div class="adm-hero-copy">
+            <h1 class="adm-title">Locations</h1>
+            <p class="adm-subtitle">Manage the deployment locations users can choose when creating a server.</p>
+          </div>
+        </header>
+
+        <%
+          var locationEntries = Object.entries(settings.api.client.locations || {}).sort(function (a, b) {
+            var an = Number(a[0]);
+            var bn = Number(b[0]);
+            if (Number.isFinite(an) && Number.isFinite(bn)) return an - bn;
+            return String(a[0]).localeCompare(String(b[0]));
+          });
+          var packageEntries = Object.entries(settings.api.client.packages.list || {});
+        %>
+
+        <div class="adm-locations-layout">
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div class="adm-card-copy">
+                <h2 class="adm-card-title" id="formTitle">Add a location</h2>
+                <p class="adm-card-sub">The ID must match the location ID in your Pterodactyl panel.</p>
+              </div>
+            </div>
+
+            <form class="adm-form" id="locationForm">
+              <input type="hidden" name="originalId" id="locOriginalId">
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="locId">Location ID</label>
+                  <input class="adm-input" type="text" id="locId" name="id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="4" autocomplete="off" required>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="locName">Name</label>
+                  <input class="adm-input" type="text" id="locName" name="name" maxlength="80" placeholder="France" autocomplete="off" required>
+                </div>
+              </div>
+              <div class="adm-field-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="locCity">City</label>
+                  <input class="adm-input" type="text" id="locCity" name="city" maxlength="80" placeholder="Paris" autocomplete="off" required>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="locIso">Country code</label>
+                  <input class="adm-input" type="text" id="locIso" name="ISO" pattern="[A-Za-z]{2}" maxlength="2" placeholder="fr" autocomplete="off" required>
+                </div>
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="locPackage">Allowed package</label>
+                <select class="adm-input" id="locPackage" name="package">
+                  <option value="">All packages</option>
+                  <option value="__keep__" hidden>Keep current multiple packages</option>
+                  <% packageEntries.forEach(function (entry) { %>
+                    <option value="<%= entry[0] %>"><%= entry[0] %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="adm-actions">
+                <button class="adm-btn" type="submit" id="locSubmit">Add location</button>
+                <button class="adm-btn adm-btn-secondary" type="button" id="locCancel" hidden>Cancel</button>
+              </div>
+              <p class="adm-location-status" id="locationStatus" role="status" hidden></p>
+            </form>
+          </article>
+
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div class="adm-card-copy">
+                <h2 class="adm-card-title">Configured locations</h2>
+                <p class="adm-card-sub"><%= locationEntries.length %> location<% if (locationEntries.length !== 1) { %>s<% } %> available to users.</p>
+              </div>
+            </div>
+
+            <% if (locationEntries.length === 0) { %>
+              <p class="adm-empty">No locations are configured yet. Add one above to make it available during server creation.</p>
+            <% } else { %>
+              <div class="adm-location-list">
+                <% locationEntries.forEach(function (entry) { %>
+                  <%
+                    var locationId = entry[0];
+                    var location = entry[1] || {};
+                    var packageLabel = Array.isArray(location.package) ? location.package.join(', ') : location.package;
+                  %>
+                  <div class="adm-location-row">
+                    <div class="adm-location-copy">
+                      <span class="adm-location-name"><%= location.name || 'Unnamed location' %></span>
+                      <span class="adm-location-meta">ID <%= locationId %> &middot; <%= location.city || 'Unknown city' %> &middot; <%= String(location.ISO || '').toUpperCase() %></span>
+                    </div>
+                    <span class="adm-location-pkg"><%= packageLabel ? packageLabel : 'All packages' %></span>
+                    <div class="adm-location-actions">
+                      <button class="adm-btn adm-btn-secondary adm-btn-sm" type="button" data-location-action="edit" data-location-id="<%= locationId %>">Edit</button>
+                      <button class="adm-btn adm-btn-danger adm-btn-sm" type="button" data-location-action="delete" data-location-id="<%= locationId %>">Delete</button>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            <% } %>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <script type="application/json" id="locationsData"><%- JSON.stringify(settings.api.client.locations || {}).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029") %></script>
+    <script src="/assets/js/admin-locations.js?v=20261203b"></script>
+
+    <script src="/assets/vendors/select2/select2.min.js"></script>
+    <script src="/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="/assets/js/file-upload.js"></script>
+    <script src="/assets/js/typeahead.js"></script>
+    <script src="/assets/js/select2.js"></script>
+  </div>
+</body>
+</html>

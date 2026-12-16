@@ -1,220 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title><%= settings.name %></title>
   <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
   <link rel="stylesheet" href="../assets/tailwind.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
-  
-  <!-- Animate.css for animations -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  
-  <!-- AOS (Animate On Scroll) library -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-  <% if (settings.music == true) { %>
-    <!-- Music Player -->
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-  <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-    <% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Inter font -->
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <style>
-      /* Custom animations */
-      @keyframes fadeInUp {
-          from {
-              opacity: 0;
-              transform: translateY(20px);
-          }
-          to {
-              opacity: 1;
-              transform: translateY(0);
-          }
+    :root {
+      --prof-bg: #F4F4F7;
+      --prof-surface: #FFFFFF;
+      --prof-border: #E6E6EE;
+      --prof-ink: #0B0B12;
+      --prof-muted: #5B5B6B;
+      --prof-accent: #6D28D9;
+      --prof-accent-2: #8B3DFF;
+      --prof-tint: #F1ECFE;
+      --prof-line: #ECECF2;
+      --prof-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --prof-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --prof-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    body.prof-body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--prof-bg);
+      color: var(--prof-ink);
+      font-family: var(--prof-font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.prof-body *,
+    body.prof-body *::before,
+    body.prof-body *::after {
+      box-sizing: border-box;
+    }
+
+    .prof-shell {
+      display: flex;
+      min-height: 100dvh;
+      background: var(--prof-bg);
+    }
+
+    .prof-main {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 40px clamp(16px, 4vw, 56px) 64px;
+      background: var(--prof-bg);
+    }
+
+    .prof-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .prof-header {
+      background: var(--prof-surface);
+      border: 1px solid var(--prof-border);
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .prof-banner {
+      position: relative;
+      height: 220px;
+      background: #000000;
+    }
+
+    .prof-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prof-banner-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .prof-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 0 clamp(20px, 3vw, 40px) 32px;
+    }
+
+    .prof-avatar-wrap {
+      position: relative;
+      flex: none;
+      margin-top: -68px;
+    }
+
+    .prof-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 136px;
+      overflow: hidden;
+      border: 6px solid #FFFFFF;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8B3DFF 0%, #EC4899 100%);
+      box-shadow: 0 8px 24px rgba(11, 11, 18, 0.12);
+    }
+
+    .prof-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .prof-avatar-initials {
+      font-family: var(--prof-font-display);
+      font-size: 44px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .prof-avatar.is-fallback::after {
+      content: attr(data-initials);
+      font-family: var(--prof-font-display);
+      font-size: 44px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .prof-status {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 22px;
+      height: 22px;
+      border: 4px solid #FFFFFF;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    .prof-name-block {
+      flex: 1 1 300px;
+      min-width: 0;
+      padding-top: 20px;
+    }
+
+    .prof-name {
+      margin: 0;
+      font-family: var(--prof-font-display);
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .prof-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 12px;
+    }
+
+    .prof-handle {
+      font-size: 16px;
+      color: var(--prof-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .prof-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .prof-chip svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+    }
+
+    .prof-chip-verified {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .prof-chip-2fa {
+      background: var(--prof-tint);
+      color: #5B21B6;
+    }
+
+    .prof-email-block {
+      min-width: 0;
+      max-width: 100%;
+      margin-left: auto;
+      padding-top: 20px;
+      text-align: left;
+    }
+
+    .prof-email-label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--prof-muted);
+    }
+
+    .prof-email-value {
+      display: block;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .prof-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .prof-card {
+      background: var(--prof-surface);
+      border: 1px solid var(--prof-border);
+      border-radius: 28px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prof-card:hover {
+      border-color: rgba(109, 40, 217, 0.3);
+      box-shadow: 0 12px 32px rgba(11, 11, 18, 0.07);
+    }
+
+    .prof-account {
+      flex: 1.3 1 420px;
+      min-width: 0;
+      padding: 28px 32px;
+    }
+
+    .prof-eyebrow {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--prof-muted);
+    }
+
+    .prof-dl {
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .prof-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--prof-line);
+    }
+
+    .prof-row:last-child {
+      border-bottom: 0;
+    }
+
+    .prof-row dt {
+      font-size: 15px;
+      color: var(--prof-muted);
+    }
+
+    .prof-row dd {
+      margin: 0;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .prof-value {
+      font-size: 16px;
+      font-weight: 550;
+      color: var(--prof-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .prof-mono {
+      font-family: var(--prof-font-mono);
+      font-size: 14px;
+    }
+
+    #user-id {
+      cursor: pointer;
+      user-select: all;
+      transition: color 0.2s ease;
+    }
+
+    #user-id:hover {
+      color: var(--prof-accent);
+    }
+
+    #user-id.copy-success {
+      color: #10B981;
+    }
+
+    .prof-side {
+      display: flex;
+      flex: 1 1 340px;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .prof-plan {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 32px;
+      background: linear-gradient(150deg, #EFE9FE 0%, #FFFFFF 62%);
+    }
+
+    .prof-plan-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .prof-plan-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      flex: none;
+      padding: 0 4px;
+      border-radius: 16px;
+      background: #0B0B12;
+      color: #FFFFFF;
+      font-family: var(--prof-font-display);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .prof-plan-title {
+      margin: 0;
+      font-family: var(--prof-font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .prof-plan-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--prof-muted);
+    }
+
+    .prof-plan-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .prof-plan-label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--prof-muted);
+    }
+
+    .prof-plan-value {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--prof-font-mono);
+      font-size: 14px;
+      color: var(--prof-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .prof-appearance {
+      padding: 28px 32px;
+    }
+
+    .prof-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .prof-swatch-item {
+      display: flex;
+      flex: 1 1 150px;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .prof-swatch {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border: 1px solid rgba(11, 11, 18, 0.12);
+      border-radius: 12px;
+      background-color: #FFFFFF;
+    }
+
+    .prof-swatch-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .prof-swatch-label {
+      font-size: 12px;
+      color: var(--prof-muted);
+    }
+
+    .prof-swatch-value {
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .prof-expiry {
+      margin: 16px 0 0;
+      font-size: 14px;
+      color: var(--prof-muted);
+    }
+
+    .prof-expiry strong {
+      font-weight: 600;
+      color: var(--prof-ink);
+    }
+
+    .prof-dev {
+      margin-top: 16px;
+      overflow: hidden;
+      border: 1px solid var(--prof-border);
+      border-radius: 28px;
+      background: var(--prof-surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prof-dev:hover {
+      border-color: rgba(109, 40, 217, 0.3);
+      box-shadow: 0 12px 32px rgba(11, 11, 18, 0.07);
+    }
+
+    .prof-dev > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 32px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .prof-dev > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .prof-dev-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .prof-dev-title {
+      font-family: var(--prof-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .prof-dev-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--prof-tint);
+      color: #5B21B6;
+      transition: transform 0.2s ease;
+    }
+
+    .prof-dev-chevron svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .prof-dev[open] .prof-dev-chevron {
+      transform: rotate(180deg);
+    }
+
+    .prof-dev-body {
+      padding: 0 32px 32px;
+    }
+
+    .prof-json {
+      margin: 0;
+      padding: 24px;
+      overflow-x: auto;
+      border: 1px solid var(--prof-line);
+      border-radius: 18px;
+      background: #F8F8FB;
+      font-family: var(--prof-font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--prof-ink);
+    }
+
+    .prof-shell a:focus-visible,
+    .prof-shell button:focus-visible,
+    .prof-shell summary:focus-visible,
+    .prof-shell [tabindex]:focus-visible,
+    #user-id:focus-visible {
+      outline: 2px solid #6D28D9;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Entrance animations */
+    @keyframes prof-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
       }
-      
-      .animate-fadeInUp {
-          animation: fadeInUp 0.6s ease-out forwards;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
-      
-      .hover-grow {
-          transition: all 0.3s ease;
+    }
+
+    @keyframes prof-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .prof-header {
+      animation: prof-rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    .prof-account {
+      animation: prof-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
+    }
+
+    .prof-plan {
+      animation: prof-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+    }
+
+    .prof-appearance {
+      animation: prof-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.26s backwards;
+    }
+
+    .prof-dev {
+      animation: prof-fade 0.6s ease 0.34s backwards;
+    }
+
+    @media (min-width: 768px) {
+      .prof-shell {
+        padding-left: var(--ln-space, 4rem);
       }
-      
-      .hover-grow:hover {
-          transform: scale(1.03);
+    }
+
+    @media (max-width: 767px) {
+      .prof-shell {
+        display: block;
       }
-      
-      .delay-100 {
-          animation-delay: 0.1s;
+    }
+
+    @media (max-width: 600px) {
+      .prof-main {
+        padding-top: 32px;
       }
-      .delay-200 {
-          animation-delay: 0.2s;
+
+      .prof-account,
+      .prof-plan,
+      .prof-appearance {
+        padding: 24px;
       }
-      .delay-300 {
-          animation-delay: 0.3s;
+
+      .prof-dev > summary {
+        padding: 20px 24px;
       }
-      
-      /* Copy ID button styles */
-      .copy-id {
-          cursor: pointer;
-          position: relative;
-          display: inline-block;
+
+      .prof-dev-body {
+        padding: 0 24px 24px;
       }
-      
-      .copy-tooltip {
-          position: absolute;
-          bottom: 100%;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #333;
-          color: white;
-          padding: 4px 8px;
-          border-radius: 4px;
-          font-size: 12px;
-          white-space: nowrap;
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 0.2s, visibility 0.2s;
-          margin-bottom: 5px;
+
+      .prof-json {
+        padding: 18px;
       }
-      
-      .copy-id:hover .copy-tooltip {
-          opacity: 1;
-          visibility: visible;
+
+      .prof-email-block {
+        margin-left: 0;
       }
-      
-      .copy-success {
-          color: #10B981; /* Green color for success feedback */
-          transition: color 0.3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .prof-card,
+      .prof-dev,
+      .prof-dev-chevron,
+      #user-id {
+        transition: none;
       }
+
+      .prof-header,
+      .prof-account,
+      .prof-plan,
+      .prof-appearance,
+      .prof-dev {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;" onload="initAnimations()">
-  <script>
-      function initAnimations() {
-          // Initialize AOS
-          if (typeof AOS !== 'undefined') {
-              AOS.init({
-                  duration: 600,
-                  easing: 'ease-out-quad',
-                  once: true
-              });
-          }
+<body class="prof-body">
+<%
+  var isGoogle = !!(userinfo && userinfo.provider === 'google');
+  var isDiscord = !isGoogle;
+
+  function normalizeColor(value) {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'number' && isFinite(value)) return '#' + value.toString(16).padStart(6, '0');
+    var str = String(value).trim();
+    if (/^#[0-9a-fA-F]{3,8}$/.test(str)) return str;
+    if (/^[0-9a-fA-F]{6}$/.test(str)) return '#' + str;
+    return null;
+  }
+
+  function toNumber(value) {
+    var num = typeof value === 'number' ? value : parseFloat(value);
+    return isFinite(num) ? num : null;
+  }
+
+  function formatGb(mb) {
+    var value = toNumber(mb);
+    if (value === null) return null;
+    var gb = value / 1024;
+    var rounded = Math.round(gb * 10) / 10;
+    return (Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)) + 'GB';
+  }
+
+  function formatCores(cpu) {
+    var value = toNumber(cpu);
+    if (value === null) return null;
+    var cores = value / 100;
+    var rounded = Math.round(cores * 100) / 100;
+    return (Number.isInteger(rounded) ? String(rounded) : String(rounded)) + 'vCore';
+  }
+
+  function stripGuildFields(key, value) {
+    if (key && /clan|guild/i.test(key)) return undefined;
+    return value;
+  }
+
+  var displayName = (userinfo && (userinfo.global_name || userinfo.username)) || 'Your profile';
+  var handle = userinfo && userinfo.username ? '@' + userinfo.username : null;
+  var email = userinfo && userinfo.email ? userinfo.email : null;
+  var userId = userinfo && userinfo.id ? userinfo.id : null;
+
+  var rawAvatar = (userinfo && (userinfo.avatar || userinfo.picture)) ? String(userinfo.avatar || userinfo.picture).trim() : '';
+  var avatarSrc = null;
+  if (rawAvatar) {
+    if (rawAvatar.indexOf('//') === 0) {
+      avatarSrc = 'https:' + rawAvatar;
+    } else if (/^https?:\/\//i.test(rawAvatar)) {
+      avatarSrc = rawAvatar.replace(/^http:\/\//i, 'https://');
+    } else if (rawAvatar.charAt(0) === '/') {
+      avatarSrc = rawAvatar;
+    } else {
+      avatarSrc = 'https://cdn.discordapp.com/avatars/' + userinfo.id + '/' + rawAvatar + '?size=256';
+    }
+  }
+
+  var bannerSrc = (!isGoogle && userinfo && userinfo.banner)
+    ? ('https://cdn.discordapp.com/banners/' + userinfo.id + '/' + userinfo.banner + '?size=512')
+    : null;
+
+  var initials = (function (name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  })(displayName);
+
+  var verified = !!(userinfo && userinfo.verified === true);
+  var twoFactor = isDiscord && !!(userinfo && userinfo.mfa_enabled === true);
+  var locale = userinfo && userinfo.locale ? userinfo.locale : null;
+
+  var planKey = (typeof packagename === 'string' && packagename) ? packagename : 'default';
+  var planLabel = (planKey === 'default') ? 'Free' : (planKey.charAt(0).toUpperCase() + planKey.slice(1));
+  var packagesObj = (packages && typeof packages === 'object') ? packages : {};
+
+  var cpuValue = formatCores(packagesObj.cpu) || '—';
+  var ramValue = formatGb(packagesObj.ram) || '—';
+  var diskValue = formatGb(packagesObj.disk) || '—';
+
+  var accentColor = normalizeColor(userinfo && userinfo.accent_color);
+  var bannerColor = normalizeColor(userinfo && userinfo.banner_color) || accentColor;
+
+  var nameplate = (userinfo && userinfo.collectibles && userinfo.collectibles.nameplate) ? userinfo.collectibles.nameplate : null;
+  var nameplateLabel = (nameplate && (nameplate.label || nameplate.name)) ? (nameplate.label || nameplate.name) : null;
+
+  var nameplateColor = null;
+  if (nameplate) {
+    if (Array.isArray(nameplate.palette)) {
+      for (var pi = 0; pi < nameplate.palette.length && !nameplateColor; pi++) {
+        nameplateColor = normalizeColor(nameplate.palette[pi]);
       }
-      
-      // Function to copy user ID to clipboard
-      function copyUserId() {
-          const userId = '<%= userinfo.id %>';
-          navigator.clipboard.writeText(userId).then(() => {
-              // Show success feedback
-              const idElement = document.getElementById('user-id');
-              idElement.classList.add('copy-success');
-              
-              // Change text temporarily
-              const originalText = idElement.textContent;
-              idElement.textContent = 'Copied!';
-              
-              // Revert after 2 seconds
-              setTimeout(() => {
-                  idElement.textContent = originalText;
-                  idElement.classList.remove('copy-success');
-              }, 2000);
-          }).catch(err => {
-              console.error('Failed to copy: ', err);
-              alert('Failed to copy ID to clipboard');
-          });
-      }
-  </script>
-  
-  <%- include('components/navigation') %>
-  <div class="md:pl-48 flex flex-col flex-1">
-    <main class="flex-1">
-      <div class="py-6">
-        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-          <!-- Banner section with animation -->
-          <div data-aos="fade">
-            <div>
-              <% if (userinfo.banner == null) { %>
-                <img class="h-32 w-full object-cover lg:h-48 rounded-xl animate-fadeInUp" src="/assets/img/wallpaper_night.jpg" alt="">
-                <% } else { %>
-                <img class="h-32 w-full object-cover lg:h-48 rounded-xl animate-fadeInUp" src="https://cdn.discordapp.com/banners/<%= userinfo.id %>/<%= userinfo.banner %>?size=512" alt="">
-              <% } %>  
-            </div>
-            
-            <!-- Profile section with staggered animations -->
-            <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-              <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
-                <div class="flex" data-aos="fade-right" data-aos-delay="100">
-                  <img class="h-24 w-24 rounded-full ring-4 ring-white sm:h-32 sm:w-32 hover-grow transition-all duration-300"
-                  src="https://cdn.discordapp.com/avatars/<%= userinfo.id %>/<%= userinfo.avatar %>?size=256" alt="">
-                </div>
-                <div class="mt-6 sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
-                  <div class="mt-6 min-w-0 flex-1 sm:hidden md:block" data-aos="fade-up" data-aos-delay="200">
-                    <h1 class="truncate text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors duration-300">@<%= userinfo.username %> </h1>
-                  </div>
-                  <div class="justify-stretch mt-6 flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4" data-aos="fade-left" data-aos-delay="300">
-                    <p class="text-gray-600 hover:text-gray-800 transition-colors duration-300">
-                      <%= userinfo.email %> • 
-                      <span id="user-id" class="copy-id" onclick="copyUserId()">
-                        <%= userinfo.id %>
-                        <span class="copy-tooltip">Click to copy ID</span>
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>       
+    } else if (nameplate.palette && typeof nameplate.palette === 'object') {
+      nameplateColor = normalizeColor(nameplate.palette.primary_color || nameplate.palette.primary || nameplate.palette.color);
+    } else {
+      nameplateColor = normalizeColor(nameplate.palette);
+    }
+  }
+  if (!nameplateColor) nameplateColor = bannerColor || 'linear-gradient(135deg, #8B3DFF 0%, #EC4899 100%)';
+
+  var decoration = (userinfo && (userinfo.avatar_decoration_data || userinfo.avatar_decoration)) || null;
+  var decorationExpiresRaw = (decoration && decoration.expires_at) ? decoration.expires_at : null;
+  if (!decorationExpiresRaw && nameplate && nameplate.expires_at) decorationExpiresRaw = nameplate.expires_at;
+
+  function parseDiscordTimestamp(value) {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'number' && isFinite(value)) {
+      var ms = value < 1e11 ? value * 1000 : value;
+      var fromNumber = new Date(ms);
+      return isNaN(fromNumber.getTime()) ? null : fromNumber;
+    }
+    var str = String(value).trim();
+    if (/^\d+$/.test(str)) {
+      var numeric = Number(str);
+      var numericMs = numeric < 1e11 ? numeric * 1000 : numeric;
+      var fromString = new Date(numericMs);
+      return isNaN(fromString.getTime()) ? null : fromString;
+    }
+    var normalized = str.replace(/(\.\d{3})\d+/, '$1');
+    var parsed = new Date(normalized);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  var decorationExpires = null;
+  var decorationDate = parseDiscordTimestamp(decorationExpiresRaw);
+  if (decorationDate) {
+    decorationExpires = decorationDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  var hasAppearance = !!(bannerColor || nameplateLabel || decorationExpires);
+%>
+
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+
+  <div id="ln-page" class="prof-shell">
+    <main class="prof-main">
+      <div class="prof-container">
+        <header class="prof-header">
+          <div class="prof-banner">
+            <% if (bannerSrc) { %>
+              <img src="<%= bannerSrc %>" alt="">
+            <% } else { %>
+              <svg class="prof-banner-svg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="prof-retro-check" width="18" height="18" patternUnits="userSpaceOnUse">
+                    <rect width="9" height="9" fill="#FFFFFF" fill-opacity=".2"/>
+                    <rect x="9" y="9" width="9" height="9" fill="#FFFFFF" fill-opacity=".2"/>
+                  </pattern>
+                </defs>
+                <rect width="1440" height="220" fill="#000000"/>
+                <rect x="0" y="184" width="252" height="36" fill="url(#prof-retro-check)"/>
+
+                <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="126" cy="66" r="92" stroke-opacity=".24"/>
+                  <circle cx="126" cy="66" r="54" stroke-opacity=".5"/>
+                  <path d="M-24 214a120 120 0 0 1 240 0" stroke-opacity=".28"/>
+                  <path d="M26 214a70 70 0 0 1 140 0" stroke-opacity=".5"/>
+
+                  <path d="M424 96l32-28 32 28 32-28 32 28 32-28 32 28" stroke-opacity=".72"/>
+                  <path d="M556 168c16-26 32-26 48 0s32 26 48 0 32-26 48 0 32 26 48 0" stroke-opacity=".42"/>
+
+                  <path d="M828 152l32-56 32 56z" stroke-opacity=".55"/>
+                  <path d="M368 152l20-36 20 36z" stroke-opacity=".32"/>
+
+                  <circle cx="1212" cy="72" r="96" stroke-opacity=".26"/>
+                  <circle cx="1212" cy="72" r="56" stroke-opacity=".58"/>
+                  <path d="M1108 214a156 156 0 0 1 312 0" stroke-opacity=".26"/>
+                </g>
+
+                <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M318 52v30M303 67h30" stroke-opacity=".6"/>
+                  <path d="M776 40v32M760 56h32" stroke-opacity=".5"/>
+                  <path d="M1006 146v24M994 158h24" stroke-opacity=".34"/>
+                  <path d="M1362 132v26M1349 145h26" stroke-opacity=".44"/>
+                </g>
+
+                <g fill="#FFFFFF">
+                  <circle cx="1212" cy="72" r="13" fill-opacity=".8"/>
+                  <circle cx="650" cy="44" r="4" fill-opacity=".55"/>
+                  <circle cx="674" cy="44" r="4" fill-opacity=".38"/>
+                  <circle cx="698" cy="44" r="4" fill-opacity=".24"/>
+                  <circle cx="650" cy="64" r="4" fill-opacity=".38"/>
+                  <circle cx="674" cy="64" r="4" fill-opacity=".24"/>
+                  <circle cx="698" cy="64" r="4" fill-opacity=".14"/>
+                  <circle cx="120" cy="188" r="5" fill-opacity=".55"/>
+                  <circle cx="142" cy="188" r="5" fill-opacity=".4"/>
+                  <circle cx="164" cy="188" r="5" fill-opacity=".28"/>
+                </g>
+
+                <path d="M1282 214a58 58 0 0 1 116 0z" fill="#FFFFFF" fill-opacity=".12"/>
+                <path d="M900 214a44 44 0 0 1 88 0z" fill="#FFFFFF" fill-opacity=".08"/>
+              </svg>
+            <% } %>
           </div>
 
-          <br>
-          
-          <!-- JSON section with animation -->
-          <% if (settings.profile_json == true) { %>
-          <div class="card mt-10" data-aos="zoom-in" data-aos-delay="400">
-            <div class="card-body">
-              <pre class="bg-gray-50 p-5 mt-5 rounded-2xl text-xs tracking-tighter hover:shadow-md transition-shadow duration-300"><%= JSON.stringify(userinfo, null, 2) %></pre>
+          <div class="prof-identity">
+            <div class="prof-avatar-wrap">
+              <div class="prof-avatar" data-initials="<%= initials %>">
+                <% if (avatarSrc) { %>
+                  <img src="<%= avatarSrc %>" alt="<%= displayName %>" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode; this.remove(); if (p) { p.classList.add('is-fallback'); }">
+                <% } else { %>
+                  <span class="prof-avatar-initials" aria-hidden="true"><%= initials %></span>
+                <% } %>
+              </div>
+              <span class="prof-status" title="Online" aria-hidden="true"></span>
             </div>
-          </div>  
-          <% } %>    
-          
-          <br>&nbsp;
-          
-          <!-- Security card section - NO ANIMATIONS (as requested) -->
-          <div class="p-16 lg:flex lg:items-center lg:justify-between rounded-lg shadow-lg bg-deploy">
-              <div class="min-w-0 flex-1">
-                <h2 class="text-2xl font-bold leading-7 text-white sm:truncate sm:text-3xl sm:tracking-tight">Looking for Security?</h2>
-                <p class="text-md font-medium text-gray-200">You can access now from here</p>
+
+            <div class="prof-name-block">
+              <h1 class="prof-name"><%= displayName %></h1>
+              <div class="prof-meta">
+                <% if (isDiscord && handle) { %>
+                  <span class="prof-handle"><%= handle %></span>
+                <% } else if (email) { %>
+                  <span class="prof-handle"><%= email %></span>
+                <% } %>
+                <% if (verified) { %>
+                  <span class="prof-chip prof-chip-verified">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.2 3.2 7.8-7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Verified
+                  </span>
+                <% } %>
+                <% if (twoFactor) { %>
+                  <span class="prof-chip prof-chip-2fa">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 2.5l6 2.4v4.3c0 3.5-2.4 6.2-6 8.3-3.6-2.1-6-4.8-6-8.3V4.9l6-2.4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10l1.8 1.8 3.4-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    2FA on
+                  </span>
+                <% } %>
               </div>
-              <div class="mt-5 flex lg:ml-4 lg:mt-0">
-                <span class="sm:ml-3">
-                  <a href="../settings" type="button" class="transition inline-flex items-center rounded-md bg-black-600/50 px-6 py-6 text-sm font-semibold text-white hover:shadow-inner hover:shadow-gray-700 hover:bg-gradient-to-bl hover:from-gray-600 hover:to-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-                      <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                    </svg>                              
-                    </a>
-                </span>
+            </div>
+
+            <% if (email) { %>
+              <div class="prof-email-block">
+                <span class="prof-email-label">Email</span>
+                <span class="prof-email-value"><%= email %></span>
               </div>
+            <% } %>
+          </div>
+        </header>
+
+        <div class="prof-grid">
+          <section class="prof-card prof-account" aria-label="Account">
+            <h2 class="prof-eyebrow">Account</h2>
+            <dl class="prof-dl">
+              <% if (userId) { %>
+                <div class="prof-row">
+                  <dt>User ID</dt>
+                  <dd id="user-id" class="prof-value prof-mono" tabindex="0" title="Click to copy" onclick="copyUserId()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyUserId();}"><%= userId %></dd>
+                </div>
+              <% } %>
+              <% if (isDiscord && userinfo && userinfo.username) { %>
+                <div class="prof-row">
+                  <dt>Username</dt>
+                  <dd class="prof-value"><%= userinfo.username %></dd>
+                </div>
+              <% } %>
+              <% if (displayName) { %>
+                <div class="prof-row">
+                  <dt>Display name</dt>
+                  <dd class="prof-value"><%= displayName %></dd>
+                </div>
+              <% } %>
+              <% if (email) { %>
+                <div class="prof-row">
+                  <dt>Email</dt>
+                  <dd class="prof-value"><%= email %></dd>
+                </div>
+              <% } %>
+              <% if (locale) { %>
+                <div class="prof-row">
+                  <dt>Language</dt>
+                  <dd class="prof-value"><%= locale %></dd>
+                </div>
+              <% } %>
+              <div class="prof-row">
+                <dt>Plan</dt>
+                <dd class="prof-value"><%= planLabel %></dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="prof-side">
+            <section class="prof-card prof-plan" aria-label="Plan">
+              <div class="prof-plan-head">
+                <span class="prof-plan-badge"><%= planLabel.toUpperCase() %></span>
+                <div>
+                  <h2 class="prof-plan-title"><%= planLabel %> Plan</h2>
+                  <p class="prof-plan-sub">Your included resources</p>
+                </div>
+              </div>
+              <div class="prof-plan-grid">
+                <div>
+                  <span class="prof-plan-label">CPU</span>
+                  <span class="prof-plan-value"><%= cpuValue %></span>
+                </div>
+                <div>
+                  <span class="prof-plan-label">RAM</span>
+                  <span class="prof-plan-value"><%= ramValue %></span>
+                </div>
+                <div>
+                  <span class="prof-plan-label">Disk</span>
+                  <span class="prof-plan-value"><%= diskValue %></span>
+                </div>
+              </div>
+            </section>
+
+            <% if (isDiscord && hasAppearance) { %>
+              <section class="prof-card prof-appearance" aria-label="Appearance">
+                <h2 class="prof-eyebrow">Appearance</h2>
+                <div class="prof-swatches">
+                  <% if (bannerColor) { %>
+                    <div class="prof-swatch-item">
+                      <span class="prof-swatch" style="background: <%= bannerColor %>;" aria-hidden="true"></span>
+                      <span class="prof-swatch-text">
+                        <span class="prof-swatch-label">Banner color</span>
+                        <span class="prof-swatch-value prof-mono"><%= bannerColor %></span>
+                      </span>
+                    </div>
+                  <% } %>
+                  <% if (nameplateLabel) { %>
+                    <div class="prof-swatch-item">
+                      <span class="prof-swatch" style="background: <%= nameplateColor %>;" aria-hidden="true"></span>
+                      <span class="prof-swatch-text">
+                        <span class="prof-swatch-label">Nameplate</span>
+                        <span class="prof-swatch-value"><%= nameplateLabel %></span>
+                      </span>
+                    </div>
+                  <% } %>
+                </div>
+                <% if (decorationExpires) { %>
+                  <p class="prof-expiry">Avatar decoration expires on <strong><%= decorationExpires %></strong></p>
+                <% } %>
+              </section>
+            <% } %>
           </div>
         </div>
+
+        <% if (settings.profile_json == true) { %>
+          <details class="prof-dev">
+            <summary>
+              <span class="prof-dev-left">
+                <span class="prof-eyebrow">Developer</span>
+                <span class="prof-dev-title">Raw profile data</span>
+              </span>
+              <span class="prof-dev-chevron" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" focusable="false"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </summary>
+            <div class="prof-dev-body">
+              <pre class="prof-json"><%= JSON.stringify(userinfo, stripGuildFields, 2) %></pre>
+            </div>
+          </details>
+        <% } %>
       </div>
     </main>
-  </div>
-</div>
 
-<script>
-  // Initialize animations when page loads
-  document.addEventListener('DOMContentLoaded', function() {
-      if (typeof AOS !== 'undefined') {
-          AOS.init({
-              duration: 600,
-              easing: 'ease-out-quad',
-              once: true
-          });
+    <script>
+      function copyUserId() {
+        const userId = '<%= userinfo.id %>';
+        navigator.clipboard.writeText(userId).then(() => {
+          const idElement = document.getElementById('user-id');
+          if (!idElement) return;
+          idElement.classList.add('copy-success');
+
+          const originalText = idElement.textContent;
+          idElement.textContent = 'Copied!';
+
+          setTimeout(() => {
+            idElement.textContent = originalText;
+            idElement.classList.remove('copy-success');
+          }, 2000);
+        }).catch(err => {
+          console.error('Failed to copy: ', err);
+          if (window.LN) {
+            window.LN.alert({ title: 'Copy failed', message: 'Failed to copy ID to clipboard', icon: 'danger' });
+          } else {
+            alert('Failed to copy ID to clipboard');
+          }
+        });
       }
-  });
-</script>
+    </script>
+  </div>
 </body>
+</html>

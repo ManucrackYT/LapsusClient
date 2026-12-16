@@ -5,129 +5,199 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-  <% if (settings.music == true) { %>
-    <!-- Music Player -->
-    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-  <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-    <% } %>
 
   <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Animation CSS -->
+
   <style>
-      @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-      }
-      
-      @keyframes pulse {
-          0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
-          70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
-      }
-      
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
       .animate-fade-in {
-          animation: fadeIn 0.6s ease-out forwards;
+        animation: none;
+        opacity: 1;
+        transform: none;
       }
-      
-      .animate-pulse-glow {
-          animation: pulse 2s infinite;
-      }
-      
-      .delay-100 { animation-delay: 0.1s; }
-      .delay-200 { animation-delay: 0.2s; }
-      .delay-300 { animation-delay: 0.3s; }
-      .delay-400 { animation-delay: 0.4s; }
-      
-      .transition-all {
-          transition: all 0.3s ease;
-      }
-      
-      .password-item:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-      }
+    }
+
+    .transition-all {
+      transition: all 0.3s ease;
+    }
+
+    .security-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.25);
+    }
+
+    .security-tip {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .security-tip:hover {
+      background-color: #f3f4f6;
+      transform: translateX(2px);
+    }
+
+    .password-blur {
+      filter: blur(4px);
+      user-select: none;
+      cursor: help;
+      transition: filter 0.18s ease;
+    }
+
+    .password-blur:hover,
+    .password-blur:focus {
+      filter: blur(0);
+      user-select: text;
+    }
   </style>
 </head>
 
 <body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-  <%- include('components/navigation') %>
-  <div class="md:pl-48 flex flex-col flex-1">
+  <div id="ln-nav"><%- include('components/navigation') %></div>
+  <div id="ln-page" class="md:pl-48 flex flex-col flex-1">
     <main class="flex-1">
       <div class="py-6">
         <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-          <!-- Replace with your content -->
-          <!-- This example requires Tailwind CSS v2.0+ -->
 
-          <div class="opacity-0 animate-fade-in">
-              <div class="px-4 sm:px-0">
-                <h3 class="text-base font-semibold leading-7 text-gray-900 transform transition-all hover:translate-x-2">Security</h3>
-                <p class="mt-1 max-w-2xl text-sm leading-6 text-gray-500 opacity-0 animate-fade-in delay-100">Manage your panel credentials here.</p>
+          <!-- Page header -->
+          <div class="flex flex-col gap-3 mb-8 sm:flex-row sm:items-center sm:justify-between animate-fade-in">
+            <div class="flex items-center gap-3">
+              <div class="rounded-xl bg-white p-3 shadow">
+                <svg class="h-6 w-6 text-gray-700" aria-hidden="true"><use href="#ln-i-security"></use></svg>
               </div>
-              <div class="mt-6 border-t border-gray-100">
-                <dl class="divide-y divide-gray-100">
-                  <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0 opacity-0 animate-fade-in delay-200">
-                    <dt class="text-sm font-medium leading-6 text-gray-900">Username</dt>
-                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 transition-all hover:text-blue-600"><%= pterodactyl.username %></dd>
-                  </div>
-                  <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0 opacity-0 animate-fade-in delay-300">
-                    <dt class="text-sm font-medium leading-6 text-gray-900">Email</dt>
-                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 transition-all hover:text-blue-600"><%= pterodactyl.email %></dd>
-                  </div>
-                  <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0 opacity-0 animate-fade-in delay-400">
-                    <dt class="text-sm font-medium leading-6 text-gray-900">Password</dt>
-                    <dd class="mt-2 text-sm text-gray-900 sm:col-span-2 sm:mt-0">
-                      <ul role="list" class="w-2/4 divide-y divide-gray-100 rounded-md border border-gray-200 transition-all password-item">
-                        <li class="flex items-center justify-between py-4 pl-4 pr-5 text-sm leading-6">
-                          <div class="flex w-0 flex-1 items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 flex-shrink-0 text-gray-400 animate-pulse-glow">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
-                            </svg>                              
-                            <div class="ml-4 flex min-w-0 flex-1 gap-2">
-                              <% if (req.session.password) { %> 
-                                <span class="truncate font-medium transition-all"><%= req.session.password %></span>
-                              <% } else { %>
-                                <span class="truncate font-medium transition-all">*************</span>
-                              <% } %>
-                            </div>
-                          </div>
-                          <div class="ml-4 flex-shrink-0">
-                            <% if (req.session.password) { %> 
-                              <a href="../settings" class="font-medium text-black-500 hover:text-gray-700 transition-all transform hover:scale-110 px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200">Hide</a>
-                            <% } else { %>
-                              <a href="../regen" class="font-medium text-black-500 hover:text-gray-700 transition-all transform hover:scale-110 px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 animate-pulse-glow">Show</a>
-                            <% } %>
-                          </div>
-                        </li>
-                      </ul>
-                    </dd>
-                  </div>
-                </dl>
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Security</h1>
+                <p class="mt-1 text-sm text-gray-500">Manage your panel credentials and keep your account protected.</p>
               </div>
             </div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-600 shadow">
+              <span class="h-2 w-2 rounded-full bg-black-500"></span>
+              Signed in as @<%= userinfo.username %>
+            </div>
+          </div>
+
+          <% if (req.query.reset) { %>
+            <div class="mb-4 flex items-center gap-3 rounded-lg bg-white p-3 shadow animate-fade-in">
+              <svg class="h-5 w-5 text-gray-500" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+              <p class="text-sm text-gray-600">Password reset. Hover over the blurred password to reveal the new one.</p>
+            </div>
+          <% } %>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <!-- Credentials card -->
+            <div class="sm:col-span-2 rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-100">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-lg font-semibold text-gray-900">Account credentials</h2>
+                  <p class="mt-1 text-sm text-gray-500">Your current panel login information.</p>
+                </div>
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-400">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-key"></use></svg>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-gray-100">
+                <div class="flex items-center gap-3 py-4">
+                  <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-400">
+                    <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-profile"></use></svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <dt class="text-xs font-medium text-gray-500">Username</dt>
+                    <dd class="truncate text-sm font-semibold text-gray-900"><%= pterodactyl.username %></dd>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 py-4">
+                  <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-400">
+                    <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-mail"></use></svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <dt class="text-xs font-medium text-gray-500">Email</dt>
+                    <dd class="truncate text-sm font-semibold text-gray-900"><%= pterodactyl.email %></dd>
+                  </div>
+                </div>
+
+                <div class="py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-400">
+                      <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-key"></use></svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <dt class="text-xs font-medium text-gray-500">Password<% if (req.session.password) { %> <span class="ml-1 font-normal text-gray-400">hover to reveal</span><% } %></dt>
+                      <dd class="truncate text-sm font-semibold text-gray-900">
+                        <% if (req.session.password) { %>
+                          <span class="password-blur" tabindex="0" title="Hover to reveal"><%= req.session.password %></span>
+                        <% } else { %>
+                          ••••••••••••
+                        <% } %>
+                      </dd>
+                    </div>
+                    <div class="flex-shrink-0">
+                      <% if (req.session.password) { %>
+                        <a href="../regen" class="inline-flex items-center justify-center rounded-lg bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-700 transition-all hover:bg-gray-100">Reset</a>
+                      <% } else { %>
+                        <a href="../regen" class="inline-flex items-center justify-center rounded-lg bg-black-500 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-gray-700">Show</a>
+                      <% } %>
+                    </div>
+                  </div>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Protection card -->
+            <div class="rounded-xl bg-white p-6 shadow-lg security-card animate-fade-in delay-200">
+              <div class="mb-4 flex items-center gap-3">
+                <div class="rounded-lg bg-gray-50 p-2 text-gray-700">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#ln-i-shield"></use></svg>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-900">Account protection</h2>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="security-tip flex items-start gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Your password is generated automatically and can be reset at any time.</span>
+                </li>
+                <li class="security-tip flex items-start gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Never share your credentials with anyone.</span>
+                </li>
+                <li class="security-tip flex items-start gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Keep the email on your account secure and up to date.</span>
+                </li>
+                <li class="security-tip flex items-start gap-3 rounded-lg bg-gray-50 p-3">
+                  <svg class="h-5 w-5 flex-shrink-0 text-gray-400" aria-hidden="true"><use href="#ln-i-check"></use></svg>
+                  <span class="text-sm text-gray-600">Review your active sessions and servers regularly.</span>
+                </li>
+              </ul>
+
+              <p class="mt-6 text-xs text-gray-400">If you notice suspicious activity, reset your password immediately.</p>
+            </div>
+          </div>
 
           <!-- /End replace -->
         </div>
       </div>
     </main>
   </div>
-</div>
-
-<script>
-  // Add interactive animations on page load
-  document.addEventListener('DOMContentLoaded', function() {
-    // Add hover effects to all interactive elements
-    const interactiveElements = document.querySelectorAll('a, button, .password-item');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        el.classList.add('shadow-md');
-      });
-      el.addEventListener('mouseleave', () => {
-        el.classList.remove('shadow-md');
-      });
-    });
-  });
-</script>
 </body>

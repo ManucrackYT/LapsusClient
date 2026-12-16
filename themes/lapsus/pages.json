@@ -2,7 +2,7 @@
     "index": "index.ejs",
     "notfound": "404.ejs",
     "redirect": {
-        "callback": "/dashboard?news=true&loggedin=true",
+        "callback": "/dashboard?loggedin=true",
         "logout": "/",
         "createserver": "/servers?err=CREATED",
         "deleteserver": "/servers",
@@ -37,10 +37,10 @@
         "adsterraerror": "/dashboard",
         "missingorinvalidcouponcode": "/redeem",
         "successfullyredeemedcoupon": "/redeem",
-        "couponcreationfailed": "/admin",
-        "couponcreationsuccess": "/admin",
-        "couponrevokefailed": "/admin",
-        "couponrevokesuccess": "/admin",
+        "couponcreationfailed": "/admin/coupons",
+        "couponcreationsuccess": "/admin/coupons",
+        "couponrevokefailed": "/admin/coupons",
+        "couponrevokesuccess": "/admin/coupons",
         "removeaccountfailed": "/admin/misc",
         "removeaccountsuccess": "/admin/misc"
     },
@@ -55,6 +55,8 @@
         "admin/plans": "admin-plans.ejs",
         "admin/news": "admin-news.ejs",
         "admin/resources": "admin-resources.ejs",
+        "admin/locations": "admin-locations.ejs",
+        "admin/software": "admin-software.ejs",
         "admin/general": "admin-general.ejs",
         "admin/coupons": "admin-coupons.ejs",
         "admin/settings": "admin-settings.ejs",
@@ -68,9 +70,11 @@
         "earn": "afk.ejs",
         "store": "store.ejs",
         "servers": "servers.ejs",
+        "server": "server.ejs",
         "lv": "lv.ejs",
         "j4r": "j4r.ejs",
-        "themes": "themes.ejs"
+        "terms": "terms.ejs",
+        "privacy": "privacy.ejs"
     },
     "mustbeloggedin": [
         "/dashboard",
@@ -83,6 +87,7 @@
         "/profile",
         "/redeem",
         "/servers",
+        "/server",
         "/store",
         "/earn"
     ],
@@ -90,6 +95,8 @@
         "/admin",
         "/admin/plans",
         "/admin/resources",
+        "/admin/locations",
+        "/admin/software",
         "/admin/coupons",
         "/admin/coins",
         "/admin/news",
@@ -110,3 +117,4 @@
         }
     }
 }
+

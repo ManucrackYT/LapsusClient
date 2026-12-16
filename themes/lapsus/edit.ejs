@@ -1,228 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title><%= settings.name %></title>
-    <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
-    <link rel="stylesheet" href="../assets/tailwind.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
+  <meta charset="utf-8">
+  <title><%= settings.name %></title>
+  <link rel="icon" type="image/png" href="<%= settings.logo.url %>">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://unpkg.com/@popperjs/core@2.10.1/dist/umd/popper.min.js"></script>
 
-    <% if (settings.music == true) { %>
-      <!-- Music Player -->
-      <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-    <div class="elfsight-app-9c8f4667-f5ce-46b9-99e2-f32095e11518" data-elfsight-app-lazy></div>
-      <% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --srv-bg: #F4F4F7;
+      --srv-surface: #FFFFFF;
+      --srv-border: #E6E6EE;
+      --srv-ink: #0B0B12;
+      --srv-muted: #5B5B6B;
+      --srv-soft: #F3F4F6;
+      --srv-line: #ECECF2;
+      --srv-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --srv-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body.srv-body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--srv-bg);
+      color: var(--srv-ink);
+      font-family: var(--srv-font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.srv-body *, body.srv-body *::before, body.srv-body *::after { box-sizing: border-box; }
+
+    .srv-shell { display: flex; min-height: 100dvh; background: var(--srv-bg); }
+    .srv-main { flex: 1 1 0; min-width: 0; padding: 40px clamp(12px, 4vw, 40px) 48px; background: var(--srv-bg); }
+    .srv-container { width: 100%; max-width: 1280px; margin: 0 auto; }
+
+    .srv-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .srv-hero-copy { min-width: 0; max-width: 760px; }
+    .srv-title { margin: 0; color: var(--srv-ink); font-family: var(--srv-font-display); font-size: clamp(40px, 5.2vw, 68px); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; }
+    .srv-subtitle { max-width: 640px; margin: 16px 0 0; color: var(--srv-muted); font-size: 18px; line-height: 1.55; }
+
+    .srv-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 6px; }
+    .srv-action-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border: 1px solid rgba(11, 11, 18, 0.18); border-radius: 999px; background: transparent; color: var(--srv-ink); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease; }
+    .srv-action-link:hover { border-color: rgba(11, 11, 18, 0.35); background: rgba(11, 11, 18, 0.04); }
+    .srv-action-link svg { width: 16px; height: 16px; flex: none; }
+    .srv-action-link-primary { border-color: #000; background: #000; color: #FFF; }
+    .srv-action-link-primary:hover { border-color: #2A2A38; background: #2A2A38; color: #FFF; transform: translateY(-1px); }
+    .srv-action-link:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+    .srv-alert { display: flex; align-items: flex-start; gap: 14px; width: 100%; margin-top: 32px; padding: 18px 20px; border: 1px solid rgba(185, 28, 28, 0.22); border-radius: 20px; background: #FEF2F2; color: #991B1B; font-size: 14px; line-height: 1.55; }
+    .srv-alert svg { width: 20px; height: 20px; flex: none; color: #DC2626; }
+    .srv-alert p { margin: 0; }
+    .srv-alert b { font-weight: 700; }
+
+    .srv-card { display: flex; flex-direction: column; min-width: 0; margin-top: 40px; padding: 28px; border: 1px solid var(--srv-border); border-radius: 26px; background: var(--srv-surface); box-shadow: 0 1px 0 rgba(11, 11, 18, 0.02); }
+    .srv-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .srv-card-copy { min-width: 0; }
+    .srv-card-title { margin: 0; overflow: hidden; color: var(--srv-ink); font-family: var(--srv-font-display); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-overflow: ellipsis; white-space: nowrap; }
+    .srv-card-id { margin: 8px 0 0; color: var(--srv-muted); font-size: 14px; font-weight: 500; }
+    .srv-card-id-value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .srv-form { margin-top: 28px; display: grid; gap: 20px; max-width: 760px; }
+    .srv-field { display: grid; gap: 8px; }
+    .srv-label { color: var(--srv-ink); font-size: 13px; font-weight: 600; }
+    .srv-input { width: 100%; padding: 13px 15px; border: 1px solid #D9D9E3; border-radius: 12px; background: #FFF; color: var(--srv-ink); font-family: var(--srv-font-body); font-size: 15px; line-height: 1.4; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .srv-input:focus { outline: none; border-color: #0B0B12; box-shadow: 0 0 0 3px rgba(11, 11, 18, 0.12); }
+    .srv-help { margin: 0; color: var(--srv-muted); font-size: 13px; }
+    .srv-form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .srv-form-actions .srv-action-link { padding: 14px 22px; font-size: 15px; }
+
+    .srv-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 40px; padding: 28px; border: 1px solid var(--srv-border); border-radius: 26px; background: var(--srv-surface); }
+    .srv-empty-title { margin: 0; color: var(--srv-ink); font-family: var(--srv-font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+    .srv-empty-text { margin: 0; color: var(--srv-muted); font-size: 15px; line-height: 1.6; }
+
+    @media (min-width: 768px) { .srv-shell { padding-left: var(--ln-space, 4rem); } }
+    @media (max-width: 767px) { .srv-shell { display: block; } }
+    @media (max-width: 640px) { .srv-hero { align-items: flex-start; } .srv-card { padding: 22px; border-radius: 24px; } .srv-form-actions .srv-action-link { flex: 1; } }
+    @media (max-width: 480px) { .srv-main { padding: 32px 16px 40px; } .srv-subtitle { font-size: 16px; } .srv-card-title { font-size: 23px; } }
+  </style>
 </head>
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-    }
 
-    /* The Modal (background) */
-    .modal {
-        position: fixed;
-        /* Stay in place */
-        z-index: 1;
-        /* Sit on top */
-        padding-top: 100px;
-        /* Location of the box */
-        left: 0;
-        top: 0;
-        width: 100%;
-        /* Full width */
-        height: 100%;
-        /* Full height */
-        overflow: auto;
-        /* Enable scroll if needed */
-        background-color: rgb(0, 0, 0);
-        /* Fallback color */
-        background-color: rgba(0, 0, 0, 0.4);
-        /* Black w/ opacity */
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        transition: 0.5s;
-    }
+<body class="srv-body">
 
-    /* Modal Content */
-    .modal-content {
-        background-color: #fefefe;
-        margin: auto;
-        padding: 40px;
-        width: 30%;
-        border-radius: 16px;
-        margin-top: 12%;
-        transition: 0.5s
-    }
+  <div id="ln-nav"><%- include('components/navigation') %></div>
 
-    .close:hover,
-    .close:focus {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.5s
-    }
-</style>
+  <div id="ln-page" class="srv-shell">
+    <main class="srv-main">
+      <div class="srv-container">
+        <header class="srv-hero">
+          <div class="srv-hero-copy">
+            <h1 class="srv-title">Edit server</h1>
+            <p class="srv-subtitle">Rename your server and adjust its resources within your plan limits.</p>
+          </div>
+          <div class="srv-hero-actions">
+            <a href="/servers" class="srv-action-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
+              Back to servers
+            </a>
+          </div>
+        </header>
 
-<body class="bg-gray-100" style="font-family: 'Inter', sans-serif;">
-    <% if (req.query.loggedin) { %>
-    <div class="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p class="text-sm ml-24 leading-6 text-gray-900">
-            Welcome back! You've logged in as <strong class="font-semibold"><%= userinfo.username %>#<%= req.session.userinfo.discriminator %></strong>.
-          </p>
-        </div>
-        <div class="flex flex-1 justify-end">
-          <a href="../dashboard" type="button" class="-m-3 p-3 focus-visible:outline-offset-[-4px]">
-            <span class="sr-only">Dismiss</span>
-            <svg class="h-5 w-5 text-gray-900" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+        <% if (req.query.err) { %>
+          <div class="srv-alert" role="alert">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
             </svg>
-          </a>
-        </div>
-      </div>
-    <% } %>
-<div>
-<!-- The Modal -->
-<% if (req.query.news) { %>
-<div id="myModal" class="modal">
-
-    <!-- Modal content -->
-    <div class="modal-content">
-        <h2 class="text-gray-900 text-xl font-bold mb-4">
-            <span class="inline-block whitespace-nowrap rounded-[0.27rem] bg-rose-500 px-[0.65em] pb-[0.25em] pt-[0.35em] text-center align-baseline text-sm font-bold leading-none text-white">20/04/2023</span> <span class="inline-block whitespace-nowrap rounded-[0.27rem] bg-gray-100 px-[0.65em] pb-[0.25em] pt-[0.35em] text-center align-baseline text-sm leading-none text-rose-700">News</span>
-        </h2>
-        <h2 class="text-gray-900 text-xl font-bold mb-2">
-          Welcome to Lapsus Client!
-        </h2>
-        <p class="text-gray-600 font-medium">What can I do here?</p>
-        <ul class="list-disc ml-5 text-gray-500 mb-8">
-          <li>Create, edit & delete servers</li>
-          <li>Earn & spend coins to buy resources</li>
-          <li>Reset credentials & manage account</li>
-          <li>More!</li>
-        </ul>
-        <div class="mt-1 grid grid-cols-2 gap-3">
-            <div>
-                <% if (req.query.loggedin) { %>
-                <a href="../dashboard?loggedin=true"
-                    class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-                    Dismiss
-                </a>
+            <p>
+              <% if (req.query.err == "MISSINGVARIABLE") { %>
+                You have not filled out all of the server information.
+              <% } else if (req.query.err == "LITTLESERVERNAME") { %>
+                Your server name must contain at least 1 character.
+              <% } else if (req.query.err == "BIGSERVERNAME") { %>
+                Your server name must not exceed 191 characters.
+              <% } else if (req.query.err == "NOTANUMBER") { %>
+                RAM, disk and CPU must be numbers.
+              <% } else if (req.query.err == "ERRORONMODIFY") { %>
+                The panel reported an error while modifying your server. Please try again later.
+              <% } else if (req.query.err == "MISSINGEGG") { %>
+                The server type for this server is not registered as a valid server type, therefore your server's resources could not be changed.
+              <% } else if (req.query.num && !isNaN(parseFloat(req.query.num))) { %>
+                <% if (req.query.err == "TOOLITTLERAM" || req.query.err == "TOOLITTLEDISK" || req.query.err == "TOOLITTLECPU") { %>
+                  You must set at least <b><%= req.query.num %></b>
+                  <% if (req.query.err.slice(-3) == "RAM") { %> MB RAM
+                  <% } else if (req.query.err.slice(-4) == "DISK") { %> MB disk
+                  <% } else { %> % CPU
+                  <% } %>
+                  for this server type.
+                <% } else if (req.query.err == "TOOMUCHRAM" || req.query.err == "TOOMUCHDISK" || req.query.err == "TOOMUCHCPU") { %>
+                  With the selected server type, you can have a maximum of <b><%= req.query.num %></b>
+                  <% if (req.query.err.slice(-3) == "RAM") { %> MB RAM
+                  <% } else if (req.query.err.slice(-4) == "DISK") { %> MB disk
+                  <% } else { %> % CPU
+                  <% } %>.
+                <% } else if (req.query.err == "EXCEEDRAM" || req.query.err == "EXCEEDDISK" || req.query.err == "EXCEEDCPU") { %>
+                  The server could not be modified because it would exceed your plan. You can allocate up to <b><%= req.query.num %></b>
+                  <% if (req.query.err.slice(-3) == "RAM") { %> MB RAM
+                  <% } else if (req.query.err.slice(-4) == "DISK") { %> MB disk
+                  <% } else { %> % CPU
+                  <% } %>.
                 <% } else { %>
-                <a href="../dashboard"
-                    class="close w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 cursor-default">
-                    Dismiss
-                </a>
+                  Failed to modify server.
                 <% } %>
+              <% } else { %>
+                Failed to modify server.
+              <% } %>
+            </p>
+          </div>
+        <% } %>
+
+        <%
+          let serverinfo = null;
+          if (req.query.id) {
+            const match = pterodactyl.relationships.servers.data.filter(name => String(name.attributes.id) === String(req.query.id));
+            if (match.length === 1) serverinfo = match[0];
+          }
+        %>
+
+        <% if (!req.query.id) { %>
+          <div class="srv-empty">
+            <h2 class="srv-empty-title">Missing server ID</h2>
+            <p class="srv-empty-text">Select a server from the servers page to edit its resources.</p>
+            <div class="srv-form-actions">
+              <a href="/servers" class="srv-action-link srv-action-link-primary">Go to servers</a>
+            </div>
+          </div>
+        <% } else if (!serverinfo) { %>
+          <div class="srv-empty">
+            <h2 class="srv-empty-title">Server not found</h2>
+            <p class="srv-empty-text">Could not find a server with the provided ID.</p>
+            <div class="srv-form-actions">
+              <a href="/servers" class="srv-action-link srv-action-link-primary">Go to servers</a>
+            </div>
+          </div>
+        <% } else { %>
+          <section class="srv-card">
+            <div class="srv-card-head">
+              <div class="srv-card-copy">
+                <h2 class="srv-card-title" title="<%= serverinfo.attributes.name %>"><%= serverinfo.attributes.name %></h2>
+                <p class="srv-card-id">Server ID: <span class="srv-card-id-value"><%= serverinfo.attributes.identifier %></span></p>
+              </div>
             </div>
 
-        </div>
-    </div>
-</div>
-<% } %>
-    <%- include('components/navigation') %>
-    <div class="md:pl-48 flex flex-col flex-1">
-    <main class="flex-1">
-      <div class="py-6">
-        <div class="max-w-7xl pt-8 mx-auto px-4 sm:px-6 md:px-8">
-            <!-- Replace with your content -->
-            <!-- This example requires Tailwind CSS v2.0+ -->
-            <div class="bg-pylex-700 px-4 py-5 border-b border-pylex-600 rounded-t sm:px-6">
-              <div class="sm:flex sm:items-start sm:justify-between">
-                    <div>
-                <h3 class="text-lg leading-6 font-medium text-black">Edit server</h3>
-                <p class="mt-1 text-sm text-darker">Increase your server's resources.</p>
-                    </div>
-                    <div class="mt-5 sm:mt-0 sm:ml-6 sm:flex-shrink-0 sm:flex sm:items-center">
-                      </div>
-                  </div>
+            <form class="srv-form" onsubmit="event.preventDefault(); submitEditForm();">
+              <div class="srv-field">
+                <label class="srv-label" for="name">Server name</label>
+                <input class="srv-input" type="text" id="name" name="name" maxlength="191" required value="<%= serverinfo.attributes.name %>">
+                <p class="srv-help">This name is updated on both Lapsus Client and the linked panel.</p>
               </div>
-              <div class="bg-gray-100 rounded-lg text-darker text-sm">
-                <%
-                    let ram = 0;
-                    let disk = 0;
-                    let cpu = 0;
-                    let servers = pterodactyl.relationships.servers.data.length;
-                    for (let i = 0, len = pterodactyl.relationships.servers.data.length; i < len; i++) {
-                        ram = ram + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.memory == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.memory : 0);
-                        disk = disk + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.disk == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.disk : 0);
-                        cpu = cpu + (typeof pterodactyl.relationships.servers.data[i].attributes.limits.cpu == "number" ? pterodactyl.relationships.servers.data[i].attributes.limits.cpu : 0);
-                    }
-                %>
-                                            <% if (req.query.id) { %>
-                                                <% if (pterodactyl.relationships.servers.data.filter(name => name.attributes.id == req.query.id).length == 1) {
-                                                    let serverinfo = pterodactyl.relationships.servers.data.filter(name => name.attributes.id == req.query.id)[0];
-                                                    let attemptegg = null;
-                                                    let attemptname = null;
-                                                    for (let [name, value] of Object.entries(settings.api.client.eggs)) {
-                                                        if (settings.api.client.eggs[name].info.egg == serverinfo.attributes.egg) {
-                                                            attemptegg = settings.api.client.eggs[name];
-                                                            attemptname = name;
-                                                        };
-                                                    };
-                                                    let egginfo = attemptegg ? attemptegg.display : "???";
-                                                %>
-        <div class="rounded-md bg-sky-800 p-4 mb-8">
-          <div class="flex">
-            <div class="flex-shrink-0">
-             
-            
-          </div>
-        </div>
-                    <div class="grid grid-cols-3 gap-6">
-                      <div class="col-span-3 sm:col-span-2">
-                        <label for="company-website" class="block text-sm font-medium text-black">Memory (GB)</label>
-                        <div class="mt-1 flex rounded-md shadow-sm">
-                          <input type="text" name="company-website" id="ram" class="transition ease-in-out delay-100 block w-full flex-1 text-darker rounded-md bg-white border-white focus:border-gray-400 focus:ring-gray-400 sm:text-sm" value="<%= serverinfo.attributes.limits.memory/1024 %>">
-                        </div>
-                      </div>
-                    </div><br>
-        
-                    <div class="grid grid-cols-3 gap-6">
-                      <div class="col-span-3 sm:col-span-2">
-                        <label for="company-website" class="block text-sm font-medium text-black">CPU (Cores)</label>
-                        <div class="mt-1 flex rounded-md shadow-sm">
-                          <input type="text" name="company-website" id="cpu" class="transition ease-in-out delay-100 block w-full flex-1 text-darker rounded-md bg-white border-white focus:border-gray-400 focus:ring-gray-400 sm:text-sm" value="<%= serverinfo.attributes.limits.cpu/100 %>">
-                        </div>
-                      </div>
-                    </div><br>
-        
-                    <div class="grid grid-cols-3 gap-6">
-                      <div class="col-span-3 sm:col-span-2">
-                        <label for="company-website" class="block text-sm font-medium text-black">Storage (GB)</label>
-                        <div class="mt-1 flex rounded-md shadow-sm">
-                          <input type="text" name="company-website" id="disk" class="transition ease-in-out delay-100 block w-full flex-1 text-darker rounded-md bg-white border-white focus:border-gray-400 focus:ring-gray-400 sm:text-sm" value="<%= serverinfo.attributes.limits.disk/1024 %>">
-                        </div>
-                      </div>
-                    </div><br><br>
-                <button onclick="submitForm()" class="transition ease-in-out delay-100 group relative flex w-auto justify-center rounded-md border border-transparent bg-black-400 py-2 px-4 text-sm font-medium text-white hover:bg-gray-500 focus:outline-none">
-                  Apply Changes
-                </button>
-                                                    </div>
-                                                    <script>
-                                                        async function submitForm() {
-                                                            let ram = encodeURIComponent(document.getElementById("ram").value);
-                                                            let disk = encodeURIComponent(document.getElementById("disk").value);
-                                                            let cpu = encodeURIComponent(document.getElementById("cpu").value);
-                                                            document.location.href = `/modify?id=<%= req.query.id %>&ram=${ram*1024}&disk=${disk*1024}&cpu=${cpu*100}`;
-                                                        };
-                                                    </script>
-                                                <% } else { %>
-                                                    <p class="text-daker">Could not find server with the provided ID.</p>
-                                                <% } %>
-                                            <% } else { %>
-                                                <p class="text-darker">Missing server ID.</p>
-                                            <% } %>
-        </div>
-    
+              <div class="srv-field">
+                <label class="srv-label" for="ram">RAM (GiB)</label>
+                <input class="srv-input" type="number" step="0.01" min="0" id="ram" name="ram" value="<%= serverinfo.attributes.limits.memory/1024 %>">
+              </div>
+              <div class="srv-field">
+                <label class="srv-label" for="cpu">CPU (Cores)</label>
+                <input class="srv-input" type="number" step="0.01" min="0" id="cpu" name="cpu" value="<%= serverinfo.attributes.limits.cpu/100 %>">
+              </div>
+              <div class="srv-field">
+                <label class="srv-label" for="disk">Disk (GiB)</label>
+                <input class="srv-input" type="number" step="0.01" min="0" id="disk" name="disk" value="<%= serverinfo.attributes.limits.disk/1024 %>">
+                <p class="srv-help">Changes apply to the selected server and must fit within your available plan resources.</p>
+              </div>
+              <div class="srv-form-actions">
+                <button type="submit" class="srv-action-link srv-action-link-primary">Apply changes</button>
+                <a href="/servers" class="srv-action-link">Cancel</a>
+              </div>
+            </form>
+          </section>
 
-  
-            <!-- /End replace -->
-          </div>
-        </div>
-      </main>
-    </div>
+          <script>
+            function submitEditForm() {
+              var name = encodeURIComponent(document.getElementById("name").value);
+              var ram = encodeURIComponent(document.getElementById("ram").value);
+              var disk = encodeURIComponent(document.getElementById("disk").value);
+              var cpu = encodeURIComponent(document.getElementById("cpu").value);
+              window.location.href = "/modify?id=<%= req.query.id %>&name=" + name + "&ram=" + (ram * 1024) + "&disk=" + (disk * 1024) + "&cpu=" + (cpu * 100);
+            }
+          </script>
+        <% } %>
+      </div>
+    </main>
   </div>
 </body>
+</html>
